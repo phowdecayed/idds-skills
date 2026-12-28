@@ -1,9 +1,11 @@
 # Changelog
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). No release is
-tagged yet; versions are the ones written in `SKILL.md`.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are
+tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
+
+## [2.1.0] - 2026-12-28
 
 ### Added
 

@@ -5,7 +5,7 @@ description: ALWAYS invoke for any screen, page, form, table, dashboard or UI co
 
 # INA Digital Design System (IDDS)
 
-**Version 2.0.0** · Verified 2026-12-28 against design.inadigital.go.id, `@idds/react` 1.6.74,
+**Version 2.1.0** · Verified 2026-12-28 against design.inadigital.go.id, `@idds/react` 1.6.74,
 `@idds/vue` 1.6.71, `@idds/styles` 1.6.43. An operational map of IDDS, not a replacement for it.
 
 ## Source of truth

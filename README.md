@@ -5,7 +5,7 @@ public-service UI with the [INA Digital Design System](https://design.inadigital
 It maps the official rules, records package APIs as verified, and marks its own advice as
 "skill convention". It does not replace the official documentation.
 
-**Version 2.0.0** · verified 2026-12-28 · `@idds/react` 1.6.74, `@idds/vue` 1.6.71,
+**Version 2.1.0** · verified 2026-12-28 · `@idds/react` 1.6.74, `@idds/vue` 1.6.71,
 `@idds/styles` 1.6.43.
 
 ## What you can ask
