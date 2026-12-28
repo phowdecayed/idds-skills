@@ -3,9 +3,13 @@ import { Drawer } from '@idds/react'
 
 import { TopBar } from './TopBar.jsx'
 import { NavList, Sidebar } from './Sidebar.jsx'
+import { useDrawerDialog } from './idds-a11y.js'
+import './idds-fixes.css'
 
 export function AppShell({ user, activePath, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useDrawerDialog(menuOpen, 'menu-drawer', 'Menu')
 
   return (
     <div className="flex min-h-screen bg-background-primary text-content-primary">
@@ -18,7 +22,7 @@ export function AppShell({ user, activePath, children }) {
 
       <Sidebar activePath={activePath} />
 
-      <Drawer isOpen={menuOpen} onClose={() => setMenuOpen(false)} position="left" width="280px" title="Menu">
+      <Drawer panelClassName="menu-drawer" isOpen={menuOpen} onClose={() => setMenuOpen(false)} position="left" width="280px" title="Menu">
         <NavList activePath={activePath} />
       </Drawer>
 

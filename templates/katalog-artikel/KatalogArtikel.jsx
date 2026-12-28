@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { Button, InputSearch, Pagination, TabHorizontal } from '@idds/react'
 
 import { AppShell } from '../shared/AppShell.jsx'
+import { usePaginationLabels } from '../shared/idds-a11y.js'
 import { ArticleCard } from './ArticleCard.jsx'
 import { articles, CATEGORIES } from './data.js'
 
@@ -33,6 +34,9 @@ export function KatalogArtikel({ user = USER }) {
     setter(value)
     setPage(1)
   }
+
+  const paginationRef = useRef(null)
+  usePaginationLabels(paginationRef)
 
   return (
     <AppShell user={user} activePath="artikel">
@@ -71,7 +75,7 @@ export function KatalogArtikel({ user = USER }) {
       )}
 
       {paginated ? (
-        <div className="mt-6">
+        <div className="mt-6" ref={paginationRef}>
           <Pagination
             currentPage={page}
             totalPages={totalPages}

@@ -93,7 +93,7 @@ Muat ulang
 
 A good empty state includes:
 
-1. Optional simple icon/illustration
+1. Illustration or icon (part of the IDDS anatomy; use a labelled placeholder if none exists)
 2. Clear title
 3. Helpful description
 4. Primary action when applicable
@@ -109,7 +109,7 @@ A good empty state includes:
 - Ensure background elements of the illustration use the active **Warna Dinamik** (dynamic brand theme color) while main characters/objects use **Warna Statik** (static colors).
 - Do not overdecorate.
 - Do not use humorous language in official workflows.
-- Keep text centered only for small empty panels; use left alignment in large admin pages if it improves scanning.
+- IDDS examples center the empty state in the content area, including on admin pages.
 
 ---
 

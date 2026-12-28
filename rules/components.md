@@ -35,9 +35,9 @@ clear active/inactive contrast, show month or year view one at a time. Year view
 
 **File Upload** (`file-upload`) — *Upload Field* (drag and drop) when upload is the page's main
 task; *Upload Button* inside a longer form. State accepted types and size. States: uploading,
-uploaded, error. Show at most 5 items, then "Lihat Selengkapnya". Errors say how to fix.
+uploaded, error. When only one file is allowed, disable further uploads once it is chosen. Show at most 5 items, then "Lihat Selengkapnya". Errors say how to fix.
 
-**Chip** (`chip`) — filled or outline; 36px or 24px. Choice chips keep one selected by default;
+**Chip** (`chip`) — filled or outline; 36px or 24px (the 1.6.74 component renders 32px and 24px, as the spec images show). Choice chips keep one selected by default;
 filter chips start unselected and allow several. Always in a set, horizontally scrollable,
 most used first. Short noun labels, capitalized words, icons only if they mean something.
 
@@ -59,7 +59,7 @@ primary button. Task modals may hold a form or a process, but keep it short.
 min 280-320px (40-45% height), max 90%. Never open a sheet from a sheet.
 
 **Tooltip** (`tooltip`) — brief help on icons, abbreviations, new features; on hover and focus;
-one at a time. Variants basic, light, dark, media; also guided tours.
+one at a time. Variants basic, light, dark, media; also guided tours. Light tooltips on dark areas, dark tooltips on light areas.
 
 **Loading** (`loading`) — *Spinner* under 3 seconds; beyond that *Skeleton* shaped like the
 final layout, or *Progress Bar* showing real progress (never looping).
@@ -104,3 +104,9 @@ horizontal suits 2-6).
 
 **Pagination** (`pagination`) — for more than 20 items; never when everything fits on one page. Default
 variant for lists; table variant adds rows-per-page and "Halaman X dari Y".
+
+## Source precedence
+
+Installed package, then the site's page text, then images and Figma. Where an image disagrees
+with the text, keep the text and verify the rendered component. Sizes read from spec images:
+`component-specs.md` (needed only for custom builds).

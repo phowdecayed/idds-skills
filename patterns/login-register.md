@@ -170,3 +170,9 @@ Design an IDDS-aligned login/register screen for an Indonesian government applic
 ## IDDS
 
 Source: https://design.inadigital.go.id/pattern/login-register/guide/ — email and password, "forgot password" under the password, captcha when needed, SSO optional, labels "Masuk" / "Daftar", specific errors ("Email tidak valid.", "Kata sandi minimal 8 karakter.").
+
+## IDDS example order
+
+Logo, title, description (left-aligned); fields; "Lupa kata sandi?"; captcha; full-width
+"Masuk"; divider "Atau"; outlined SSO button. Registration adds "Konfirmasi Kata Sandi" and
+"Sudah punya akun? Masuk". Take these from the official examples only where the product has them.

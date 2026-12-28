@@ -1,8 +1,8 @@
 # Brand Theming
 
 **Status: custom themes are outside official IDDS guidance.** The IDDS site documents
-`setBrandTheme` with `inagov`, `panrb`, `bkn`, `lan`, `bgn` and `default` only (`inaku` and
-`inapas` ship in the packages but are not listed there). `setCustomTheme` is exported by the packages but is
+`setBrandTheme` with `inagov`, `panrb`, `bkn`, `lan`, `bgn` and `default` only (`inaku` ships
+in the packages but is not listed there). `setCustomTheme` is exported by the packages but is
 not documented there (checked 2026-12-28). Before a custom theme goes to production, say this
 to the user and have them confirm with the institution and the INA Digital team.
 
@@ -10,7 +10,8 @@ to the user and have them confirm with the institution and the INA Digital team.
 
 | Institution | Do |
 |---|---|
-| Has a shipped theme (`inagov`, `panrb`, `bkn`, `lan`, `bgn`, `inaku`, `inapas`) | `setBrandTheme(name)` + that brand's Tailwind CSS. Do not generate anything |
+| Has a shipped theme (`inagov`, `panrb`, `bkn`, `lan`, `bgn`, `inaku`) | `setBrandTheme(name)` + that brand's Tailwind CSS. Do not generate anything |
+| INApas | `setBrandTheme` rejects it (falls back to `default`); the CSS exists, so set `data-brand="inapas"` yourself |
 | Other, official color known | generate a custom theme (below) |
 | Color unknown | ask; meanwhile use `inagov` and say so |
 
@@ -39,17 +40,14 @@ An institution's official palette, if it has one, wins.
 import '@idds/react/index.css'
 import './main.css'        // assets/idds-theme.css; any brand import maps the utilities
 import './theme-brand.css' // generated
-import { setCustomTheme } from '@idds/react'
-
 document.documentElement.setAttribute('data-ina-brand', 'dinas-x')
-setCustomTheme({ name: 'dinas-x', colors: {} })
 ```
 
 ## Why it is built this way (verified on 1.6.74)
 
-- Importing `@idds/react` runs an initializer that writes the default (near black) primary
-  colors **inline** on `<html>`. CSS alone cannot override them; `setCustomTheme` with
-  `colors: {}` removes them.
+- The `data-ina-brand` attribute plus the generated CSS is what applies the theme (tested in
+  React, light and dark). `setCustomTheme({ name, colors: {} })` is optional; it removes a
+  `data-brand` left by an earlier `setBrandTheme`.
 - Colors passed in `colors` are set inline, so they also override dark mode. Keeping the
   values in CSS lets dark mode work.
 - `setBrandTheme('something-unknown')` silently falls back to `default`.

@@ -20,3 +20,9 @@ metrics for single values, *chart* metrics when the trend matters.
 - A trend needs a comparison period and a word or icon, not color alone.
 - Reading column 50-60 characters (`max-w-prose` or narrower).
 - Example: `../templates/katalog-artikel/`.
+
+## IDDS examples
+
+Blog post header order: category, reading time, title, description, date, author. Related
+articles carry "Lihat Semua" at the top right. A divider with 32px above and below separates
+blog-post blocks.

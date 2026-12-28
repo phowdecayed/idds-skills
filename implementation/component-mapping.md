@@ -28,5 +28,13 @@ Usage rules: `../rules/components.md`.
 | Waiting | `Spinner` (<3s), `Skeleton`, `ProgressBar` |
 | FAQ, extra detail | `Accordion` |
 | Location in hierarchy | `Breadcrumb` |
-| Charts | your chart library with IDDS tokens (the packages export no chart) |
+| Charts | ApexCharts, as the official pages use (`react-apexcharts` / `vue3-apexcharts`), colored with IDDS tokens; the packages export no chart |
 | Empty state, header, sidebar, footer | compose your own, see `../patterns/` |
+| Related choices in a row | `ButtonGroup` |
+| Content block with image or CTA | `Card`, `CardPlain` |
+| Short hint on a control | `Tooltip` |
+| Time of day | `TimePicker` |
+| Separator | `Divider` |
+| Circular progress | `CircleProgressBar` |
+| Grid of choices per row | `MultipleChoiceGrid` |
+| Show / hide a region | `Collapse` |

@@ -109,6 +109,7 @@ def main(args):
             errors += level == "error"
             warnings += level == "warn"
     print(f"{len(files)} file(s): {errors} error(s), {warnings} warning(s)")
+    print("Clean does not mean IDDS compliant: check each page part against workflows/build.md.")
     return 1 if errors else 0
 
 

@@ -23,6 +23,20 @@ before using a prop.
 In the rule files, a section marked **IDDS** restates the official docs (URL given).
 A section marked **Skill convention** is this skill's advice; do not present it as an IDDS rule.
 
+## Before writing any UI
+
+For `build` and `migrate` (a new screen or component, or moving a page to IDDS), no code file
+is created or changed until `idds-requirements.md` exists in the project (`workflows/build.md`
+step 2; `workflows/migrate.md`). Small fixes, `theme` and `clarify` do not need the file.
+
+Creating or changing a screen or component: **open `workflows/build.md` first** and write its
+requirement table before code. Skipping it is how pages end up using IDDS components while
+breaking IDDS page rules (footer, logo, chip row, card width, empty state). Passing the
+checkers is not compliance.
+
+Invoked with no task: ask what to build or audit, plus framework and institution. Do not
+propose changing this skill unless the user asks for that.
+
 ## Traps that fail silently
 
 A wrong class renders nothing and no error appears, so check these every time.
@@ -36,6 +50,10 @@ A wrong class renders nothing and no error appears, so check these every time.
 | `text-content-positive` small text on white | `text-positive-600` | `content-positive` is 2.35:1 |
 | `border-stroke-secondary` as a subtle border | `border-stroke-primary` | `primary` is the light one |
 | `<Button variant="danger">` | `<Button hierarchy="primary">` in a confirm dialog | no danger hierarchy exists |
+| `<Chip>` as a filter row | wrap it and force one scrolling row (`templates/shared/idds-fixes.css`) | it wraps by default |
+| `<Card>` without `mediaSrc` | `CardPlain` | an empty media box is rendered |
+| `TextField` for addresses or notes | `securityConfig={{ enableXssProtection: false }}` (module constant) + server validation | `Pondok = 1` becomes `Pondok &#x3D; 1` |
+| trusting `Drawer` to be a dialog | `useDrawerDialog` from `templates/shared/idds-a11y.js` | no dialog role, focus is not moved |
 | `Tabs`, `Dropdown`, `EmptyState` imports | `TabHorizontal`, `BasicDropdown` (`ActionDropdown` menu is invisible in 1.6.74), your own markup | not exported |
 
 ## Commands
@@ -44,15 +62,14 @@ Match the request to a command and follow its file. Users may name it or just de
 
 | Command | When | File |
 |---|---|---|
+| `build` | any new screen or component (default) | `workflows/build.md` |
 | `audit` | "cek / review / audit tampilan ini" | `workflows/audit.md` |
 | `theme` | brand colors, color tokens, a theme for an institution | `workflows/theme.md` |
 | `polish` | final pass before release | `workflows/polish.md` |
 | `clarify` | labels, errors, microcopy | `workflows/clarify.md` |
 | `harden` | edge cases, states, real data | `workflows/harden.md` |
 | `adapt` | mobile, tablet, desktop | `workflows/adapt.md` |
-| `migrate` | move an existing UI to IDDS | `workflows/migrate.md` |
-
-Building something new has no command: follow the workflow below.
+| `migrate` | change an existing page or app to IDDS | `workflows/migrate.md` |
 
 Tools (run from the project; paths are relative to this skill's directory):
 
@@ -70,15 +87,13 @@ tell the user so.
 
 1. **Find the context:** framework, installed IDDS version, institution brand, primary user.
    If the institution is unknown, ask; meanwhile use `inagov` and say it is provisional.
-2. **Read only what the task needs** (table below).
+2. **Follow the command file** above (`workflows/build.md` for anything new).
 3. **Build with IDDS components first.** Write your own only where IDDS has none.
-4. **Cover the states:** loading, empty, no-result, error, success, disabled.
-5. **Verify** before reporting done:
-   - `python3 <skill-dir>/scripts/check_idds.py <changed files or src/>`
-   - type-check (`tsc --noEmit` or `vue-tsc --noEmit`)
-   - look at the rendered page at mobile and desktop width, if you can run it.
+4. **Report** what was met, what deviates and what was not checked.
 
 ## What to read
+
+Reading the rows that match the screen is required, not optional.
 
 | Task | Read |
 |---|---|
@@ -89,6 +104,7 @@ tell the user so.
 | UI copy (Indonesian) | `rules/writing-tone.md` |
 | Accessibility | `rules/accessibility.md` |
 | New design or redesign | `rules/design-principles.md`, `rules/anti-ai-slop.md` |
+| Dashboard, registration form, article catalog | `patterns/official-examples.md` (the live IDDS screens) first |
 | Dashboard, metric cards | `patterns/dashboard.md` |
 | Table / data management | `patterns/table-management.md` |
 | Back office layout | `patterns/admin-panel.md` |
@@ -99,6 +115,7 @@ tell the user so.
 | Cross-component flows (confirm, drill-down, validation) | `patterns/component-interactions.md` |
 | React / Vue / shadcn / SvelteKit | `implementation/<name>.md` |
 | Full-page starting point (React) | `templates/README.md` |
+| Tailwind v3 | `assets/tailwind-v3.config.js`, `implementation/tailwind-token-mapping.md` |
 | Custom brand theme | `implementation/brand-theming.md` |
 | Review | `checklists/` |
 
@@ -136,5 +153,6 @@ responsive behavior, motion restraint and general craft. On an IDDS product:
 
 ## Frameworks
 
-Official packages: React (`@idds/react`), Vue (`@idds/vue`), and `@idds/js` for plain JS.
+Official packages: React (`@idds/react`), Vue (`@idds/vue`), and `@idds/js` for plain JS
+(read `implementation/vanilla-idds.md` first: it has package bugs).
 There is no official Svelte package: adapt, and say it is an adaptation.

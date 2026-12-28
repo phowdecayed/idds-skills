@@ -23,7 +23,9 @@ Source: https://design.inadigital.go.id/foundation/logo/
 
 Minimum height 32px on screen. Clear space on all sides at least the height of the "gov"
 letters. Use the black, white or grey versions on difficult backgrounds. No low contrast,
-distortion, rearrangement, perspective, shadow, glow or emboss. (skill) Never draw or generate a
+distortion, rearrangement, perspective, shadow, glow or emboss.
+The images show the brand blue on white or light neutrals and white on near-black; a light
+blue logo on a dark blue background is shown as wrong (skill: use white on brand blue). (skill) Never draw or generate a
 substitute government logo; use a labelled placeholder until the official file is supplied.
 
 ## Effects
@@ -34,11 +36,15 @@ Source: https://design.inadigital.go.id/foundation/effects/
 | Focused: tight, sharp | cards, buttons, forms; keeps them on the surface | `shadow-sm` |
 | Float: wide, soft | tooltip, dropdown, floating button, modal; hover lift | `shadow-lg` |
 
+The utilities are approximations. The Effects images draw Focused as a halo with no offset
+(`0 0 4px 6px rgb(31 31 31/.04), 0 0 6px rgb(31 31 31/.1)`) and Float as
+`0 4px 6px -2px rgb(10 13 18/.03), 0 12px 16px -4px rgb(10 13 18/.08)`.
+
 ## Overlay
 Source: https://design.inadigital.go.id/foundation/overlay/
 
 Used to focus attention (modal, drawer, bottom sheet) or block interaction (loading).
-Not too dark, not too light. (skill) IDDS components bring their own; custom ones use
+Not too dark, not too light; the official example is about 48%, like `background-overlay`. (skill) IDDS components bring their own; custom ones use
 `bg-background-overlay`.
 
 ## Illustration

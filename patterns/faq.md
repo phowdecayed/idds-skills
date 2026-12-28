@@ -2,7 +2,9 @@
 
 **IDDS** (https://design.inadigital.go.id/pattern/faq/guide/): *grouped* by topic;
 *ungrouped* when fewer than 10 questions; *highlight* layout with questions on the left
-and their answers on the right (desktop, many questions).
+and their answers on the right (desktop, many questions). The accompanying image instead shows a
+two-column grid with each answer under its question, always open; follow the text unless the
+product owner picks the image.
 
 ## Skill convention
 

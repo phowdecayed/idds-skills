@@ -110,6 +110,32 @@ globalThis.IddsAudit = function IddsAudit(options) {
       if (r.width < 24 || r.height < 24) add('moderate', 'target-too-small', `${Math.round(r.width)}×${Math.round(r.height)}px, minimum 24×24`, el)
     }
   }
+  // Page rules from the IDDS guides that are reliable to detect.
+  for (const list of document.querySelectorAll('.ina-chip__list'))
+    if (new Set([...list.children].filter(visible).map((c) => c.offsetTop)).size > 1)
+      add('serious', 'idds-chip-wraps', 'Chip harus satu baris yang bisa digulir horizontal', list)
+  for (const card of document.querySelectorAll('.ina-card, .ina-card-plain')) {
+    if (!visible(card)) continue
+    const width = card.getBoundingClientRect().width
+    if (!card.matches('[class*=variant-horizontal]') && card.matches('.ina-card') && width > 401)
+      add('moderate', 'idds-card-width', `Kartu vertikal ${Math.round(width)}px, maksimum 400px`, card)
+    const media = card.querySelector('.ina-card__media')
+    if (media && !media.children.length && visible(media))
+      add('serious', 'idds-card-empty-media', 'Area gambar kosong: beri gambar atau pakai CardPlain', card)
+    if (media && !visible(media)) add('moderate', 'idds-card-media-hidden', 'Area gambar disembunyikan lewat CSS', card)
+  }
+  const logo = (root) => root.querySelector('img, svg[role=img], [data-logo]')
+  const header = document.querySelector('header')
+  // With a sidebar, the logo lives there.
+  if (header && !logo(header) && ![...document.querySelectorAll('aside')].some(logo)) add('serious', 'idds-header-logo', 'Header tanpa logo (pakai placeholder berlabel dengan data-logo)', header)
+  const footer = document.querySelector('footer')
+  if (footer && (!logo(footer) || footer.querySelectorAll('a, [data-placeholder]').length < 3))
+    add('serious', 'idds-footer-anatomy', 'Footer butuh logo, deskripsi, kolom tautan, dan media sosial', footer)
+  for (const slot of document.querySelectorAll('[data-placeholder]'))
+    add('minor', 'idds-placeholder', 'Placeholder masih tersisa: ganti sebelum rilis', slot)
+  for (const drawer of document.querySelectorAll('.ina-drawer'))
+    if (visible(drawer) && !drawer.closest('[role=dialog]') && !drawer.querySelector('[role=dialog]'))
+      add('serious', 'idds-drawer-not-dialog', 'Drawer tanpa role="dialog"', drawer)
   const order = ['critical', 'serious', 'moderate', 'minor']
   return {
     url: location.href,
@@ -117,6 +143,7 @@ globalThis.IddsAudit = function IddsAudit(options) {
     theme: document.documentElement.getAttribute('data-theme') || 'light',
     brand: document.documentElement.getAttribute('data-brand') || document.documentElement.getAttribute('data-ina-brand') || 'default',
     findings: [...found.values()].sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity)),
+    disclaimer: 'Tanpa temuan bukan berarti sesuai IDDS. Periksa tiap bagian terhadap workflows/build.md.',
     notChecked: ['keyboard order and focus visibility', 'screen reader output', 'text over images', 'hover, error, loading and empty states', 'copy quality'],
   }
 }

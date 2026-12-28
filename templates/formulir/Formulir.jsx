@@ -20,6 +20,9 @@ export function Formulir({ register = () => Promise.resolve() }) {
   return (
     <main className="mx-auto max-w-md px-4 py-8 text-content-primary">
       <header className="mb-6 text-center">
+        <span data-logo className="mb-4 inline-block rounded border border-dashed border-stroke-secondary px-3 py-1 text-caption">
+          Logo instansi
+        </span>
         <h1 className="text-h4 font-semibold md:text-h3">Buat Akun</h1>
         <p className="mt-2 text-body-sm text-content-secondary">Isi data berikut untuk menggunakan layanan.</p>
       </header>

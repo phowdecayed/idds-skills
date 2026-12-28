@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { Alert, Button, Drawer, Skeleton, TabHorizontal } from '@idds/react'
 
 import { AppShell } from '../shared/AppShell.jsx'
+import { useDrawerDialog } from '../shared/idds-a11y.js'
 import { MetricCard } from './MetricCard.jsx'
 import { SubmissionTable } from './SubmissionTable.jsx'
 import { ComparisonChart } from './ComparisonChart.jsx'
@@ -22,6 +23,8 @@ export function Dashboard({ user = USER, loading = false, error = false, onRetry
   const [period, setPeriod] = useState('30d')
   const [selected, setSelected] = useState(null)
   const mobile = useIsMobile()
+
+  useDrawerDialog(selected !== null, 'detail-drawer', 'Detail pengajuan')
 
   return (
     <AppShell user={user} activePath="dashboard">
@@ -59,6 +62,7 @@ export function Dashboard({ user = USER, loading = false, error = false, onRetry
       </section>
 
       <Drawer
+        panelClassName="detail-drawer"
         isOpen={selected !== null}
         onClose={() => setSelected(null)}
         title="Detail pengajuan"

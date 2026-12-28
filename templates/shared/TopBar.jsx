@@ -11,6 +11,9 @@ export function TopBar({ user, onOpenMenu }) {
       <button type="button" onClick={onOpenMenu} aria-label="Buka menu" className={`${ICON_BUTTON} md:hidden`}>
         <IconMenu2 size={24} aria-hidden="true" />
       </button>
+      <span data-logo className="rounded border border-dashed border-stroke-secondary px-3 py-1 text-caption md:hidden">
+        Logo
+      </span>
       <div className="ml-auto flex items-center gap-3">
         <Avatar initials={initials(user.name)} alt={user.name} size={40} />
         <div className="hidden md:block">

@@ -41,7 +41,7 @@ export function Sidebar({ activePath }) {
     <aside className="hidden w-60 shrink-0 border-r border-stroke-primary md:flex md:flex-col">
       {/* Replace with the official institution logo (min. 32px high). */}
       <div className="flex h-16 items-center border-b border-stroke-primary px-6 text-body-sm font-semibold">
-        Nama Aplikasi
+        <span data-logo className="rounded border border-dashed border-stroke-secondary px-3 py-1">Logo aplikasi</span>
       </div>
       <div className="flex-1 px-3 py-4">
         <NavList activePath={activePath} />

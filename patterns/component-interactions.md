@@ -28,7 +28,7 @@ Government services must feel responsive and certain. Every action must trigger 
    - Polite description of the administrative consequence.
    - Primary button repeating the verb, and "Batal". `useConfirmation` covers this; see `../implementation/component-api.md`.
 4. **Processing**: Clicking confirm puts the primary button into a busy state (`disabled` plus a `Spinner` as `prefixIcon`) and disabling both buttons to prevent duplicate submissions.
-5. **Success**: Upon API success, the `Modal` transitions close, keyboard focus returns to the original triggering button, and a temporary **`Toast`** slides in with a "Float Shadow" at the top/bottom of the page (e.g., "Dokumen berhasil ditolak.").
+5. **Success**: Upon API success, the `Modal` transitions close, keyboard focus returns to the original triggering button, and a temporary **`Toast`** slides in with a "Float Shadow" at the top/bottom of the page (e.g., "Dokumen berhasil ditolak."). Where the user must keep the result (reference number, next step), use a persistent `Alert` instead.
 
 ---
 

@@ -39,18 +39,21 @@ not override its padding or color. Wrap the component instead, or use `!` delibe
 
 ## Tailwind v3
 
-```js
-// tailwind.config.js — export names are *ColorTokens (the docs' `iddsColorToken` is wrong)
-import { iddsColorTokens, inagovColorTokens } from '@idds/react'
+Copy `../assets/tailwind-v3.config.js` to `tailwind.config.js` (verified with 3.4.19), keep the
+normal `@tailwind base/components/utilities` stylesheet, and import `@idds/react/index.css` in
+the entry file. Either import order worked for `Button`.
 
-export default {
-  content: ['./src/**/*.{js,ts,jsx,tsx,vue}'],
-  theme: { extend: { colors: { ...iddsColorTokens, ...inagovColorTokens } } },
-}
+```js
+import idds from '@idds/styles/tailwind/ts/idds'
+import brand from '@idds/styles/tailwind/ts/inagov' // default exports, flat keys
 ```
 
-Importing the component package into a config file can fail on its CSS; if so, import from
-`@idds/styles/tailwind/ts/idds` and `.../inagov`. Not verified on v3.
+- The official getting-started page imports `iddsColorToken` and `panrbTokens` from
+  `@idds/react`. Neither exists (the exports are `iddsColorTokens` and `panrbColorTokens`),
+  so that snippet yields no colors.
+- Opacity modifiers (`bg-primary-primary/50`) produce nothing in v3, because the tokens are
+  CSS variables. Use a solid shade, or move to v4.
+- `text-content-*`, `bg-background-*`, `border-stroke-*` work as in v4.
 
 ## Motion (skill convention)
 

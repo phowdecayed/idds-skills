@@ -125,7 +125,7 @@ import '../app.css' // copy of the skill's assets/idds-theme.css
 ```
 
 Local components then use the same utilities as React (`bg-primary-primary`,
-`text-content-primary`, `border-stroke-primary`). `@idds/js` is an alternative for widgets
+`text-content-primary`, `border-stroke-primary`). Read `vanilla-idds.md` before using it (package bugs). `@idds/js` is an alternative for widgets
 such as date pickers.
 
 ---

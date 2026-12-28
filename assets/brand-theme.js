@@ -177,12 +177,9 @@ ${declarations(theme, action)}
 `
   }
   function toSetup(theme, framework) {
-    return `// Sesudah CSS komponen dan CSS tema di atas.
-import { setCustomTheme } from '@idds/${framework || 'react'}'
-
+    return `// Sesudah CSS komponen dan CSS tema di atas. Atribut ini yang mengaktifkan tema.
 document.documentElement.setAttribute('data-ina-brand', '${theme.name}')
-// colors kosong: menghapus warna default inline tanpa menimpa mode gelap.
-setCustomTheme({ name: '${theme.name}', colors: {} })
+// Bila sebelumnya memakai setBrandTheme (@idds/${framework || 'react'}), hapus pemanggilannya.
 `
   }
   function toJSON(theme) {

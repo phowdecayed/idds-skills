@@ -21,3 +21,6 @@ import { Button } from '@idds/react'
 - Return HTTP status 404 from the server.
 - Illustration is optional and comes from official assets.
 - Do not use it for 403, 500 or offline; each needs its own message.
+
+The official examples show the code "404" above the title; in the horizontal layout the text
+is left-aligned beside the illustration.

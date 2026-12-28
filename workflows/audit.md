@@ -21,6 +21,8 @@ Note framework, IDDS version, brand and primary user first.
    loading, empty, error and success states; read every string.
 4. **Judgment:** one primary action? right component? status consistent? does the layout
    follow the pattern?
+   Go through the part table in `build.md` row by row; report each as met, deviating or not
+   checked.
 
 ## 3. Report
 Verdict first (Ready / Needs revision / Blocked), then findings by severity:

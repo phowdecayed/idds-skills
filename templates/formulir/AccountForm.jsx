@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Alert, Button, Checkbox, PasswordInput, PhoneInput, Spinner, TextField } from '@idds/react'
 
 import { validate } from './validate.js'
+import '../shared/idds-fixes.css'
 
 export function AccountForm({ onSubmit, submitting }) {
   const [values, setValues] = useState(/** @type {Record<string, any>} */ ({}))
@@ -14,6 +15,7 @@ export function AccountForm({ onSubmit, submitting }) {
     setErrors(({ [name]: _removed, ...rest }) => rest)
   }
   const field = (name) => ({
+    id: `field-${name}`, // without it a label with spaces breaks aria-describedby
     value: values[name] ?? '',
     onChange: set(name),
     required: true,

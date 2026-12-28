@@ -3,7 +3,9 @@
 Official docs: https://design.inadigital.go.id/getting-started/code/vue/
 Requirements: Vue 3.4+.
 
-Setup: `tailwind-token-mapping.md` (same CSS, `@idds/vue`). Props: `component-api.md`.
+Setup: `tailwind-token-mapping.md` (same CSS, `@idds/vue`). Props: `component-api.md`, and
+read its **Vue differences** first: the main table there is React. Bind callbacks as
+`:on-change` / `:on-select`, because the `@` forms fire twice on several components.
 
 ```ts
 // main.ts

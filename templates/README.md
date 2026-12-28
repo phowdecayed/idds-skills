@@ -1,13 +1,20 @@
 # Templates (React)
 
+For dashboard, registration and article catalog, composition follows
+`../patterns/official-examples.md`; these templates are for code patterns and differ from the
+official screens in layout.
+
 Starting points built only from exported IDDS components. Data is sample data.
 
 | Folder | Screen | Shows |
 |---|---|---|
+| `publik/` | public landing / service catalogue | header with logo slot, footer, search, scrolling chip row, cards, empty state |
 | `shared/` | app shell | sidebar, mobile drawer menu, top bar, skip link |
 | `dashboard/` | operator dashboard | metrics, tabs, comparison chart with tooltips, table, drawer (bottom sheet on mobile), loading and error |
 | `formulir/` | registration | field validation, error summary, busy button, success |
 | `katalog-artikel/` | article list | tabs, search, cards, empty state, pagination |
+
+`shared/idds-a11y.js` and `shared/idds-fixes.css` fill package gaps (dialog, labels, chip row).
 
 Copy the folder you need plus `shared/`, set up CSS as in
 `../implementation/tailwind-token-mapping.md`, then add the theme:

@@ -41,12 +41,12 @@ Both are heuristics; confirm findings.
 
 ```txt
 SKILL.md          entry point: triggers, traps, commands, file routing
-workflows/        audit, theme, polish, clarify, harden, adapt, migrate
+workflows/        build, audit, theme, polish, clarify, harden, adapt, migrate
 rules/            principles, color, type, spacing, components (26), visual assets,
                   accessibility, writing, anti-slop
 patterns/         page patterns mapped from the official pattern guides
-implementation/   verified component API, Tailwind setup, theming, React, Vue, shadcn, Svelte
-templates/        React screens and static previews
+implementation/   verified component API, Tailwind setup, theming, React, Vue, vanilla JS, shadcn, Svelte
+templates/        React screens (incl. public page), package-gap fixes, static previews
 assets/           Tailwind theme CSS, theme generator and configurator, page audit
 scripts/          checker, theme CLI, page audit runner
 checklists/       review criteria

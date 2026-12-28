@@ -1,0 +1,26 @@
+/* Gaps of @idds/react 1.6.74 observed in Chromium. Skill convention, not part of IDDS.
+   Import after '@idds/react/index.css'; re-check on newer versions. */
+
+/* Chip wraps by default; IDDS asks for one horizontally scrollable row. Wrap it in .chips-row */
+.chips-row { min-width: 0; }
+.chips-row .ina-chip__list { flex-wrap: nowrap; overflow-x: auto; padding-block: 4px; }
+.chips-row .ina-chip__item { flex-shrink: 0; }
+
+/* Closed accordion content is still focusable and read by screen readers. */
+.ina-accordion__content:not(.ina-accordion__content--open) { visibility: hidden; }
+
+/* Alert message renders at 10px on mobile widths; the critical title is about 3.6:1. */
+.ina-alert .ina-alert__title,
+.ina-alert .ina-alert__description { font-size: 14px; line-height: 20px; }
+.ina-alert.ina-alert--critical .ina-alert__title { color: var(--ina-negative-600); }
+
+/* Placeholder text is about 2.5:1 in light mode. The package rules use !important. */
+[class*='ina-'] input::placeholder,
+[class*='ina-'] textarea::placeholder { color: var(--ina-neutral-500) !important; }
+[data-theme='dark'] [class*='ina-'] input::placeholder,
+[data-theme='dark'] [class*='ina-'] textarea::placeholder { color: var(--ina-neutral-400) !important; }
+
+/* Required mark and error text are about 4.1:1 in light mode. */
+:root:not([data-theme='dark']) :is([class*='__required'], [class*='__helper-text--error'])[class*='ina-'] {
+  color: var(--ina-negative-600);
+}
