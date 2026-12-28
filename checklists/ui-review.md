@@ -1,98 +1,16 @@
-# Checklist: UI Review
+# Screen review criteria
 
-Criteria for `../workflows/audit.md`, which defines how to run it and report.
+Used by `../workflows/audit.md`. Judge what you can see; write "not checked" for the rest.
 
-## Purpose
-
-Use this checklist to review whether a screen is aligned with IDDS-inspired government UI standards.
-
----
-
-## 1. Page Purpose
-
-- [ ] The page purpose is immediately clear.
-- [ ] The H1 accurately describes the page.
-- [ ] The description helps users understand what they can do.
-- [ ] The primary action is obvious.
-- [ ] Secondary actions do not compete with the primary action.
-
----
-
-## 2. Layout and Hierarchy
-
-- [ ] Information is ordered by priority.
-- [ ] Related items are grouped.
-- [ ] Layout is not overly dense.
-- [ ] Important information is visible without unnecessary scrolling.
-- [ ] The page uses consistent spacing.
-- [ ] The layout works on mobile, tablet, and desktop.
-
----
-
-## 3. Typography
-
-- [ ] One clear H1 exists.
-- [ ] Heading levels are logical.
-- [ ] Body text is readable.
-- [ ] Font sizes follow the typography scale.
-- [ ] Long paragraphs are avoided.
-- [ ] Metadata and helper text are readable.
-
----
-
-## 4. Color
-
-- [ ] Color is used semantically.
-- [ ] Brand color is not overused.
-- [ ] Status colors are consistent.
-- [ ] Text has sufficient contrast.
-- [ ] The page does not rely on color alone.
-- [ ] Gradients are avoided for typography.
-
----
-
-## 5. Components
-
-- [ ] Standard components are used where possible.
-- [ ] Buttons have consistent hierarchy.
-- [ ] Form controls have visible labels.
-- [ ] Status badges include text.
-- [ ] Modals are used only for focused decisions.
-- [ ] Tables are used for structured data.
-- [ ] Tooltips are not used for critical information.
-
----
-
-## 6. States
-
-- [ ] Loading state exists.
-- [ ] Empty state exists.
-- [ ] Error state exists.
-- [ ] Success state exists where relevant.
-- [ ] Disabled state exists where relevant.
-- [ ] No-result state exists for filtered/search pages.
-- [ ] Destructive action confirmation exists.
-
----
-
-## 7. Copywriting
-
-- [ ] UI copy uses Indonesian when appropriate.
-- [ ] Button labels use clear verbs.
-- [ ] Error messages are specific.
-- [ ] Success messages explain what happened.
-- [ ] Empty states explain next action.
-- [ ] Technical jargon is avoided for citizen-facing screens.
-
----
-
-## 8. Anti AI Slop
-
-- [ ] No random gradients.
-- [ ] No excessive decorative icons.
-- [ ] No fake dashboard metrics without context.
-- [ ] No inconsistent cards.
-- [ ] No low-contrast gray text.
-- [ ] No generic SaaS hero section inside admin panel.
-- [ ] No meaningless visual effects.
-
+| Area | Ask of the screen | How to check | Rule source |
+|---|---|---|---|
+| Intent | Can a first-time user say what to do here from the `h1` and the first paragraph? | read the top of the page only | `../rules/writing-tone.md` |
+| Actions | Is there one primary button, and do the others look quieter? | count `primary` per view | `../rules/components.md` |
+| Order | Does the thing the user came for appear before supporting content, at 375px too? | screenshot both widths | `../rules/design-principles.md` |
+| Spacing | Do gaps come from the IDDS scale, with tighter gaps inside a group than between groups? | rendered audit, `spacing-off-scale` | `../rules/spacing.md` |
+| Type | Do sizes come from the scale, with heading levels that do not skip? | inspect headings | `../rules/typography.md` |
+| Color | Is brand color kept for action and identity, and status color always paired with text? | view in grayscale | `../rules/color-system.md` |
+| Components | Is an IDDS component used where one exists, and known gaps patched? | `check_idds.py`, `../implementation/known-gaps.md` | `../rules/components.md` |
+| States | Are loading, empty, no-result, error, success and disabled designed where they can happen? | force each one | `../workflows/harden.md` |
+| Data | Does every number show its period and source, with nothing invented? | trace each value | `../rules/anti-ai-slop.md` |
+| Restraint | Would anything be missed if this gradient, icon or card were removed? | remove it and look | `../rules/anti-ai-slop.md` |

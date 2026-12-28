@@ -1,117 +1,11 @@
 # Implementation: SvelteKit Adaptation
 
-## Purpose
+IDDS publishes packages for React, Vue and plain JavaScript (`@idds/js`), not Svelte. A
+SvelteKit app therefore **adapts** IDDS: say so in the README and in your report.
 
-Use this guide when applying IDDS principles in SvelteKit applications.
+## Styles
 
-As of this skill version, IDDS publishes packages for React, Vue and plain JavaScript (`@idds/js`), not Svelte. For SvelteKit, use IDDS as a design reference and implement local Svelte components that follow IDDS principles, tokens, patterns, and accessibility requirements.
-
-Do not claim official Svelte package support unless it is explicitly documented by IDDS.
-
----
-
-## Recommended Approach
-
-1. Define IDDS-aligned tokens.
-2. Build local Svelte components.
-3. Mirror the IDDS prop names.
-4. Keep accessibility behavior built in.
-5. Use Tailwind token mapping where helpful.
-6. Document component usage.
-
----
-
-## Suggested Folder Structure
-
-```txt
-src/
-├── lib/
-│   ├── components/
-│   │   ├── ui/
-│   │   │   ├── Button.svelte
-│   │   │   ├── TextInput.svelte
-│   │   │   ├── Select.svelte
-│   │   │   ├── Checkbox.svelte
-│   │   │   ├── Radio.svelte
-│   │   │   ├── Alert.svelte
-│   │   │   ├── Badge.svelte
-│   │   │   ├── Card.svelte
-│   │   │   ├── Modal.svelte
-│   │   │   ├── Drawer.svelte
-│   │   │   ├── Table.svelte
-│   │   │   ├── Pagination.svelte
-│   │   │   ├── Stepper.svelte
-│   │   │   └── FileUpload.svelte
-│   │   ├── layout/
-│   │   └── patterns/
-│   ├── tokens/
-│   │   ├── colors.ts
-│   │   ├── spacing.ts
-│   │   └── typography.ts
-│   └── utils/
-├── routes/
-└── app.css
-```
-
----
-
-## Component API Rules
-
-Mirror IDDS prop names instead of raw styling props.
-
-Example Button props:
-
-```ts
-type ButtonHierarchy = 'primary' | 'secondary' | 'tertiary' | 'link'
-type ButtonSize = 'sm' | 'md' | 'lg'
-```
-
-Avoid:
-
-```svelte
-<Button color="blue" padding="17px" shadow="big" />
-```
-
-Prefer:
-
-```svelte
-<Button hierarchy="primary" size="md">Kirim Pengajuan</Button>
-```
-
----
-
-## Example Button Component Direction
-
-```svelte
-<script lang="ts">
-  export let hierarchy: 'primary' | 'secondary' | 'tertiary' | 'link' = 'primary'
-  export let size: 'sm' | 'md' | 'lg' = 'md'
-  export let disabled = false
-  export let loading = false
-  export let type: 'button' | 'submit' | 'reset' = 'button'
-</script>
-
-<button
-  {type}
-  {disabled}
-  aria-busy={loading}
-  class="idds-button"
-  data-hierarchy={hierarchy}
-  data-size={size}
->
-  {#if loading}
-    <span aria-hidden="true">Memproses...</span>
-  {:else}
-    <slot />
-  {/if}
-</button>
-```
-
----
-
-## Token Strategy
-
-Install `@idds/styles` and reuse the real tokens; do not copy hex values.
+Install `@idds/styles` and reuse its variables; do not copy hex values.
 
 ```ts
 // src/routes/+layout.svelte <script>
@@ -124,61 +18,38 @@ import '../app.css' // copy of the skill's assets/idds-theme.css
 <html lang="id" data-brand="inagov" data-theme="light">
 ```
 
-Local components then use the same utilities as React (`bg-primary-primary`,
-`text-content-primary`, `border-stroke-primary`). Read `vanilla-idds.md` before using it (package bugs). `@idds/js` is an alternative for widgets
-such as date pickers.
+Utilities are then the same as in React: `bg-primary-primary`, `text-content-primary`,
+`border-stroke-primary`.
 
----
+## Components
 
-## SvelteKit Layout Rules
+| Need | Choose |
+|---|---|
+| button, input, card, badge, table | your own Svelte component on native elements |
+| date picker and other complex widgets | `@idds/js`, after reading `vanilla-idds.md` and `known-gaps.md` |
 
-For government apps:
+Give your component the IDDS prop names (`hierarchy`, `size`, `disabled`), not styling props,
+so a later switch is cheap and reviewers can compare with the official docs. The example uses
+Svelte 5 syntax. `type` defaults to `button`; pass `type="submit"` to send a form.
 
-- Use route groups for public and admin areas.
-- Use server-side validation for official forms.
-- Use progressive enhancement for forms.
-- Avoid JavaScript-only critical flows where possible.
-- Keep HTML semantic.
+```svelte
+<script lang="ts">
+  let { hierarchy = 'primary', size = 'md', type = 'button', loading = false, children, ...rest } = $props()
+</script>
 
-Suggested routing:
-
-```txt
-src/routes/
-├── +layout.svelte
-├── +page.svelte
-├── layanan/
-│   ├── +page.svelte
-│   └── [slug]/+page.svelte
-├── status/+page.svelte
-└── admin/
-    ├── +layout.svelte
-    ├── +page.svelte
-    ├── pengajuan/+page.svelte
-    └── pengguna/+page.svelte
+<button {type} class="idds-button" data-hierarchy={hierarchy} data-size={size} aria-busy={loading} {...rest}>
+  {#if loading}Memproses…{:else}{@render children()}{/if}
+</button>
 ```
 
----
+Style `.idds-button` with the variables above, and keep the visible focus ring.
 
-## AI Implementation Rules
+## Forms
 
-When generating SvelteKit code, the AI must:
+Use form actions with server-side validation, then enhance them. A request should still
+submit without client JavaScript.
 
-- State that this is an IDDS adaptation, not official package usage.
-- Use tokens instead of arbitrary classes.
-- Use accessible Svelte components.
-- Provide loading/error/empty states.
-- Use Indonesian UI copy.
-- Keep layout calm and government-appropriate.
-- Avoid generic SaaS decoration.
+## Check
 
----
-
-## Review Checklist
-
-- Is the implementation honest about adaptation status?
-- Are components reusable?
-- Are props semantic?
-- Are tokens centralized?
-- Are components accessible?
-- Are states implemented?
-- Is the UI visually aligned with IDDS principles?
+The rendered audit (`scripts/audit-page.mjs`) works on any framework. Rules that look for
+IDDS class names do not apply to your own components, so review those by hand.

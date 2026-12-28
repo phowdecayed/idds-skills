@@ -1,103 +1,17 @@
-# Checklist: Government Application Review
+# Public-service fitness criteria
 
-Criteria for `../workflows/audit.md`, which defines how to run it and report.
+Used by `../workflows/audit.md`. Skill convention: IDDS does not publish this list. It asks
+whether a resident or officer can finish the job and trust the result.
 
-## Purpose
-
-Use this checklist to evaluate whether an application screen is suitable for Indonesian government/public-service use.
-
----
-
-## 1. Institutional Fit
-
-- [ ] The UI feels official and trustworthy.
-- [ ] The interface avoids generic SaaS marketing style.
-- [ ] The brand color is controlled and not excessive.
-- [ ] The page uses clear government/service terminology.
-- [ ] The product identity is visible but not overwhelming.
-
----
-
-## 2. Public-Service Clarity
-
-- [ ] Users can understand what service is provided.
-- [ ] Requirements are clear before submission.
-- [ ] Processing status is clear.
-- [ ] Next steps are explained.
-- [ ] Contact/help path is available when relevant.
-
----
-
-## 3. Administrative Reliability
-
-- [ ] Data entry is structured.
-- [ ] Required fields are clear.
-- [ ] Validation is strict enough for official data.
-- [ ] Review step exists before official submission.
-- [ ] Destructive actions require confirmation.
-- [ ] Audit-relevant information is visible where needed.
-
----
-
-## 4. Role and Permission Awareness
-
-- [ ] Navigation matches user role.
-- [ ] Restricted actions are hidden or disabled with reason.
-- [ ] Approval actions are only visible to authorized roles.
-- [ ] User/tenant context is visible.
-- [ ] Multi-tenant boundaries are clear.
-
----
-
-## 5. Document and Verification Workflow
-
-- [ ] Uploaded files show type/size requirements.
-- [ ] File upload errors are specific.
-- [ ] Verification status is visible.
-- [ ] Rejection includes notes/reason.
-- [ ] Approved documents are clearly marked.
-- [ ] QR/check mechanism is explained if used.
-
----
-
-## 6. Dashboard and Reporting
-
-- [ ] Metrics are prioritized.
-- [ ] Data period is visible.
-- [ ] Charts are readable.
-- [ ] Tables support search/filter/pagination.
-- [ ] Export actions are clear.
-- [ ] No fake or decorative metrics are shown.
-
----
-
-## 7. Copywriting
-
-- [ ] Indonesian copy is clear and official.
-- [ ] Technical jargon is minimized.
-- [ ] Error messages are actionable.
-- [ ] Status terms are consistent.
-- [ ] Empty states are helpful.
-
----
-
-## 8. Accessibility and Inclusion
-
-- [ ] Keyboard navigation works.
-- [ ] Text is readable.
-- [ ] Color contrast is acceptable.
-- [ ] Labels are visible.
-- [ ] Status does not rely only on color.
-- [ ] Mobile users can complete critical tasks.
-
----
-
-## 9. Production Readiness
-
-- [ ] Loading/empty/error states exist.
-- [ ] Responsive behavior is defined.
-- [ ] Components are reusable.
-- [ ] Design tokens are used.
-- [ ] No arbitrary styling values dominate.
-- [ ] Implementation notes are clear.
-
+| Question | Look for | Red flag |
+|---|---|---|
+| Who runs this? | agency name and logo, a way to reach help | no owner visible; invented seal or logo |
+| What do I need before starting? | requirements, format and size limits, cost and duration only if real | requirements appear after the form is filled |
+| Can I check before sending? | a review step for official submissions, confirmation for destructive ones | one click submits or deletes |
+| What happens next? | ticket number, current status, next step, where to check again | "Berhasil" and nothing else |
+| Why was it rejected? | the reason and how to fix it, next to the item | status badge without a note |
+| Am I allowed to do this? | menus and actions follow the role; blocked actions say why | approval buttons shown to everyone |
+| Whose data is this? | the active unit or region is always visible | switching tenant looks identical |
+| Who changed it? | actor and time on records that need an audit trail | history that can be edited silently |
+| Is the language consistent? | one term per status and object, in plain Indonesian | "Ditolak" and "Tidak Disetujui" for one state |
+| Is only needed data asked? | each sensitive field has a reason | NIK requested without purpose |

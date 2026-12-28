@@ -9,7 +9,7 @@
     "gaps:latest": "node gaps.mjs --latest",
     "preview": "node build-preview.mjs",
     "setup:all": "npm ci && npx playwright-core install chromium-headless-shell firefox webkit",
-    "test:all-browsers": "npm test && BROWSER=firefox npm test && BROWSER=webkit npm test"
+    "test:all-browsers": "npm test && BROWSER=webkit npm test && BROWSER=firefox npm test"
   },
   "dependencies": {
     "@idds/js": "1.6.9",

@@ -20,4 +20,7 @@ npm run preview    # regenerate templates/preview
 Not covered: `assets/tailwind-v3.config.js` (checked by hand with tailwindcss 3.4.19),
 `assets/theme-configurator.html`, `patterns/` and `rules/` wording, dark mode screens.
 
+The suite passes in Chromium and with `BROWSER=webkit`. Playwright's Firefox did not start on
+macOS 27.3, so Firefox is unverified and `npm run test:all-browsers` fails there at its last step.
+
 After upgrading a pinned version: update `known-gaps.md`, run `npm test` and `npm run gaps`.

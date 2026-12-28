@@ -13,11 +13,17 @@ tagged yet; versions are the ones written in `SKILL.md`.
 - Gap probes for `Alert`, `Chip`, `Badge`, `RadioInput` and `TextField` colors.
 - `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`.
 
+### Changed
+
+- Rewrote checklists, page patterns, the SvelteKit guide and sample data that still carried
+  text from the original repository.
+
 ### Fixed
 
 - `assets/idds-theme.css` left the page white in dark mode while the text turned light.
 - `templates/shared/idds-fixes.css`: contrast of package components, mostly in dark mode.
 - Public page template: link color in dark mode.
+- Drawer focus did not return to the opening button in Safari.
 
 ## [2.0.0] - 2026-12-28
 

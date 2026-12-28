@@ -4,6 +4,15 @@ import { useEffect } from 'react'
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])'
 
+// Safari does not focus a button on click, so remember what the pointer pressed.
+let pressed = null
+if (typeof document !== 'undefined')
+  document.addEventListener(
+    'pointerdown',
+    (event) => (pressed = /** @type {Element} */ (event.target).closest?.(FOCUSABLE) ?? null),
+    true,
+  )
+
 /**
  * Drawer has no dialog role or focus handling. Give it `panelClassName={name}` and call
  * useDrawerDialog(open, name, label). Escape is already handled by Drawer.
@@ -11,7 +20,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,t
 export function useDrawerDialog(open, panelClass, label) {
   useEffect(() => {
     if (!open) return undefined
-    const opener = document.activeElement
+    const opener = document.activeElement === document.body ? pressed : document.activeElement
     let inerted = []
     let panel
     // Drawer mounts its portal after the first render.

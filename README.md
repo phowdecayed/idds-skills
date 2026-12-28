@@ -94,6 +94,12 @@ version changes: update `implementation/component-api.md`, `scripts/idds_exports
 If you installed an earlier version, reinstall: old copies still teach wrong tokens and
 imports.
 
+## Origin
+
+Started from
+[halimdirgantara/ina-digital-design-system-skills](https://github.com/halimdirgantara/ina-digital-design-system-skills)
+and rebuilt in 2.0.
+
 ## Project
 
 - [Changelog](CHANGELOG.md)

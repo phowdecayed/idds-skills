@@ -118,7 +118,7 @@ describe('audit on a page that does not use IDDS', () => {
     const bad = await start(dir)
     try {
       const page = await bad.browser.newPage({ viewport: { width: 375, height: 800 } })
-      await page.goto(`${bad.url}/bad/index.html`)
+      await page.goto(`${bad.url}/bad/index.html`, { waitUntil: 'networkidle' })
       await page.waitForSelector('.top')
       const rules = (await audit(page)).findings.map((f) => f.rule)
       for (const rule of ['idds-css-missing', 'field-without-label', 'text-contrast', 'font-not-inter', 'spacing-off-scale', 'html-lang', 'gradient'])

@@ -1,172 +1,41 @@
 # Pattern: Admin Panel
 
-**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
-skill's advice, not official rules.
+For staff who process records. **Skill convention**: IDDS has no admin-panel pattern, so the
+parts come from its sidebar, table and dashboard guides.
 
-## Purpose
+## Shell
 
-Use this pattern for internal government, village, or institutional management systems.
+| Width | Navigation | Contextual detail |
+|---|---|---|
+| Desktop | sidebar plus a slim top bar | drawer on the right |
+| Mobile | top bar with a menu button that opens a drawer | bottom sheet |
 
----
+- Sidebar: product or agency identity, grouped labelled items, a current item marked by more
+  than color, and the unit the user is working in. Keep nesting shallow.
+- Top bar: only what works everywhere (breadcrumb, search, help, account).
+- Each page: a title naming the object ("Pengajuan Surat"), one line of context, at most one
+  primary action.
 
-## Suitable For
+## Choose the page type
 
-- Super admin panel
-- Village operator dashboard
-- Service verification back office
-- Tenant management
-- User/role management
-- Audit log system
-- Configuration pages
-
----
-
-## Layout Structure
-
-Recommended desktop layout:
-
-1. Sidebar navigation
-2. Top bar
-3. Main content header
-4. Content area
-5. Optional right drawer for contextual detail
-
-Recommended mobile layout:
-
-1. Top bar
-2. Collapsible navigation drawer
-3. Main content
-4. Sticky action when needed
-
----
-
-## Sidebar Rules
-
-Sidebar should contain:
-
-- Product/agency identity
-- Primary navigation
-- Grouped menu sections
-- Active state
-- User/tenant context
-
-Avoid:
-
-- Too many menu items.
-- Icons without labels.
-- Random decorative icons.
-- Nested menus deeper than necessary.
-
----
-
-## Top Bar Rules
-
-Top bar may contain:
-
-- Breadcrumb
-- Search
-- Notification
-- Help
-- User menu
-- Theme toggle if supported
-
-Keep it compact.
-
----
-
-## Page Header Rules
-
-Each admin page should have:
-
-- Clear title
-- Short description
-- Primary action if relevant
-- Optional status/filter context
-
-Example:
-
-```txt
-Manajemen Desa
-Kelola data desa, status langganan, dan konfigurasi nomor layanan.
-```
-
----
-
-## Content Patterns
-
-Use the appropriate pattern:
-
-- Dashboard: summary and monitoring
-- Table management: records and actions
-- Detail page: official review and audit trail
-- Form: create/edit configuration
-- Empty state: no data yet
-
----
-
-## Role-Aware Navigation
-
-Navigation must respect roles:
-
-| Role | Navigation Priority |
+| The officer wants to | Use |
 |---|---|
-| Super Admin | Tenant, billing, users, audit, system settings |
-| Admin Desa | Layanan, operator, warga, dokumen, laporan |
-| Operator | Pengajuan, verifikasi, warga |
-| Verifier | Review, approval queue, history |
-| Viewer | Dashboard, reports, read-only detail |
+| see what needs attention | `dashboard.md` |
+| find and act on many records | `table-management.md` |
+| decide one case | a detail page (below) |
+| enter or change settings | a form with a save action |
+| start from nothing | `empty-state.md` |
 
----
+## Detail page
 
-## Audit-Friendly Design
+Order by the decision: identity and status, submitted data, attachments, decision controls,
+history. History shows who, when, what changed and the decision note.
 
-For government systems, detail pages should show:
+## Roles
 
-- Created by
-- Created at
-- Last updated
-- Status history
-- Decision notes
-- File/document history
-- Actor identity
+Ask which roles exist; do not invent a hierarchy. Hide what a role can never do. Disable and
+explain what it cannot do yet. The server must enforce both.
 
----
+## Check
 
-## Visual Rules
-
-- Use neutral background.
-- Use consistent card style.
-- Use compact but readable spacing.
-- Prioritize data clarity.
-- Avoid landing-page visual effects inside admin.
-- Use semantic badges for statuses.
-
----
-
-## Accessibility
-
-- Sidebar must be keyboard navigable.
-- Active menu state must not rely on color only.
-- Top bar controls need accessible names.
-- Data tables must be semantic.
-- Drawers/modals must manage focus.
-
----
-
-## AI Prompt Snippet
-
-```txt
-Design an IDDS-aligned admin panel for an Indonesian government application. Use sidebar navigation, compact top bar, clear page header, neutral surfaces, semantic status badges, accessible tables/forms, role-aware navigation, and audit-friendly detail sections. Avoid generic SaaS decoration, large welcome heroes, random gradients, and meaningless icons.
-```
-
----
-
-## Review Checklist
-
-- Is navigation role-aware?
-- Is the active section clear?
-- Is content hierarchy strong?
-- Are admin actions consistent?
-- Are audit details visible where needed?
-- Is the layout usable on mobile?
-- Does it avoid generic SaaS styling?
+Keyboard reaches the sidebar; overlays manage focus; icon-only controls have names.

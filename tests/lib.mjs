@@ -38,7 +38,11 @@ export async function start(root, plugins = [tailwind(), react()]) {
     cacheDir: join(root, '.vite'), server: { port: 0 },
   })
   await server.listen()
-  const browser = await playwright[BROWSER].launch()
+  // An open server would keep the test process alive when the browser cannot start.
+  const browser = await playwright[BROWSER].launch({ timeout: 60_000 }).catch(async (error) => {
+    await server.close()
+    throw error
+  })
   return {
     server, browser,
     url: `http://localhost:${server.httpServer.address().port}`,
