@@ -170,3 +170,35 @@ describe('contrast fixes', () => {
     }
   })
 })
+
+describe('dark mode', () => {
+  let env
+  before(async () => {
+    const dir = prepare('darkmode')
+    cpSync(join(TESTS, 'fixtures/gallery'), join(dir, 'gallery'), { recursive: true })
+    env = await start(dir)
+  })
+  after(() => env.close())
+
+  const contrast = async (path, mode, width = 1280) => {
+    const page = await env.browser.newPage({ viewport: { width, height: 900 } })
+    await page.goto(`${env.url}/${path}`)
+    await page.waitForSelector('h1')
+    await page.evaluate((theme) => document.documentElement.setAttribute('data-theme', theme), mode)
+    await page.waitForTimeout(1200)
+    const result = await audit(page)
+    await page.close()
+    return result.findings.filter((f) => f.rule === 'text-contrast').flatMap((f) => f.examples.map((e) => `${e.element} ${e.detail}`))
+  }
+
+  it('common components with the fixes pass contrast in light and dark', async () => {
+    assert.deepEqual(await contrast('gallery/index.html', 'light'), [])
+    assert.deepEqual(await contrast('gallery/index.html', 'dark'), [])
+  })
+
+  for (const hash of ['publik', 'katalog', 'dashboard', 'formulir', 'error']) {
+    it(`${hash} template passes contrast in dark mode`, async () => {
+      assert.deepEqual(await contrast(`app/live.html#${hash}`, 'dark', 375), [])
+    })
+  }
+})

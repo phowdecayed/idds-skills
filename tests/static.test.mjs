@@ -1,12 +1,16 @@
 // Checks that need no browser.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, copyFileSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
-import { describe, it } from 'node:test'
+import { after, before, describe, it } from 'node:test'
 import { applyAudit } from '../scripts/requirements.mjs'
 import { MANUAL_OK, PROBES } from './probes.mjs'
-import { REPO, TESTS, prepare } from './lib.mjs'
+import { BROWSER, REPO, TESTS, WORK, audit, prepare } from './lib.mjs'
+import * as playwright from 'playwright-core'
+import postcss from 'postcss'
+import tailwind3 from 'tailwindcss3'
+import { pathToFileURL } from 'node:url'
 
 const read = (file) => readFileSync(join(REPO, file), 'utf8')
 const docs = globSync(['*.md', '{rules,patterns,workflows,implementation,checklists,templates,assets}/**/*.md'], { cwd: REPO })
@@ -140,5 +144,57 @@ describe('requirement table', () => {
   it('build.md gives every row an id', () => {
     const map = read('workflows/build.md').split('| id | Part |')[1].split('\n\n')[0].split('\n').slice(2)
     for (const line of map) assert.match(line, /^\| `[a-z]+` \|/)
+  })
+})
+
+describe('tailwind v3 config', () => {
+  it('generates the IDDS colors, type scale and dark selector', async () => {
+    const dir = join(WORK, 'tailwind3')
+    mkdirSync(dir, { recursive: true })
+    copyFileSync(join(REPO, 'assets/tailwind-v3.config.js'), join(dir, 'tailwind.config.mjs'))
+    const { default: config } = await import(pathToFileURL(join(dir, 'tailwind.config.mjs')))
+    const raw = '<i class="bg-primary-primary text-content-secondary text-h4 font-sans dark:text-guide-300"></i>'
+    const { css } = await postcss([tailwind3({ ...config, content: [{ raw }] })]).process('@tailwind utilities;', { from: undefined })
+    assert.match(css, /\.bg-primary-primary\s*\{[^}]*var\(--ina-primary-primary/)
+    assert.match(css, /\.text-content-secondary\s*\{[^}]*var\(--ina-/)
+    assert.match(css, /\.text-h4\s*\{\s*font-size: 28px;\s*line-height: 36px/)
+    assert.match(css, /Inter/)
+    assert.match(css, /data-theme="dark"/)
+  })
+})
+
+describe('theme configurator', () => {
+  let browser, page
+  const errors = []
+  before(async () => {
+    browser = await playwright[BROWSER].launch()
+    page = await browser.newPage()
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.goto(pathToFileURL(join(REPO, 'assets/theme-configurator.html')).href)
+  })
+  after(() => browser.close())
+
+  it('renders the scale and contrast table and has no audit errors of its own', async () => {
+    assert.equal(await page.locator('#primaryScale .swatch').count(), 11)
+    assert.ok(await page.locator('#contrast tr').count() >= 5)
+    const result = await audit(page)
+    assert.deepEqual(result.findings.filter((f) => f.rule === 'text-contrast' || /name|label/.test(f.rule)), [])
+  })
+
+  it('reports a bad color and recovers', async () => {
+    await page.fill('#primary', 'hijau')
+    assert.notEqual(await page.locator('#error').textContent(), '')
+    assert.equal(await page.getAttribute('#primary', 'aria-invalid'), 'true')
+    await page.fill('#primary', '#0f766e')
+    assert.equal(await page.locator('#error').textContent(), '')
+  })
+
+  it('passes contrast with the suggested color and switches to an official brand', async () => {
+    assert.ok(await page.locator('#contrast .fail').count() > 0)
+    await page.check('#suggested')
+    assert.equal(await page.locator('#contrast .fail').count(), 0)
+    await page.selectOption('#preset', 'panrb')
+    assert.match(await page.locator('#exports pre').first().textContent(), /tailwind\/css\/panrb\.css/)
+    assert.deepEqual(errors, [])
   })
 })

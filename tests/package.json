@@ -7,7 +7,9 @@
     "test": "node --test --test-concurrency=1 static.test.mjs browser.test.mjs",
     "gaps": "node gaps.mjs",
     "gaps:latest": "node gaps.mjs --latest",
-    "preview": "node build-preview.mjs"
+    "preview": "node build-preview.mjs",
+    "setup:all": "npm ci && npx playwright-core install chromium-headless-shell firefox webkit",
+    "test:all-browsers": "npm test && BROWSER=firefox npm test && BROWSER=webkit npm test"
   },
   "dependencies": {
     "@idds/js": "1.6.9",
@@ -20,9 +22,11 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "playwright-core": "1.66.1",
+    "postcss": "8.5.35",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwindcss": "4.3.5",
+    "tailwindcss3": "npm:tailwindcss@3.4.19",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vue": "3.5.48"

@@ -26,9 +26,27 @@
 }
 
 /* Caution title is about 1.7:1; later Stepper steps about 2.5:1; primary hover lightens to below 4.5:1. */
-:root:not([data-theme='dark']) .ina-alert.ina-alert--caution .ina-alert__title { color: var(--ina-warning-700); }
+.ina-alert.ina-alert--caution .ina-alert__title { color: var(--ina-warning-700); }
 .ina-stepper { --ina-content-tertiary: var(--ina-neutral-500); }
 [data-theme='dark'] .ina-stepper { --ina-content-tertiary: var(--ina-neutral-400); }
 :root:not([data-theme='dark']) .ina-button.ina-button--primary:hover:not(:disabled) {
   background-color: color-mix(in srgb, var(--ina-primary-primary) 90%, #000);
 }
+
+/* Alert boxes stay light in dark mode, but their text turns light (about 1.1:1). Info title is 4.35:1. */
+[data-theme='dark'] .ina-alert:not(.ina-alert--neutral) .ina-alert__description { color: var(--ina-neutral-800); }
+.ina-alert.ina-alert--info .ina-alert__title { color: var(--ina-guide-600); }
+/* Unselected chips keep a light background in dark mode (about 1:1); filled selected is 2.8:1. */
+[data-theme='dark'] .ina-chip__item:not(.ina-chip__item--selected):not(.ina-chip__item--disabled) { background-color: var(--ina-background-primary); }
+.ina-chip__item--variant-filled.ina-chip__item--selected { background-color: var(--ina-primary-600); border-color: var(--ina-primary-600); }
+/* Soft brand badge is 3.6:1. */
+.ina-badge--soft.ina-badge--brand { color: var(--ina-primary-700); }
+/* Radio group label stays dark in dark mode. */
+.ina-radio-input__main-label { color: var(--ina-content-primary); }
+/* Required mark and error text are 4.49:1 in dark mode. */
+[data-theme='dark'] [class*='__required'],
+:root[data-theme='dark'] [class*='__helper-text'][class*='__helper-text--error'][class] { color: var(--ina-red-300); }
+/* Filled brand badge follows the button text color in dark mode. */
+[data-theme='dark'] .ina-badge--fill.ina-badge--brand { color: var(--ina-base-white); }
+/* Dark primary button is 3.5:1 for these brands. */
+[data-theme='dark']:is([data-brand='inagov'], [data-brand='lan'], [data-brand='bgn'], [data-brand='bkn']) { --ina-primary-primary: var(--ina-primary-300); }

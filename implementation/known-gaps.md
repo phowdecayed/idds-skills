@@ -17,7 +17,7 @@ Hooks and CSS named below live in `../templates/shared/idds-a11y.js` and
 | `Alert` | `alert.mobile-10px`, `alert.caution-contrast` | message is 10px on mobile; `critical` title about 3.6:1, `caution` title about 1.7:1 | `idds-fixes.css` |
 | `Avatar` | `avatar.initials-10px` | `size={32}` renders initials at 10px on mobile widths | use 40 or larger for initials |
 | `Badge` | `badge.neutral-dark` | `variant="neutral"` text equals its background in dark mode | use `info`, or override in dark mode |
-| `Button` | `button.sm-10px`, `button.dark-contrast`, `button.hover-contrast` | `size="sm"` label is 10px on mobile; primary text about 3.5:1 in dark mode for `inagov` and drops below 4.5:1 on hover | `md` for mobile actions; dark override in `component-api.md`; hover in `idds-fixes.css` |
+| `Button` | `button.sm-10px`, `button.dark-contrast`, `button.hover-contrast` | `size="sm"` label is 10px on mobile; primary text about 3.5:1 in dark mode for `inagov` and drops below 4.5:1 on hover | `md` for mobile actions; dark override in `component-api.md`; hover and dark override in `idds-fixes.css` |
 | `Card` | `card.empty-media` | without `mediaSrc` an empty media box stays | `CardPlain`, max width 400px |
 | `CardPlain` | `cardplain.stretches` | flex column, so buttons and badges stretch; has its own padding (12px mobile) | `items-start`; no extra `p-*` |
 | `Chip` | `chip.no-pressed`, `chip.wraps` | no `aria-pressed`; wraps onto several lines | `useChipPressed` + `.chips-row` |
@@ -27,6 +27,11 @@ Hooks and CSS named below live in `../templates/shared/idds-a11y.js` and
 | `Pagination` | `pagination.unnamed-arrows` | arrow buttons have no accessible name | `usePaginationLabels`; report upstream |
 | `PhoneInput` | `phoneinput.small-target` | with Tailwind preflight the country button is 18px high on mobile | report upstream |
 | `SelectDropdown` | `selectdropdown.unlabelled` | the visible label is not associated with its input | check with the audit; if it matters use a native `<select>` with a `<label>` |
+| `Alert` (dark) | `alert.dark-description`, `alert.info-contrast` | description about 1.1:1 on the light box in dark mode; `info` title 4.35:1 in both modes | `idds-fixes.css` |
+| `Chip` (color) | `chip.dark-unreadable`, `chip.filled-selected-contrast` | unselected chips are white on white in dark mode; filled selected about 2.8:1 | `idds-fixes.css` |
+| `Badge` (brand) | `badge.brand-contrast` | soft brand badge below 4.5:1 | `idds-fixes.css` |
+| `RadioInput` (dark) | `radio.dark-label` | group label stays dark on a dark page | `idds-fixes.css` |
+| `TextField` (dark) | `textfield.dark-error-contrast` | error text and required mark about 4.49:1 | `idds-fixes.css` |
 | `Stepper` | `stepper.inactive-contrast` | labels and numbers of later steps about 2.5:1 | `idds-fixes.css` |
 | `TextField`, `TextArea`, `PasswordInput` | `textfield.label-id`, `textfield.no-invalid` | `id` comes from the label, so "Kata sandi" breaks `aria-describedby`; no `aria-invalid` | pass an `id` without spaces and `aria-invalid` |
 | Any input | `input.placeholder-contrast`, `input.required-contrast` | placeholder about 2.5:1; required mark and error text about 4.1:1 | `idds-fixes.css`; never put required information only in a placeholder |

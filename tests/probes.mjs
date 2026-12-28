@@ -11,6 +11,11 @@ const vue = (setup, check, extra = {}) => ({ kind: 'vue', element: setup, check,
 const js = (run, extra = {}) => ({ kind: 'js', check: run, ...extra })
 const click = async (page, selector) => { await page.locator(selector).first().click(); await page.waitForTimeout(400) }
 
+const dark = async (p) => {
+  await p.evaluate(() => { document.documentElement.setAttribute('data-theme', 'dark'); document.body.style.background = 'var(--ina-background-primary)' })
+  await p.waitForTimeout(600)
+}
+
 export const PROBES = {
   'accordion.closed-focusable': react(`h(I.Accordion, { title: 'T' }, h('button', null, 'di dalam'))`,
     `getComputedStyle($$('button').at(-1)).visibility === 'visible'`),
@@ -51,6 +56,13 @@ export const PROBES = {
   'button.hover-contrast': react(`h(I.Button, null, 'Kirim')`, `ratio($('button')) < 4.5`, { act: async (p) => { await p.locator('button').hover(); await p.waitForTimeout(500) } }),
   'stepper.inactive-contrast': react(`h(I.Stepper, { steps: [{ label: 'Isi data' }, { label: 'Tinjau' }], currentStep: 0 })`,
     `$$('#root *').filter((e) => !e.children.length && /^(Tinjau|2)$/.test(e.textContent.trim())).some((e) => ratio(e) < 4.5)`),
+  'alert.dark-description': react(`h(I.Alert, { variant: 'info', title: 'T', message: 'Pesan' })`, `ratio($('.ina-alert__description')) < 4.5`, { act: dark }),
+  'alert.info-contrast': react(`h(I.Alert, { variant: 'info', title: 'Info', message: 'x' })`, `ratio($('.ina-alert__title')) < 4.5`),
+  'chip.dark-unreadable': react(`h(I.Chip, { options: [{ label: 'Biasa', value: '1' }], onSelect() {} })`, `ratio($('.ina-chip__item')) < 4.5`, { act: dark }),
+  'chip.filled-selected-contrast': react(`h(I.Chip, { variant: 'filled', options: [{ label: 'Isi', value: '1' }], selected: '1', onSelect() {} })`, `ratio($('.ina-chip__item')) < 4.5`),
+  'badge.brand-contrast': react(`h(I.Badge, { variant: 'brand' }, 'brand')`, `ratio($('.ina-badge')) < 4.5`),
+  'radio.dark-label': react(`h(I.RadioInput, { label: 'Jenis', options: [{ label: 'A', value: 'a' }], value: 'a', onChange() {} })`, `ratio($('.ina-radio-input__main-label')) < 4.5`, { act: dark }),
+  'textfield.dark-error-contrast': react(`h(I.TextField, { label: 'Nama', required: true, status: 'error', statusMessage: 'Belum diisi.' })`, `ratio($('.ina-text-field__helper-text--error')) < 4.5`, { act: dark }),
   'textfield.label-id': react(`h(I.TextField, { label: 'Kata sandi', status: 'error', statusMessage: 'x' })`,
     `($('input').getAttribute('aria-describedby') || '').split(' ').some((id) => !document.getElementById(id))`),
   'textfield.no-invalid': react(`h(I.TextField, { label: 'Nama', status: 'error', statusMessage: 'x' })`,

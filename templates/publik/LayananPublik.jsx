@@ -71,7 +71,7 @@ export function LayananPublik({ state = 'ready', onRetry = () => window.location
                 <CardPlain className="h-full gap-3">
                   <h2 className="text-body font-semibold">{service.title}</h2>
                   <p className="text-content-secondary">{service.description}</p>
-                  <a className="text-guide-600 underline" href={`#/layanan/${service.id}`}>
+                  <a className="text-guide-600 underline dark:text-guide-300" href={`#/layanan/${service.id}`}>
                     Lihat persyaratan {service.title.toLowerCase()}
                   </a>
                 </CardPlain>

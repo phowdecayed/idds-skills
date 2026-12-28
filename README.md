@@ -94,6 +94,12 @@ version changes: update `implementation/component-api.md`, `scripts/idds_exports
 If you installed an earlier version, reinstall: old copies still teach wrong tokens and
 imports.
 
+## Project
+
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+
 ## References
 
 - [Foundation](https://design.inadigital.go.id/foundation)

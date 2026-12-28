@@ -53,3 +53,8 @@
   --text-caption-xs: 10px;
   --text-caption-xs--line-height: 12px;
 }
+
+/* Without this the page stays white in dark mode while the token text turns light. */
+@layer base {
+  body { background-color: var(--ina-background-primary); color: var(--ina-content-primary); }
+}

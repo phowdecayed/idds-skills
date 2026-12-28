@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwind from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { chromium } from 'playwright-core'
+import * as playwright from 'playwright-core'
 import { createServer } from 'vite'
 
 export const TESTS = fileURLToPath(new URL('.', import.meta.url)).replace(/\/$/, '')
@@ -28,14 +28,17 @@ export function themeCss(source) {
   return theme.replace("@import 'tailwindcss';", `@import 'tailwindcss' source(none);\n@source '${source}';`)
 }
 
-/** Vite dev server on a free port plus a Chromium instance. */
+/** BROWSER=firefox or BROWSER=webkit runs the same tests in that engine. */
+export const BROWSER = process.env.BROWSER || 'chromium'
+
+/** Vite dev server on a free port plus a browser instance. */
 export async function start(root, plugins = [tailwind(), react()]) {
   const server = await createServer({
     root, plugins, configFile: false, logLevel: 'silent',
     cacheDir: join(root, '.vite'), server: { port: 0 },
   })
   await server.listen()
-  const browser = await chromium.launch()
+  const browser = await playwright[BROWSER].launch()
   return {
     server, browser,
     url: `http://localhost:${server.httpServer.address().port}`,
