@@ -62,10 +62,10 @@ The easiest and recommended way to install this skill is using the `skills` CLI:
 
 ```bash
 # Install to your active project (default)
-npx skills add phowdecayed/ina-digital-design-system-skills
+npx skills add phowdecayed/idds-skills
 
 # Install globally to your agent's global skills directory
-npx skills add phowdecayed/ina-digital-design-system-skills -g
+npx skills add phowdecayed/idds-skills -g
 ```
 
 Alternatively, you can manually copy the repository files into your project's or agent's skills directory:
