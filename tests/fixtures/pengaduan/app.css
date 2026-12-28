@@ -1,0 +1,9 @@
+body { margin: 0; font-family: Arial; background: #eef; }
+.top { background: linear-gradient(90deg, #7c3aed, #ec4899); color: #fff; padding: 18px; font-size: 22px; }
+.wrap { max-width: 900px; margin: auto; padding: 15px; }
+input, textarea { display: block; width: 100%; margin-bottom: 10px; padding: 7px; box-sizing: border-box; }
+.btn { display: inline-block; background: #7c3aed; color: #fff; padding: 7px 14px; border-radius: 20px; cursor: pointer; margin: 5px 0; }
+.card { background: #fff; padding: 13px; margin: 10px 0; box-shadow: 0 8px 30px rgba(0,0,0,.2); border-radius: 18px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; }
+.modal > div { background: #fff; padding: 20px; border-radius: 18px; }
+.foot { text-align: center; color: #999; padding: 20px; }

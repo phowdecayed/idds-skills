@@ -32,6 +32,7 @@ node scripts/brand-theme.mjs --primary '#0f766e' --name dinas-x --out theme-bran
 ```bash
 python3 scripts/check_idds.py src/                 # tokens, imports, props (no dependencies)
 node scripts/audit-page.mjs http://localhost:5173  # needs playwright in your project
+node scripts/audit-page.mjs http://localhost:5173 --requirements idds-requirements.md
 ```
 
 `assets/audit-page.js` also runs in DevTools or any browser tool: call `IddsAudit()`.
@@ -48,7 +49,8 @@ patterns/         page patterns mapped from the official pattern guides
 implementation/   verified component API, Tailwind setup, theming, React, Vue, vanilla JS, shadcn, Svelte
 templates/        React screens (incl. public page), package-gap fixes, static previews
 assets/           Tailwind theme CSS, theme generator and configurator, page audit
-scripts/          checker, theme CLI, page audit runner
+scripts/          checker, theme CLI, page audit runner (fills the requirement table)
+tests/            browser and gap tests, trigger evals (CI in .github/)
 checklists/       review criteria
 ```
 
@@ -87,7 +89,7 @@ halaman pengajuan di src/pages/Pengajuan.tsx".
 
 Source of truth is design.inadigital.go.id and the installed package types. When a package
 version changes: update `implementation/component-api.md`, `scripts/idds_exports.json` and
-the Known gaps table, then re-run the checker on `templates/`.
+`implementation/known-gaps.md` (`npm run gaps:latest` in `tests/`), then re-run `npm test`.
 
 If you installed an earlier version, reinstall: old copies still teach wrong tokens and
 imports.

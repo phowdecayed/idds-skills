@@ -1,6 +1,6 @@
 ---
 name: idds
-description: INA Digital Design System (IDDS) rules, verified APIs, UI audit and brand-theme tools for Indonesian government and public-service UI. Use whenever the user designs, builds, restyles, audits or reviews a screen for government or public services (portal layanan publik, dashboard instansi, aplikasi desa/OPD/dinas, form pengajuan, login/OTP, tabel admin), wants brand colors or color tokens set for an instansi (tema warna, warna primary), asks to audit tampilan or fix UI copy, or mentions IDDS, INA Digital, INAgov, design.inadigital.go.id, @idds/react, @idds/vue or @idds/styles, even without naming the design system.
+description: ALWAYS invoke for any screen, page, form, table, dashboard or UI copy of an Indonesian government or public-service product, even when nobody names a design system (dinas, instansi, OPD, pemda, pemkab, pemkot, kelurahan, kecamatan, desa, kementerian); portal layanan, pengaduan warga, perizinan, pendaftaran, bansos, surat keterangan, login/OTP, admin. Applies to buat, rapikan, ubah, perbaiki tampilan, audit, tulis pesan error, tema warna instansi. Invoke it before or together with brainstorming, design, frontend or UX-writing skills, because it holds the INA Digital Design System (IDDS) rules, verified @idds/react, @idds/vue, @idds/styles APIs, UI audit and brand tokens. Also for any mention of IDDS, INA Digital, INAgov or design.inadigital.go.id. Not for private-sector or personal sites, or when the user requires another design system.
 ---
 
 # INA Digital Design System (IDDS)
@@ -24,6 +24,10 @@ In the rule files, a section marked **IDDS** restates the official docs (URL giv
 A section marked **Skill convention** is this skill's advice; do not present it as an IDDS rule.
 
 ## Before writing any UI
+
+**A project that already uses another UI kit** (MUI, Ant, shadcn, Bootstrap, ...) keeps it:
+fix or extend the screen with that kit, apply the IDDS writing and accessibility rules, and
+say that IDDS components are an option. Switch only when the user asks (`migrate`).
 
 For `build` and `migrate` (a new screen or component, or moving a page to IDDS), no code file
 is created or changed until `idds-requirements.md` exists in the project (`workflows/build.md`
@@ -97,7 +101,7 @@ Reading the rows that match the screen is required, not optional.
 
 | Task | Read |
 |---|---|
-| Any code | `implementation/component-api.md`, `implementation/tailwind-token-mapping.md` |
+| Any code | `implementation/component-api.md`, `implementation/known-gaps.md`, `implementation/tailwind-token-mapping.md` |
 | Choosing or using a component | `rules/components.md`, `implementation/component-mapping.md` |
 | Color, type, spacing | `rules/color-system.md`, `rules/typography.md`, `rules/spacing.md` |
 | Icons, logo, illustration, shadow, overlay | `rules/visual-assets.md` |

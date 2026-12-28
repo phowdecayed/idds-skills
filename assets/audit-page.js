@@ -4,6 +4,16 @@ globalThis.IddsAudit = function IddsAudit(options) {
   const limit = (options && options.limit) || 8
   const SPACING = [0, 1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 80, 128]
   const found = new Map()
+  const RULE_PART = {
+    'idds-header-logo': 'header', 'idds-footer-anatomy': 'footer', 'idds-chip-wraps': 'chips',
+    'idds-card-width': 'cards', 'idds-card-empty-media': 'cards', 'idds-card-media-hidden': 'cards',
+    'idds-drawer-not-dialog': 'overlay',
+  }
+  const PARTS = [
+    ['footer', 'footer'], ['header', 'header'], ['aside', 'sidebar'], ['[role=dialog], .ina-drawer, .ina-modal', 'overlay'],
+    ['.ina-input-search', 'search'], ['.ina-chip', 'chips'], ['.ina-card, .ina-card-plain', 'cards'],
+    ['table, .ina-table', 'table'], ['form', 'form'], ['button, .ina-button', 'buttons'],
+  ]
   const where = (el) => {
     if (el.id) return `#${el.id}`
     const cls = [...el.classList].slice(0, 3).join('.')
@@ -11,8 +21,11 @@ globalThis.IddsAudit = function IddsAudit(options) {
     return `${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}${text ? ` "${text}"` : ''}`
   }
   const add = (severity, rule, detail, el) => {
-    const entry = found.get(rule) || { severity, rule, count: 0, examples: [] }
+    const entry = found.get(rule) || { severity, rule, count: 0, parts: {}, examples: [] }
     entry.count++
+    // Which row of the requirement table (workflows/build.md) this belongs to.
+    const part = RULE_PART[rule] || (el && PARTS.find(([selector]) => el.closest(selector))?.[1]) || (/^(text|font)-/.test(rule) ? 'text' : 'page')
+    entry.parts[part] = (entry.parts[part] || 0) + 1
     if (entry.examples.length < limit) entry.examples.push({ element: el ? where(el) : 'document', detail })
     found.set(rule, entry)
   }

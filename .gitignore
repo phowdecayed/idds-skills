@@ -1,2 +1,5 @@
 .DS_Store
 .impeccable/hook.cache.json
+tests/node_modules/
+tests/.work/
+tests/.work-gaps/

@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Runs assets/audit-page.js at mobile and desktop width, saves screenshots.
 // Needs Playwright in the current project: npm i -D playwright && npx playwright install chromium
-// Usage: node audit-page.mjs <url> [--out dir] [--dark]
+// Usage: node audit-page.mjs <url> [--out dir] [--dark] [--requirements idds-requirements.md]
 import { createRequire } from 'node:module'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { applyAudit } from './requirements.mjs'
 
 const args = process.argv.slice(2)
 const url = args.find((a) => /^(https?|file):/.test(a))
 if (!url) {
-  console.error('Usage: node audit-page.mjs <http(s)|file URL> [--out dir] [--dark]')
+  console.error('Usage: node audit-page.mjs <http(s)|file URL> [--out dir] [--dark] [--requirements file]')
   process.exit(2)
 }
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'idds-audit'
@@ -41,3 +42,10 @@ for (const [label, width, height] of [['mobile', 375, 812], ['desktop', 1280, 90
 }
 await browser.close()
 console.log(JSON.stringify(results, null, 2))
+if (args.includes('--requirements')) {
+  const file = args[args.indexOf('--requirements') + 1]
+  const { markdown, problems } = applyAudit(readFileSync(file, 'utf8'), results)
+  writeFileSync(file, markdown)
+  console.error(problems.join('\n') || `${file}: audit column updated`)
+  if (problems.length) process.exitCode = 1
+}

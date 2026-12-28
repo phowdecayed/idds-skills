@@ -1,0 +1,18 @@
+[
+  { "trigger": true, "prompt": "buatkan form pengaduan warga untuk dinas, pakai React" },
+  { "trigger": true, "prompt": "rapikan tampilan dashboard admin kelurahan saya, tabelnya berantakan di HP" },
+  { "trigger": true, "prompt": "bikin halaman login dan OTP untuk aplikasi layanan publik pemerintah kabupaten" },
+  { "trigger": true, "prompt": "halaman daftar layanan di portal pemda kami mau dibuat ulang, ada pencarian dan filter kategori" },
+  { "trigger": true, "prompt": "cek tampilan aplikasi perizinan OPD ini, sudah sesuai standar desain pemerintah belum?" },
+  { "trigger": true, "prompt": "warna utama instansi kami #0f766e, tolong jadikan token tema untuk aplikasi layanannya" },
+  { "trigger": true, "prompt": "pesan error di formulir pendaftaran bansos kami membingungkan warga, tolong perbaiki kalimatnya" },
+  { "trigger": true, "prompt": "buat halaman pengajuan surat keterangan domisili untuk aplikasi desa" },
+  { "trigger": false, "prompt": "buatkan landing page untuk kedai kopi saya, suasananya hangat" },
+  { "trigger": false, "prompt": "buatkan rekap realisasi anggaran dinas dalam file Excel dari data CSV" },
+  { "trigger": false, "prompt": "bikin form kontak untuk portofolio pribadi saya pakai Tailwind" },
+  { "trigger": false, "prompt": "portal dinas ini wajib pakai Material UI sesuai kontrak, tolong buatkan halaman tabelnya dengan MUI" },
+  { "trigger": false, "prompt": "optimalkan query SQL laporan pegawai dinas yang lambat" },
+  { "trigger": false, "prompt": "tulis surat undangan rapat koordinasi antar dinas" },
+  { "trigger": false, "prompt": "buat dashboard analitik untuk toko online saya" },
+  { "trigger": false, "prompt": "perbaiki bug validasi NIK di API Go layanan kependudukan" }
+]

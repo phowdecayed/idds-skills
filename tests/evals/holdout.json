@@ -1,0 +1,12 @@
+[
+  { "trigger": true, "prompt": "bikinkan layar antrean online puskesmas, React" },
+  { "trigger": true, "prompt": "aplikasi cek pajak kendaraan samsat provinsi butuh halaman hasil pencarian" },
+  { "trigger": true, "prompt": "tombol dan warna di sistem informasi RSUD kabupaten kami tidak konsisten, bereskan" },
+  { "trigger": true, "prompt": "buat tabel data wajib pajak untuk petugas badan pendapatan daerah" },
+  { "trigger": true, "prompt": "halaman PPDB SMA negeri dinas pendidikan provinsi, ada unggah berkas" },
+  { "trigger": true, "prompt": "bikin UI cek status paspor untuk kantor imigrasi" },
+  { "trigger": false, "prompt": "bikinkan layar antrean online untuk klinik gigi swasta saya" },
+  { "trigger": false, "prompt": "halaman pendaftaran siswa baru untuk sekolah swasta bertema ceria" },
+  { "trigger": false, "prompt": "buat tabel data pelanggan untuk toko bangunan" },
+  { "trigger": false, "prompt": "analisis CSV pendapatan asli daerah dan buat grafiknya dengan Python" }
+]

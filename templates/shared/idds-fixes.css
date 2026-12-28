@@ -24,3 +24,11 @@
 :root:not([data-theme='dark']) :is([class*='__required'], [class*='__helper-text--error'])[class*='ina-'] {
   color: var(--ina-negative-600);
 }
+
+/* Caution title is about 1.7:1; later Stepper steps about 2.5:1; primary hover lightens to below 4.5:1. */
+:root:not([data-theme='dark']) .ina-alert.ina-alert--caution .ina-alert__title { color: var(--ina-warning-700); }
+.ina-stepper { --ina-content-tertiary: var(--ina-neutral-500); }
+[data-theme='dark'] .ina-stepper { --ina-content-tertiary: var(--ina-neutral-400); }
+:root:not([data-theme='dark']) .ina-button.ina-button--primary:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--ina-primary-primary) 90%, #000);
+}

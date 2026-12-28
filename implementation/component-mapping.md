@@ -22,7 +22,7 @@ Usage rules: `../rules/components.md`.
 | Progress through steps | `Stepper` |
 | Sections of one page | `TabHorizontal`, `TabVertical` |
 | Records | `Table` + `Pagination` |
-| Row actions | icon buttons (≤3) or `BasicDropdown` (`ActionDropdown` is broken in 1.6.74, see Known gaps) |
+| Row actions | icon buttons (≤3) or `BasicDropdown` (`ActionDropdown` is broken in 1.6.74, see `known-gaps.md`) |
 | Short decision | `Modal` |
 | Detail beside a list | `Drawer` (mobile: `BottomSheet`) |
 | Waiting | `Spinner` (<3s), `Skeleton`, `ProgressBar` |
