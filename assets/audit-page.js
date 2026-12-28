@@ -126,7 +126,9 @@ globalThis.IddsAudit = function IddsAudit(options) {
   // Icon-only controls need 3:1 against their background (WCAG 1.4.11).
   for (const control of document.querySelectorAll('button, [role=button], a[href], [class*="clear-button"], [class*="preview-remove"]')) {
     const icon = control.querySelector('svg')
-    if (!icon || control.textContent.trim() || !visible(control) || !visible(icon)) continue
+    if (!icon || !visible(control) || !visible(icon)) continue
+    // Screen-reader-only text does not make the icon decorative.
+    if ([...control.querySelectorAll('*'), control].some((el) => !el.closest('svg') && visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) continue
     if (control.closest(':disabled,[aria-disabled="true"],[class*="--disabled"]')) continue
     const bg = background(control)
     if (!bg) continue

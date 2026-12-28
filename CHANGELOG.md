@@ -5,6 +5,14 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-28
+
+### Fixed
+
+- The templates search with `TextField`. `InputSearch` removes punctuation and, in Safari,
+  drops and reorders typed characters.
+- `icon-contrast` skipped icon buttons that carry screen-reader-only text.
+
 ### Added
 
 - Known gap: `InputSearch` removes punctuation from typed text.

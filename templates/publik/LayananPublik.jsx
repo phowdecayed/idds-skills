@@ -2,8 +2,9 @@
 // composition. Header, footer, search, chips, cards and empty state follow the IDDS guides.
 // Data, links and names are samples.
 import { useRef, useState } from 'react'
-import { Alert, Button, CardPlain, Chip, InputSearch, Skeleton } from '@idds/react'
-import { useChipPressed, useSearchClear } from '../shared/idds-a11y.js'
+import { Alert, Button, CardPlain, Chip, Skeleton, TextField } from '@idds/react'
+import { IconSearch } from '@tabler/icons-react'
+import { useChipPressed } from '../shared/idds-a11y.js'
 import { PublicFooter } from './PublicFooter.jsx'
 import { PublicHeader } from './PublicHeader.jsx'
 import { CATEGORIES, SERVICES } from './data.js'
@@ -12,7 +13,6 @@ import '../shared/idds-fixes.css'
 export function LayananPublik({ state = 'ready', onRetry = () => window.location.reload() }) {
   const searchRef = useRef(null)
   const chipsRef = useRef(null)
-  useSearchClear(searchRef)
   useChipPressed(chipsRef)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState([])
@@ -38,7 +38,15 @@ export function LayananPublik({ state = 'ready', onRetry = () => window.location
           <p className="text-content-secondary">Cari layanan, lihat persyaratan, lalu ajukan.</p>
         </div>
         <div ref={searchRef}>
-          <InputSearch label="Cari layanan" placeholder="Cari nama layanan" value={query} onChange={setQuery} />
+          {/* TextField, not InputSearch: that one drops typed characters in Safari. */}
+          <TextField
+            id="cari-layanan"
+            label="Cari layanan"
+            placeholder="Cari nama layanan"
+            prefixIcon={<IconSearch size={20} aria-hidden />}
+            value={query}
+            onChange={setQuery}
+          />
         </div>
         <div className="chips-row" ref={chipsRef}>
           <Chip

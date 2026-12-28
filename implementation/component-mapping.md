@@ -15,7 +15,7 @@ Usage rules: `../rules/components.md`.
 | Instant setting | `Toggle` |
 | Date or period | `DatePicker`, `MonthPicker`, `YearPicker` |
 | Documents | `FileUpload`, `SingleFileUpload` |
-| Filters | `Chip`, `SelectDropdown`, `InputSearch` |
+| Filters | `Chip`, `SelectDropdown`, `TextField` for search |
 | Persistent message | `Alert` |
 | Temporary feedback | `useToast` |
 | Status label | `Badge` |

@@ -25,8 +25,8 @@ No primary CTA.
 ## Search (`searchbar`)
 Variants: plain, with button, with results, with history, with result chips. Contextual
 placeholder ("Cari dokumen", not "Cari..."), instant suggestions, a clear "no result"
-message, and a × to clear. Component: `InputSearch` (words only: it removes punctuation, so use `TextField` for codes; its × needs `useSearchClear`, see
-`../templates/shared/idds-a11y.js`).
+message, and a × to clear. Component: `TextField` with a search icon, not `InputSearch`, which loses typed characters
+(`../implementation/known-gaps.md`).
 
 ## Skill convention
 - Mobile: sidebar → `Drawer` from the left; keep a visible menu button.

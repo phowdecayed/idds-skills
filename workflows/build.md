@@ -59,7 +59,7 @@ cp <skill-dir>/templates/shared/idds-fixes.css <skill-dir>/templates/shared/idds
 ```
 
 The hooks in `idds-a11y.js`: `useDrawerDialog(open, panelClassName, label)`,
-`usePaginationLabels(ref)`, `useChipPressed(ref)`, `useSearchClear(ref, label?)`; each `ref`
+`usePaginationLabels(ref)`, `useChipPressed(ref)`; each `ref`
 wraps the component. Run the audit and checker scripts without opening their source. In
 `templates/`, open only the file that matches a part you are building.
 
@@ -77,9 +77,9 @@ wraps the component. Run the audit and checker scripts without opening their sou
 - Footer links that do not exist yet: keep the labelled slot with `data-placeholder` instead of
   inventing a dead link.
 
-Package gaps (1.6.74): before using `Chip`, `InputSearch`, `Drawer`, `Pagination`,
+Package gaps (1.6.74): before using `Chip`, `Drawer`, `Pagination`,
 `Accordion` or `Alert`, import `templates/shared/idds-fixes.css` and take the matching hook
-from `templates/shared/idds-a11y.js`. `Card` without `mediaSrc` still renders an empty media
+from `templates/shared/idds-a11y.js`. Search with `TextField`, not `InputSearch` (it loses typed characters). `Card` without `mediaSrc` still renders an empty media
 box: with no image use `CardPlain` (it has its own padding) and cap the width at 400px
 (`max-w-[400px]`).
 

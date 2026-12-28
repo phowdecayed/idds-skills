@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { cpSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { after, before, describe, it } from 'node:test'
-import { TESTS, audit, prepare, start, summary } from './lib.mjs'
+import { BROWSER, TESTS, audit, prepare, start, summary } from './lib.mjs'
 
 let env
 before(async () => { env = await start(prepare('browser')) })
@@ -60,6 +60,15 @@ describe('keyboard and state', () => {
       await page.close()
     })
 
+  it('search keeps every typed character', async () => {
+    const page = await open('katalog')
+    const input = page.getByLabel('Cari artikel')
+    await input.pressSequentially('Contoh: Panduan')
+    assert.equal(await input.inputValue(), 'Contoh: Panduan')
+    assert.match(await page.getByRole('status').filter({ hasText: 'artikel ditemukan' }).textContent(), /^[1-9]/)
+    await page.close()
+  })
+
   it('pagination arrows have names', async () => {
     const page = await open('katalog')
     const names = await page.locator('.ina-pagination__nav-button').evaluateAll((list) => list.map((el) => el.getAttribute('aria-label')))
@@ -73,7 +82,8 @@ describe('keyboard and state', () => {
     await search.fill('izin')
     await page.waitForTimeout(600)
     await search.focus()
-    await page.keyboard.press('Tab')
+    // Safari tabs to buttons with Option+Tab unless the user changes that setting.
+    await page.keyboard.press(BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab')
     await page.keyboard.press('Enter')
     await page.waitForTimeout(600)
     assert.equal(await search.inputValue(), '')
@@ -144,9 +154,11 @@ describe('audit of unpatched IDDS components', () => {
       const expected = {
         'idds-header-logo': 'header', 'idds-footer-anatomy': 'footer', 'idds-chip-wraps': 'chips',
         'idds-card-width': 'cards', 'idds-card-empty-media': 'cards', 'idds-card-media-hidden': 'cards',
-        'idds-drawer-not-dialog': 'overlay', 'idds-placeholder': 'footer', 'icon-contrast': 'form',
+        'idds-drawer-not-dialog': 'overlay', 'idds-placeholder': 'footer', 'icon-contrast': null,
       }
-      for (const [rule, part] of Object.entries(expected)) assert.deepEqual(parts[rule], [part], rule)
+      for (const [rule, part] of Object.entries(expected)) if (part) assert.deepEqual(parts[rule], [part], rule)
+      const icons = result.findings.find((f) => f.rule === 'icon-contrast')
+      assert.equal(icons.count, 2, 'the clear icon and the button with hidden text') 
     } finally {
       await env.close()
     }

@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState } from 'react'
-import { Button, InputSearch, Pagination, TabHorizontal } from '@idds/react'
+import { useRef, useState } from 'react'
+import { Button, Pagination, TabHorizontal, TextField } from '@idds/react'
+import { IconSearch } from '@tabler/icons-react'
 
 import { AppShell } from '../shared/AppShell.jsx'
 import { usePaginationLabels } from '../shared/idds-a11y.js'
@@ -17,15 +18,6 @@ export function KatalogArtikel({ user = USER }) {
   const filtered = articles.filter(
     (a) => (category === 'semua' || a.category === category) && a.title.toLowerCase().includes(query.trim().toLowerCase()),
   )
-  // InputSearch calls onChange from an effect, so the handler must be stable or it loops
-  // and keeps resetting the page.
-  const search = useCallback((value) => {
-    setQuery((current) => {
-      if (current !== value) setPage(1)
-      return value
-    })
-  }, [])
-
   // IDDS: paginate only past 20 items.
   const paginated = filtered.length > 20
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
@@ -50,7 +42,15 @@ export function KatalogArtikel({ user = USER }) {
           <TabHorizontal items={CATEGORIES} value={category} onChange={from(setCategory)} size="sm" />
         </div>
         <div className="xl:w-80">
-          <InputSearch label="Cari artikel" placeholder="Cari judul artikel" value={query} onChange={search} />
+          {/* TextField, not InputSearch: that one drops typed characters in Safari. */}
+          <TextField
+            id="cari-artikel"
+            label="Cari artikel"
+            placeholder="Cari judul artikel"
+            prefixIcon={<IconSearch size={20} aria-hidden />}
+            value={query}
+            onChange={from(setQuery)}
+          />
         </div>
       </div>
 
@@ -60,7 +60,7 @@ export function KatalogArtikel({ user = USER }) {
         <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-stroke-primary px-4 py-12 text-center">
           <h2 className="text-body-lg font-semibold">Artikel tidak ditemukan</h2>
           <p className="text-body-sm text-content-secondary">Coba kata kunci lain atau pilih kategori Semua.</p>
-          <Button hierarchy="secondary" onClick={() => { search(''); setCategory('semua') }}>
+          <Button hierarchy="secondary" onClick={() => { from(setQuery)(''); setCategory('semua') }}>
             Hapus filter
           </Button>
         </div>

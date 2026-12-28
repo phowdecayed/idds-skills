@@ -11,6 +11,10 @@ createRoot(document.getElementById('root')).render(
     <header>Nama Instansi</header>
     <main>
       <h1>Layanan</h1>
+      <button type="button" style={{ color: '#ddd', background: '#fff', border: 0 }}>
+        <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden' }}>Tutup</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
       <div style={{ width: 220 }}><Chip options={options} onSelect={() => {}} /></div>
       <form><TextField label="Nama" value="abc" onChange={() => {}} /></form>
       <div style={{ width: 600 }}><Card title="Tanpa gambar" description="Area gambar kosong" /></div>

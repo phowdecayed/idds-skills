@@ -21,6 +21,10 @@ createRoot(document.getElementById('root')).render(
     <I.Chip variant="filled" options={[{ label: 'Isi', value: '1' }, { label: 'Kosong', value: '2' }]} selected="1" onSelect={noop} />
     <Field id="f1" placeholder="Contoh" />
     <Field id="f2" status="error" statusMessage="Nama belum diisi." />
+    <Field id="f5" value="Terisi" onChange={noop} />
+    <I.TextArea id="f6" label="Catatan" value="Terisi" onChange={noop} />
+    <I.InputSearch label="Cari" value="abc" onChange={noop} />
+    <I.SelectDropdown label="Wilayah" multiple options={[{ label: 'Utara', value: 'u' }]} selected={['u']} onSelect={noop} />
     <I.TextArea id="f3" label="Uraian" helperText="Minimal 20 karakter." />
     <I.PasswordInput id="f4" label="Kata sandi" />
     <I.Checkbox label="Saya setuju" subtext="Wajib dicentang." checked onChange={noop} />

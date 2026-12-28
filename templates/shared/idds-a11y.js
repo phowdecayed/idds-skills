@@ -61,22 +61,3 @@ export function useChipPressed(ref) {
       chip.setAttribute('aria-pressed', String(chip.classList.contains('ina-chip__item--selected')))
   })
 }
-
-/** InputSearch's clear control is a div with no name or tab stop. Pass a ref that wraps it. */
-export function useSearchClear(ref, label = 'Hapus pencarian') {
-  useEffect(() => {
-    const clear = ref.current?.querySelector('.ina-input-search__clear-button')
-    if (!clear) return undefined
-    clear.setAttribute('role', 'button')
-    clear.setAttribute('aria-label', label)
-    clear.tabIndex = 0
-    const onKey = (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return
-      event.preventDefault()
-      clear.click()
-      ref.current.querySelector('input')?.focus()
-    }
-    clear.addEventListener('keydown', onKey)
-    return () => clear.removeEventListener('keydown', onKey)
-  })
-}

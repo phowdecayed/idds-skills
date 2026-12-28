@@ -15,7 +15,7 @@ The packages ship `AGENT.md` with several props that do not match those types
 | `TextArea` | like TextField without `size`/`onClear` · `minRows` (3) `maxRows`; `rows` is overridden by autosize |
 | `PasswordInput` | `value` `onChange(value)` `label` `status` `statusMessage` `helperText` |
 | `PhoneInput` | `value` `onChange(value)` `label` `defaultCountry` `status` `statusMessage` `required` |
-| `InputSearch` | `value` `onChange(value)` `placeholder` `debounce` `label` — wrap `onChange` in `useCallback` |
+| `InputSearch` | `value` `onChange(value)` `placeholder` `debounce` `label` — **avoid**: loses typed characters (`known-gaps.md`); use `TextField` |
 | `OneTimePassword` | `value` `onChange` `length` 3-8 · `onComplete` `error` `helperText` `title` `description` |
 | `SelectDropdown` | `options[{label,value}]` · `selected` · `onSelect(value)` · `label` `required` `error` (boolean, no message) `multiple` `searchable` `disabled` |
 | `Checkbox` | `checked` · `onChange(boolean)` · `label` `subtext` `indeterminate` `invalid` |
