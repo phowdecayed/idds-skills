@@ -23,7 +23,7 @@ Hooks and CSS named below live in `../templates/shared/idds-a11y.js` and
 | `Chip` | `chip.no-pressed`, `chip.wraps` | no `aria-pressed`; wraps onto several lines | `useChipPressed` + `.chips-row` |
 | `DatePicker` | `datepicker.crash` | default mode `range` without `selected` crashes the render (`a is not iterable`) | `mode="single"` or `selected={[]}` |
 | `Drawer` | `drawer.no-dialog` | no `role="dialog"`, focus stays on the page (scroll lock and `Escape` work). `left`/`right` become a bottom panel on narrow screens | `useDrawerDialog`; use `position="bottom"` there |
-| `InputSearch` | `inputsearch.clear-unfocusable`, `inputsearch.inline-onchange` | clear control is a `div` (no name, no tab stop); `onChange` runs from an effect, so an inline handler loops | `useSearchClear`; `useCallback` |
+| `InputSearch` | `inputsearch.clear-unfocusable`, `inputsearch.inline-onchange`, `inputsearch.strips-punctuation` | clear control is a `div` (no name, no tab stop); `onChange` runs from an effect, so an inline handler loops; typed punctuation is removed (`PS-2026-0148` becomes `PS20260148`) | `useSearchClear`; `useCallback`; use `TextField` to search ticket numbers, emails or addresses |
 | `Pagination` | `pagination.unnamed-arrows` | arrow buttons have no accessible name | `usePaginationLabels`; report upstream |
 | `PhoneInput` | `phoneinput.small-target` | with Tailwind preflight the country button is 18px high on mobile | report upstream |
 | `SelectDropdown` | `selectdropdown.unlabelled` | the visible label is not associated with its input | check with the audit; if it matters use a native `<select>` with a `<label>` |
@@ -32,6 +32,7 @@ Hooks and CSS named below live in `../templates/shared/idds-a11y.js` and
 | `Badge` (brand) | `badge.brand-contrast` | soft brand badge below 4.5:1 | `idds-fixes.css` |
 | `RadioInput` (dark) | `radio.dark-label` | group label stays dark on a dark page | `idds-fixes.css` |
 | `TextField` (dark) | `textfield.dark-error-contrast` | error text and required mark about 4.49:1 | `idds-fixes.css` |
+| Clear (×) icons of inputs | `textfield.clear-icon-contrast` | about 2.5:1 since 1.6.74 (`content-tertiary`) | `idds-fixes.css` |
 | `Stepper` | `stepper.inactive-contrast` | labels and numbers of later steps about 2.5:1 | `idds-fixes.css` |
 | `TextField`, `TextArea`, `PasswordInput` | `textfield.label-id`, `textfield.no-invalid` | `id` comes from the label, so "Kata sandi" breaks `aria-describedby`; no `aria-invalid` | pass an `id` without spaces and `aria-invalid` |
 | Any input | `input.placeholder-contrast`, `input.required-contrast` | placeholder about 2.5:1; required mark and error text about 4.1:1 | `idds-fixes.css`; never put required information only in a placeholder |

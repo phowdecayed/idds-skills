@@ -123,6 +123,22 @@ globalThis.IddsAudit = function IddsAudit(options) {
       if (r.width < 24 || r.height < 24) add('moderate', 'target-too-small', `${Math.round(r.width)}×${Math.round(r.height)}px, minimum 24×24`, el)
     }
   }
+  // Icon-only controls need 3:1 against their background (WCAG 1.4.11).
+  for (const control of document.querySelectorAll('button, [role=button], a[href], [class*="clear-button"], [class*="preview-remove"]')) {
+    const icon = control.querySelector('svg')
+    if (!icon || control.textContent.trim() || !visible(control) || !visible(icon)) continue
+    if (control.closest(':disabled,[aria-disabled="true"],[class*="--disabled"]')) continue
+    const bg = background(control)
+    if (!bg) continue
+    // Icon sets often start with an invisible path, so take the first shape that paints.
+    const paint = [...icon.querySelectorAll('path, circle, rect, line, polyline, polygon'), icon]
+      .map((shape) => getComputedStyle(shape))
+      .map((style) => (style.stroke !== 'none' ? style.stroke : style.fill))
+      .find((value) => value && value !== 'none')
+    if (!paint) continue
+    const value = ratio(mix(color(paint), bg), bg)
+    if (value < 3) add('serious', 'icon-contrast', `${value.toFixed(2)}:1, minimum 3:1`, control)
+  }
   // Page rules from the IDDS guides that are reliable to detect.
   for (const list of document.querySelectorAll('.ina-chip__list'))
     if (new Set([...list.children].filter(visible).map((c) => c.offsetTop)).size > 1)

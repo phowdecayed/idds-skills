@@ -88,7 +88,8 @@ halaman pengajuan di src/pages/Pengajuan.tsx".
 ## Updating the skill
 
 Source of truth is design.inadigital.go.id and the installed package types. When a package
-version changes: update `implementation/component-api.md`, `scripts/idds_exports.json` and
+version changes: read the
+[release notes](https://design.inadigital.go.id/getting-started/release-notes/), then update `implementation/component-api.md`, `scripts/idds_exports.json` and
 `implementation/known-gaps.md` (`npm run gaps:latest` in `tests/`), then re-run `npm test`.
 
 If you installed an earlier version, reinstall: old copies still teach wrong tokens and

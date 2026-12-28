@@ -18,7 +18,7 @@ space between them; everything works without a mouse; test with people of differ
 - Every input has a visible label; placeholder is not a label. Associate help and error text
   (`aria-describedby`, `aria-invalid`), and check the rendered DOM: not every IDDS component
   does this for you.
-- Contrast 4.5:1 for text, 3:1 for large text and UI boundaries. Safe token choices are in
+- Contrast 4.5:1 for text; 3:1 for large text, UI boundaries and icons that act as controls. Safe token choices are in
   `color-system.md`.
 - Status = color plus text (and icon when useful).
 - Visible focus on everything: `focus-visible:outline-none focus-visible:ring-2

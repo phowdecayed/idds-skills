@@ -144,7 +144,7 @@ describe('audit of unpatched IDDS components', () => {
       const expected = {
         'idds-header-logo': 'header', 'idds-footer-anatomy': 'footer', 'idds-chip-wraps': 'chips',
         'idds-card-width': 'cards', 'idds-card-empty-media': 'cards', 'idds-card-media-hidden': 'cards',
-        'idds-drawer-not-dialog': 'overlay', 'idds-placeholder': 'footer',
+        'idds-drawer-not-dialog': 'overlay', 'idds-placeholder': 'footer', 'icon-contrast': 'form',
       }
       for (const [rule, part] of Object.entries(expected)) assert.deepEqual(parts[rule], [part], rule)
     } finally {
@@ -188,7 +188,7 @@ describe('dark mode', () => {
     await page.waitForTimeout(1200)
     const result = await audit(page)
     await page.close()
-    return result.findings.filter((f) => f.rule === 'text-contrast').flatMap((f) => f.examples.map((e) => `${e.element} ${e.detail}`))
+    return result.findings.filter((f) => /-contrast$/.test(f.rule)).flatMap((f) => f.examples.map((e) => `${e.element} ${e.detail}`))
   }
 
   it('common components with the fixes pass contrast in light and dark', async () => {

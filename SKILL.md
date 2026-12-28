@@ -18,7 +18,12 @@ When sources disagree, trust them in this order:
 4. This skill.
 
 The API moves fast. If the installed version differs from the one above, check the `.d.ts`
-before using a prop.
+before using a prop, and read https://design.inadigital.go.id/getting-started/release-notes/.
+
+**Do not run `npx @idds/react init-ai` (or `@idds/vue`) without asking.** It writes AI rules
+into the project and, in 1.6.74, **overwrites** `.github/copilot-instructions.md` and
+`.cursor/rules/idds-<framework>.mdc` without checking. `CLAUDE.md` is only appended to and
+`AGENT.md` only created when missing. If the user wants it, save the existing files first.
 
 In the rule files, a section marked **IDDS** restates the official docs (URL given).
 A section marked **Skill convention** is this skill's advice; do not present it as an IDDS rule.

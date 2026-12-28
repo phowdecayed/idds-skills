@@ -50,3 +50,7 @@
 [data-theme='dark'] .ina-badge--fill.ina-badge--brand { color: var(--ina-base-white); }
 /* Dark primary button is 3.5:1 for these brands. */
 [data-theme='dark']:is([data-brand='inagov'], [data-brand='lan'], [data-brand='bgn'], [data-brand='bkn']) { --ina-primary-primary: var(--ina-primary-300); }
+
+/* 1.6.74 colors the clear (×) icons with content-tertiary, about 2.5:1. */
+[class*='__clear-button'][class*='__clear-button'][class],
+.ina-select-dropdown__preview-remove[class] { color: var(--ina-content-secondary); }

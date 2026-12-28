@@ -46,6 +46,11 @@ export const PROBES = {
   'inputsearch.inline-onchange': react(
     `h(() => { const [n, setN] = React.useState(0); return h(I.InputSearch, { value: 'a', onChange: () => setN((x) => x + 1) }) })`,
     `errors.some((e) => /Maximum update depth/.test(e))`),
+  'inputsearch.strips-punctuation': react(
+    `h(() => { const [v, setV] = React.useState(''); return h(I.InputSearch, { value: v, onChange: (e) => setV(e && e.target ? e.target.value : e) }) })`,
+    `$('input').value !== 'PS-2026-0148'`, { act: async (p) => { await p.locator('input').pressSequentially('PS-2026-0148'); await p.waitForTimeout(300) } }),
+  'textfield.clear-icon-contrast': react(`h(I.TextField, { label: 'Nama', value: 'abc', onChange() {} })`,
+    `ratio($('[class*=clear-button]')) < 3`),
   'pagination.unnamed-arrows': react(`h(I.Pagination, { currentPage: 2, totalPages: 5, pageSize: 10, pageSizeOptions: [10], onPageChange() {}, onPageSizeChange() {} })`,
     `$$('.ina-pagination__nav-button').some((e) => !e.getAttribute('aria-label') && !e.textContent.trim())`),
   'phoneinput.small-target': react(`h(I.PhoneInput, { label: 'Nomor', value: '', onChange() {} })`,

@@ -5,6 +5,14 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
 
+### Added
+
+- Known gap: `InputSearch` removes punctuation from typed text.
+- Audit rule `icon-contrast` (3:1 for icon-only controls) and a fix for the pale clear icons
+  of `@idds/react` 1.6.74.
+- Warning that `init-ai` overwrites existing AI rule files, and the official release notes as a
+  source.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added
