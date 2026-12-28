@@ -1,5 +1,7 @@
 # Checklist: Government Application Review
 
+Criteria for `../workflows/audit.md`, which defines how to run it and report.
+
 ## Purpose
 
 Use this checklist to evaluate whether an application screen is suitable for Indonesian government/public-service use.
@@ -99,26 +101,3 @@ Use this checklist to evaluate whether an application screen is suitable for Ind
 - [ ] No arbitrary styling values dominate.
 - [ ] Implementation notes are clear.
 
----
-
-## Review Result Template
-
-```md
-## Government App Review Result
-
-Overall status: Pass / Needs Revision / Fail
-
-### Institutional Fit
-
-### Service Clarity
-
-### Administrative Reliability
-
-### Accessibility
-
-### Production Readiness
-
-### Required Fixes
-
-### Final Verdict
-```

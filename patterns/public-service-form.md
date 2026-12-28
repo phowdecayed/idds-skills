@@ -1,5 +1,8 @@
 # Pattern: Public Service Form
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use this pattern for citizen-facing or operator-assisted public-service forms, especially official document requests, permits, certificates, and administrative submissions.
@@ -26,9 +29,10 @@ Use a stepped structure for complex services:
 2. Data pemohon
 3. Data kebutuhan layanan
 4. Unggah persyaratan
-5. Tinjau pengajuan
-6. Kirim pengajuan
-7. Status pengajuan
+5. Tinjau, lalu kirim
+
+The status is a separate page after submitting. IDDS advises at most 3-5 stepper steps, so
+merge "Data pemohon" and "Data kebutuhan layanan" if a sixth step would appear.
 
 ---
 
@@ -123,13 +127,13 @@ Show a review summary before submission:
 Primary action:
 
 ```txt
-Kirim Pengajuan
+Kirim pengajuan
 ```
 
 Secondary action:
 
 ```txt
-Kembali Perbaiki Data
+Perbaiki data
 ```
 
 ---
@@ -206,3 +210,10 @@ Create an IDDS-aligned public-service form for Indonesian citizens. Use a multi-
 - Is validation specific?
 - Is there a review step?
 - Is the final ticket/status clear?
+
+## Upload safety
+
+**IDDS** (https://design.inadigital.go.id/getting-started/security/): server-side validation is
+still required. The upload components support `allowedExtensions` and `validateMagicNumber`,
+and text inputs `securityConfig` for XSS; read that page before shipping, including its advice
+on renaming files (UUID) and malware scanning.

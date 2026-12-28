@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konfigurator Tema IDDS</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/24px Inter, system-ui, sans-serif; background: #f8f8f7; color: #1f1f1f; }
+  header, main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 0; }
+  main { display: grid; gap: 16px; grid-template-columns: 1fr; padding-bottom: 48px; }
+  @media (min-width: 900px) { main { grid-template-columns: 320px 1fr; align-items: start; } }
+  h1 { font-size: 28px; line-height: 36px; margin: 0; }
+  h2 { font-size: 16px; line-height: 24px; margin: 0 0 12px; }
+  header p { color: #525252; margin: 4px 0 0; max-width: 60ch; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; min-width: 0; }
+  .stack { display: grid; gap: 16px; min-width: 0; }
+  label { display: block; font-size: 14px; font-weight: 500; margin: 12px 0 4px; }
+  input[type=text], select { width: 100%; height: 40px; padding: 0 12px; border: 1px solid #737373; border-radius: 8px; font: inherit; background: #fff; }
+  input[type=color] { width: 48px; height: 40px; padding: 2px; border: 1px solid #737373; border-radius: 8px; background: #fff; flex: none; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row.nowrap { flex-wrap: nowrap; }
+  .check { display: flex; gap: 8px; align-items: center; font-weight: 400; min-height: 24px; }
+  .check input { width: 20px; height: 20px; }
+  button { height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid #e5e5e5; background: #fff; font: 500 14px/20px inherit; font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #1f1f1f; outline-offset: 2px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+  .swatch { border-radius: 8px; padding: 32px 8px 8px; font-size: 12px; line-height: 16px; border: 1px solid #e5e5e5; }
+  .warn { background: #fff8e5; border: 1px solid #855f00; color: #553b06; border-radius: 8px; padding: 12px; font-size: 14px; }
+  .warn p { margin: 0 0 4px; }
+  .error { color: #d50b0b; font-size: 14px; margin: 4px 0 0; }
+  .preview { border-radius: 8px; border: 1px solid #e5e5e5; padding: 16px; display: grid; gap: 12px; }
+  .preview.light { background: #fff; color: #1f1f1f; }
+  .preview.dark { background: #141414; color: #fff; border-color: #404040; }
+  .pbtn { border: 0; background: var(--action); color: var(--text); }
+  .pbtn2 { background: transparent; color: inherit; border-color: currentColor; }
+  .pbadge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--tint); color: var(--ink); }
+  .ptab { border-bottom: 2px solid var(--action); padding-bottom: 4px; font-weight: 600; font-size: 14px; }
+  .previews { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+  td, th { text-align: left; padding: 8px 4px; border-bottom: 1px solid #e5e5e5; }
+  td.num { text-align: right; white-space: nowrap; }
+  .pass { color: #1b561a; font-weight: 600; } .fail { color: #d50b0b; font-weight: 600; }
+  pre { margin: 0; overflow: auto; max-height: 280px; background: #1f1f1f; color: #fff; padding: 12px; border-radius: 8px; font-size: 12px; line-height: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Konfigurator Tema IDDS</h1>
+  <p>Pilih brand resmi atau masukkan warna instansi, periksa kontrasnya, lalu salin kodenya. IDDS hanya mendokumentasikan brand bawaan. Tema kustom berada di luar panduan resmi IDDS; konfirmasikan dengan instansi dan tim INA Digital sebelum produksi.</p>
+</header>
+<main>
+  <form class="card" id="form">
+    <label for="preset">Brand</label>
+    <select id="preset"><option value="">Warna kustom</option></select>
+    <label for="name">Nama tema</label>
+    <input type="text" id="name" value="instansi">
+    <label for="primary">Warna utama (hex)</label>
+    <div class="row nowrap"><input type="color" id="picker" aria-label="Pilih warna utama"><input type="text" id="primary" value="#0f766e" spellcheck="false" aria-describedby="error"></div>
+    <p class="error" id="error" role="alert"></p>
+    <label for="secondary">Warna sekunder (opsional)</label>
+    <input type="text" id="secondary" placeholder="Otomatis dari warna utama" spellcheck="false">
+    <label class="check"><input type="checkbox" id="suggested"> Pakai warna aksi yang disarankan</label>
+    <label for="framework">Framework</label>
+    <select id="framework"><option value="react">React</option><option value="vue">Vue</option></select>
+  </form>
+  <div class="stack">
+    <div class="warn" id="warnings" role="status" hidden></div>
+    <section class="card"><h2>Skala primary</h2><div class="swatches" id="primaryScale"></div></section>
+    <section class="card"><h2>Skala secondary</h2><div class="swatches" id="secondaryScale"></div></section>
+    <section class="card"><h2>Pratinjau</h2><div class="previews" id="previews"></div></section>
+    <section class="card"><h2>Kontras</h2><table><thead><tr><th scope="col">Pasangan</th><th scope="col">Rasio</th><th scope="col">Hasil</th></tr></thead><tbody id="contrast"></tbody></table></section>
+    <section class="card" id="exports"></section>
+  </div>
+</main>
+<script src="brand-theme.js"></script>
+<script>
+  const T = window.IddsTheme
+  const $ = (id) => document.getElementById(id)
+  const el = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props)
+    node.append(...children)
+    return node
+  }
+  const ink = (hex) => (T.contrast(hex, '#ffffff') >= T.contrast(hex, '#000000') ? '#ffffff' : '#000000')
+
+  for (const [key, brand] of Object.entries(T.BRANDS)) $('preset').append(el('option', { value: key }, `${brand.label} (${key})`))
+
+  // One export block per output; built once so the copy buttons keep focus.
+  const blocks = [['css', 'CSS tema'], ['setup', 'Pemasangan'], ['json', 'JSON token']].map(([key, title]) => {
+    const pre = el('pre', { tabIndex: 0 })
+    const button = el('button', { type: 'button' }, `Salin ${title}`)
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent)
+        button.textContent = `${title} tersalin`
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(pre)
+        getSelection().removeAllRanges()
+        getSelection().addRange(range)
+        button.textContent = 'Teks dipilih, tekan Ctrl/Cmd+C'
+      }
+      setTimeout(() => (button.textContent = `Salin ${title}`), 2000)
+    })
+    $('exports').append(el('div', { className: 'stack' }, el('h2', {}, title), pre, button), el('br', {}))
+    return { key, pre }
+  })
+
+  function swatches(target, scale, anchor) {
+    $(target).replaceChildren(...T.STEPS.map((step) => {
+      const node = el('div', { className: 'swatch' }, el('strong', {}, step + (step === anchor ? ' ●' : '')), el('br', {}), scale[step])
+      node.style.cssText = `background:${scale[step]};color:${ink(scale[step])}`
+      return node
+    }))
+  }
+
+  function preview(mode, action, text, theme) {
+    const dark = mode === 'dark'
+    const box = el('div', { className: `preview ${mode}` },
+      el('strong', {}, dark ? 'Mode gelap' : 'Mode terang'),
+      el('div', { className: 'row' }, el('span', { className: 'ptab' }, 'Ringkasan'), el('span', { className: 'pbadge' }, 'Terkirim')),
+      el('div', { className: 'row' },
+        el('button', { type: 'button', className: 'pbtn' }, 'Kirim pengajuan'),
+        el('button', { type: 'button', className: 'pbtn2' }, 'Simpan draf')))
+    box.style.setProperty('--action', action)
+    box.style.setProperty('--text', text)
+    box.style.setProperty('--tint', theme.scale[dark ? '800' : '50'])
+    box.style.setProperty('--ink', theme.scale[dark ? '50' : '700'])
+    return box
+  }
+
+  function render() {
+    const preset = $('preset').value
+    let theme
+    try {
+      theme = T.generate({ name: $('name').value, primary: $('primary').value, secondary: $('secondary').value.trim() || undefined })
+      $('error').textContent = ''
+      $('primary').removeAttribute('aria-invalid')
+    } catch (error) {
+      $('error').textContent = error.message
+      $('primary').setAttribute('aria-invalid', 'true')
+      return
+    }
+    $('picker').value = theme.primary
+
+    // A shipped brand uses its official scale, not a generated one.
+    if (preset) {
+      const brand = T.BRANDS[preset]
+      theme.name = preset
+      theme.scale = Object.fromEntries(T.STEPS.map((s, i) => [s, brand.scale[i]]))
+      theme.anchor = T.STEPS[brand.scale.indexOf(brand.primary)]
+      theme.darkAction = theme.scale[{ inaku: '300', inagov: '400', panrb: '400', inapas: '400' }[preset] || theme.anchor]
+      theme.suggestedAction = null
+      theme.warnings = []
+    }
+    const useSuggested = $('suggested').checked
+    const action = (useSuggested && theme.suggestedAction) || theme.action
+    const rows = T.report(theme, useSuggested).filter((row) => !preset || row.label.includes('tombol'))
+
+    const notes = [...theme.warnings]
+    if (preset) notes.push('Brand resmi: skala dari @idds/styles. Sekunder yang ditampilkan hanya contoh; yang berlaku adalah milik paket.')
+    if (rows.some((row) => !row.pass)) notes.push('Ada pasangan warna yang gagal kontras. Lihat tabel Kontras.')
+    $('warnings').hidden = notes.length === 0
+    $('warnings').replaceChildren(...notes.map((note) => el('p', {}, note)))
+
+    swatches('primaryScale', theme.scale, theme.anchor)
+    swatches('secondaryScale', theme.secondary)
+    $('previews').replaceChildren(preview('light', action, '#ffffff', theme), preview('dark', theme.darkAction, theme.darkText, theme))
+    $('contrast').replaceChildren(...rows.map((row) => el('tr', {},
+      el('td', {}, row.label),
+      el('td', { className: 'num' }, `${row.ratio}:1 (min ${row.min})`),
+      el('td', { className: row.pass ? 'pass' : 'fail' }, row.pass ? 'Lulus' : 'Gagal'))))
+
+    const framework = $('framework').value
+    const output = preset
+      ? {
+          css: `@import '@idds/styles/tailwind/css/${preset}.css';`,
+          setup: `import '@idds/${framework}/index.css'\nimport { setBrandTheme } from '@idds/${framework}'\n\nsetBrandTheme('${preset}')`,
+          json: JSON.stringify({ name: preset, scale: theme.scale }, null, 2),
+        }
+      : { css: T.toCSS(theme, useSuggested), setup: T.toSetup(theme, framework), json: T.toJSON(theme) }
+    for (const { key, pre } of blocks) pre.textContent = output[key]
+  }
+
+  $('preset').addEventListener('change', () => {
+    const brand = T.BRANDS[$('preset').value]
+    if (brand) {
+      $('primary').value = brand.primary
+      $('name').value = $('preset').value
+      $('secondary').value = ''
+    }
+    render()
+  })
+  $('picker').addEventListener('input', () => { $('primary').value = $('picker').value; $('preset').value = ''; render() })
+  for (const id of ['primary', 'secondary', 'name']) $(id).addEventListener('input', () => { if (id !== 'name') $('preset').value = ''; render() })
+  for (const id of ['suggested', 'framework']) $(id).addEventListener('change', render)
+  $('form').addEventListener('submit', (event) => event.preventDefault())
+  render()
+</script>
+</body>
+</html>

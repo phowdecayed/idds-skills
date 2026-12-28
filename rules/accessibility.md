@@ -1,164 +1,33 @@
 # Accessibility
 
-## Objective
+## IDDS
+Source: https://design.inadigital.go.id/foundation/accessibility/
 
-Government digital products must be usable by as many people as possible. Accessibility is a baseline requirement, not an optional enhancement.
+Target: **WCAG 2.2 AA** and **WAI-ARIA**. The IDDS audit names these as the areas still being
+improved, so check them yourself even with official components: **focus visibility, text
+contrast, color as the only status signal, keyboard navigation consistency.**
 
----
+From the writing page (https://design.inadigital.go.id/foundation/writing/): use POUR; alt text for images, captions for video; large enough targets with
+space between them; everything works without a mouse; test with people of different backgrounds and abilities; avoid "klik saja" or "sangat mudah".
 
-## Core Rules
+## Skill convention
 
-The AI must ensure:
-
-- Semantic HTML structure.
-- Proper heading order.
-- Visible focus state.
-- Keyboard navigation.
-- Sufficient contrast.
-- Input labels.
-- Error messages tied to fields.
-- Status is not communicated by color alone.
-- Tables have headers.
-- Dialogs manage focus.
-- Buttons and links have accessible names.
-
----
-
-## Semantic HTML
-
-Use the correct element for the job:
-
-| Need | Use |
-|---|---|
-| Page header | `header` |
-| Main content | `main` |
-| Navigation | `nav` |
-| Button action | `button` |
-| Page link | `a` |
-| Form | `form` |
-| Field label | `label` |
-| Data table | `table`, `thead`, `tbody`, `th`, `td` |
-| Dialog | accessible modal/dialog implementation |
-
-Avoid using `div` as a replacement for semantic controls.
-
----
-
-## Keyboard Navigation
-
-Required:
-
-- All interactive controls are reachable with `Tab`.
-- Focus order follows visual order.
-- Modal traps focus while open.
-- Escape closes modal/drawer where appropriate.
-- Dropdown and menu controls are keyboard-operable.
-- Focus returns to the triggering control after modal close.
-
----
-
-## Focus State
-
-Every interactive element must have a visible focus state:
-
-- Buttons
-- Links
-- Inputs
-- Selects
-- Checkboxes
-- Radio buttons
-- Menu items
-- Tabs
-- Pagination controls
-
-Do not remove browser outline unless replacing it with an equal or better visible focus style.
-
----
-
-## Form Accessibility
-
-Each field must have:
-
-- Visible label
-- Optional helper text
-- Clear required indicator
-- Inline validation message
-- Programmatic association between error and input
-
-Example pattern:
-
-```html
-<label for="nik">NIK</label>
-<input id="nik" name="nik" aria-describedby="nik-help nik-error" aria-invalid="true" />
-<p id="nik-help">Masukkan 16 digit NIK sesuai KTP.</p>
-<p id="nik-error">NIK wajib diisi.</p>
-```
-
----
-
-## Status and Feedback
-
-Never rely on color alone.
-
-Bad:
-
-```txt
-Only red border on invalid field.
-```
-
-Good:
-
-```txt
-Red border + error icon + text: "NIK wajib diisi."
-```
-
----
-
-## Table Accessibility
-
-Data tables must have:
-
-- Clear column headers.
-- Consistent row action labels.
-- Pagination controls with accessible names.
-- Sort indicators with text/ARIA where applicable.
-- No critical information hidden only in icons.
-
----
-
-## Modal and Drawer Accessibility
-
-Required:
-
-- Clear title.
-- Focus moves into modal when opened.
-- Background content is not focusable.
-- Escape key closes when safe.
-- Destructive confirmations require explicit action.
-- Closing returns focus to the trigger.
-
----
-
-## Copy Accessibility
-
-Use clear Indonesian:
-
-- Avoid long sentences.
-- Avoid technical jargon for citizen-facing screens.
-- Explain next action.
-- Use specific errors.
-- Use active voice.
-
----
-
-## Review Checklist
-
-- Can the page be used with keyboard only?
-- Are focus states visible?
-- Are labels visible?
-- Are error messages specific?
-- Is heading order logical?
-- Is color paired with text/icon?
-- Are modals accessible?
-- Are tables readable by assistive technology?
-- Is text readable on mobile?
+- Semantic elements: `header`, `nav`, `main`, `footer`, `button` for actions, `a` for
+  navigation, real `table`/`th`.
+- One `h1`, ordered headings, a skip link to `#konten-utama`.
+- Every input has a visible label; placeholder is not a label. Associate help and error text
+  (`aria-describedby`, `aria-invalid`), and check the rendered DOM: not every IDDS component
+  does this for you.
+- Contrast 4.5:1 for text, 3:1 for large text and UI boundaries. Safe token choices are in
+  `color-system.md`.
+- Status = color plus text (and icon when useful).
+- Visible focus on everything: `focus-visible:outline-none focus-visible:ring-2
+  focus-visible:ring-primary-primary focus-visible:ring-offset-2`.
+- Targets at least 24×24px (WCAG 2.2), 44px preferred for citizen mobile screens.
+- Modal and drawer: focus in, trapped, Escape closes when safe, focus returns.
+- Do not require drag (file upload needs a button) or memory puzzles to log in; allow paste
+  into password and OTP fields.
+- After a failed submit, show a summary and move focus to the first invalid field.
+- IDDS CSS shortens animations under `prefers-reduced-motion`; do the same in custom motion.
+- Accordion keyboard (IDDS component accessibility page): Space/Enter toggles, arrow keys move
+  between headers. Verify in the rendered component.

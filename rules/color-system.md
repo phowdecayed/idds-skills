@@ -1,193 +1,99 @@
 # Color System
 
-## Reference Link
+## IDDS
+Source: https://design.inadigital.go.id/foundation/color/
 
-- Official IDDS Color System Foundation: [design.inadigital.go.id/foundation/color/](https://design.inadigital.go.id/foundation/color/)
+Three families, each with one job:
 
-## Objective
-
-Use color as a semantic communication system, not decoration. Color must communicate hierarchy, state, feedback, identity, and structure.
-
----
-
-## Core Color Roles
-
-### 1. Brand Color
-
-Used for identity and primary actions.
-
-Apply to:
-
-- Primary button
-- Header accent
-- Active navigation
-- Key product identity
-- Selected state
-- Important links
-
-Rules:
-
-- Use one dominant brand family.
-- Do not use multiple unrelated brand colors.
-- Do not use brand color for every card.
-- Use brand color intentionally to direct attention.
-
----
-
-### 2. Sentiment Color
-
-Used to communicate system status.
-
-| Role | Use For |
+| Family | Job |
 |---|---|
-| Success / Positive | Approved, completed, active, valid |
-| Warning | Pending, incomplete, requires attention |
-| Error / Negative | Failed, rejected, destructive, invalid |
-| Info / Guidance | Neutral guidance, instructions, help |
+| Brand | institution identity: header, primary button, core product elements |
+| Sentiment | system status: success, warning, error |
+| Neutral | background, text, icon, divider |
 
-Rules:
+Content meaning: **red** negative or destructive · **green** success, good progress,
+confirmation · **grey** neutral text, background, borders · **blue** guidance and information.
 
-- Use red for destructive actions and errors.
-- Use green for success and positive progress.
-- Use blue for informational guidance.
-- Use orange/yellow for pending or attention states.
-- Always pair color with text or icon.
+Rules: keep a text and its icon in the same color family · solid color for text, never a
+gradient · support light and dark mode with the same hierarchy ·
+apply product colors before switching brand mode.
 
----
+## Tokens (from `@idds/styles`)
 
-### 3. Neutral Color
+Use as Tailwind utilities (`bg-`, `text-`, `border-`, `ring-`).
 
-Used for foundation, readability, and structure.
-
-Apply to:
-
-- Page background
-- Surface/card background
-- Text
-- Border
-- Divider
-- Disabled state
-- Table lines
-- Secondary metadata
-
-Rules:
-
-- Most of the interface should be neutral.
-- Use neutral colors to create hierarchy without visual noise.
-- Avoid low-contrast gray text.
-
----
-
-## Product Modes
-
-### Light Mode
-
-Use for default public-service and administrative interfaces.
-
-Recommended:
-
-- Bright neutral background
-- White or near-white surfaces
-- Dark readable text
-- Subtle borders
-- Brand color only for primary actions and active states
-
-### Dark Mode
-
-Use for monitoring, admin panels, operations dashboards, or user preference.
-
-Recommended:
-
-- Dark neutral background
-- Slightly lighter surface layer
-- High-contrast text
-- Muted borders
-- Brand color adjusted to remain readable
-
-Rules:
-
-- Maintain hierarchy in both modes.
-- Do not simply invert colors.
-- Ensure semantic colors remain clear in dark mode.
-
----
-
-## Government Application Status Mapping
-
-| Status | Color Role | Example Copy |
+| Token | Light | Use |
 |---|---|---|
-| Draft | Neutral | Draf |
-| Submitted | Info | Terkirim |
-| In Verification | Warning | Dalam Verifikasi |
-| Need Revision | Warning | Perlu Perbaikan |
-| Approved | Success | Disetujui |
-| Rejected | Error | Ditolak |
-| Cancelled | Neutral | Dibatalkan |
-| Completed | Success | Selesai |
-| Expired | Error/Neutral | Kedaluwarsa |
+| `background-primary` | #ffffff | page and cards |
+| `background-secondary` | #fdfbfb | subtle section |
+| `background-tertiary` | grey ~#f2f2f2 | hover, inset |
+| `background-overlay` | #1f1f1f7a | modal/drawer scrim |
+| `content-primary` | #1f1f1f (16.5:1) | main text |
+| `content-secondary` | #525252 (7.8:1) | secondary text |
+| `content-tertiary` | #a3a3a3 (2.5:1) | decoration and disabled only |
+| `content-guide` | #0968f6 (4.9:1) | informational link/text |
+| `content-negative` | #f02d2d (4.1:1) | icons, borders, large text |
+| `content-positive` | #3cc14e (2.35:1) | icons and fills only |
+| `stroke-primary` | #e5e5e5 | default border and divider |
+| `stroke-secondary` | #737373 | emphasized border |
+| `stroke-tertiary` | #1f1f1f | strongest border |
 
----
+Scales `25/50…900`: `primary-*` (brand) and `guide-*`, `positive-*`, `warning-*`,
+`negative-*` (50-900). `primary-primary` is the brand's main action color.
+Primitive scales (`blue-*`, `green-*`, `neutral-*`, ...) exist for charts and illustration;
+prefer the semantic names elsewhere.
 
-## Color Usage Rules for AI
+Readable status text:
 
-The AI must:
+| Mode | success | warning | error |
+|---|---|---|---|
+| Light | `text-positive-600` | `text-warning-600` | `text-negative-600` |
+| Dark | `dark:text-content-positive` | `dark:text-warning-500` | `dark:text-content-negative` |
 
-- Use semantic color roles.
-- Keep icons and text in the same color family when representing the same meaning.
-- Use solid text colors for readability.
-- Avoid gradients on typography.
-- Avoid colorful decorative cards without meaning.
-- Avoid random accent colors.
-- Avoid status badges that only differ by color.
+`positive-600`, `warning-600` and `negative-600` drop below 4.5:1 on the dark background, so
+pair them with the dark variant (`assets/idds-theme.css` defines `dark:`).
+`bg-white` and `text-white` invert in dark mode.
 
----
+## Brands
 
-## Tailwind-Oriented Token Names
+`setBrandTheme(name)` sets `data-brand` on `<html>`.
 
-Use abstract token names instead of raw colors where possible:
+| Brand | Institution | `primary-primary` | White text on it |
+|---|---|---|---|
+| `inagov` | INAgov | #196bcd | 5.2:1 |
+| `panrb` | Kementerian PANRB | #b42b2d | 6.3:1 |
+| `bkn` | Badan Kepegawaian Negara | #de1d5e | 4.7:1 |
+| `lan` | Lembaga Administrasi Negara | #2663a3 | 6.2:1 |
+| `bgn` | Badan Gizi Nasional | #0058ff | 5.5:1 |
+| `inaku` | INAku | #06264d | 15:1 |
+| `default` | none | #141414 (near black) | 18:1 |
 
-```txt
-bg-surface-primary
-bg-surface-secondary
-bg-surface-inverse
-text-content-primary
-text-content-secondary
-text-content-disabled
-border-stroke-primary
-border-stroke-secondary
-bg-primary-50
-bg-primary-100
-bg-primary-500
-text-success-primary
-text-warning-primary
-text-error-primary
-bg-success-subtle
-bg-warning-subtle
-bg-error-subtle
-```
+`inapas` (#cc1515) ships CSS but is not in the `BrandName` type.
 
----
+**Skill convention:** `default` is intentionally neutral: near-black primary buttons are correct there. If the
+product should look blue, choose `inagov`. For an institution without a theme, a custom
+theme is possible (`../implementation/brand-theming.md`) but is **not in official IDDS
+guidance**: confirm with the institution and the INA Digital team, and do not invent a brand.
+Keep one brand per product.
 
-## Anti-Pattern Examples
+Red brands (`panrb`) sit close to the error color, so error states there need icon and text,
+not color alone.
 
-Do not do this:
+## Skill convention
 
-```txt
-- Every card has a different gradient.
-- Primary button is blue on one page and green on another.
-- Error message uses only a red border with no text.
-- Body text uses very light gray on white.
-- Icons use colors unrelated to the status.
-```
+- Most of the screen is neutral; brand marks the primary action and active state.
+- Status mapping:
 
----
+| Status | Badge `variant` | Label |
+|---|---|---|
+| Draft | `neutral` | Draf |
+| Submitted | `info` | Terkirim |
+| Waiting / in verification | `warning` | Menunggu Verifikasi |
+| Needs revision | `warning` | Perlu Perbaikan |
+| Approved / done | `success` | Disetujui / Selesai |
+| Rejected | `error` | Ditolak |
+| Cancelled | `neutral` | Dibatalkan |
+| Expired | `neutral` | Kedaluwarsa |
 
-## Review Checklist
-
-- Is color used semantically?
-- Is the primary action visually clear?
-- Are status colors consistent?
-- Is text readable in light and dark mode?
-- Are icons and labels aligned in meaning?
-- Are gradients avoided for typography?
-- Can the screen be understood without relying on color alone?
+In 1.6.74 `Badge variant="neutral"` is unreadable in dark mode. If the product has dark mode,
+override its text color there or use `info`, and keep the word.

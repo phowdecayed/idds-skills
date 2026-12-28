@@ -4,7 +4,7 @@
 
 Use this guide when applying IDDS principles in SvelteKit applications.
 
-As of this skill version, the public IDDS documentation provides React implementation guidance. For SvelteKit, use IDDS as a design reference and implement local Svelte components that follow IDDS principles, tokens, patterns, and accessibility requirements.
+As of this skill version, IDDS publishes packages for React, Vue and plain JavaScript (`@idds/js`), not Svelte. For SvelteKit, use IDDS as a design reference and implement local Svelte components that follow IDDS principles, tokens, patterns, and accessibility requirements.
 
 Do not claim official Svelte package support unless it is explicitly documented by IDDS.
 
@@ -14,7 +14,7 @@ Do not claim official Svelte package support unless it is explicitly documented 
 
 1. Define IDDS-aligned tokens.
 2. Build local Svelte components.
-3. Use semantic props and variants.
+3. Mirror the IDDS prop names.
 4. Keep accessibility behavior built in.
 5. Use Tailwind token mapping where helpful.
 6. Document component usage.
@@ -57,12 +57,12 @@ src/
 
 ## Component API Rules
 
-Use semantic variants instead of raw styling props.
+Mirror IDDS prop names instead of raw styling props.
 
 Example Button props:
 
 ```ts
-type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger'
+type ButtonHierarchy = 'primary' | 'secondary' | 'tertiary' | 'link'
 type ButtonSize = 'sm' | 'md' | 'lg'
 ```
 
@@ -75,7 +75,7 @@ Avoid:
 Prefer:
 
 ```svelte
-<Button variant="primary" size="md">Kirim Pengajuan</Button>
+<Button hierarchy="primary" size="md">Kirim Pengajuan</Button>
 ```
 
 ---
@@ -84,7 +84,7 @@ Prefer:
 
 ```svelte
 <script lang="ts">
-  export let variant: 'primary' | 'secondary' | 'tertiary' | 'danger' = 'primary'
+  export let hierarchy: 'primary' | 'secondary' | 'tertiary' | 'link' = 'primary'
   export let size: 'sm' | 'md' | 'lg' = 'md'
   export let disabled = false
   export let loading = false
@@ -96,7 +96,7 @@ Prefer:
   {disabled}
   aria-busy={loading}
   class="idds-button"
-  data-variant={variant}
+  data-hierarchy={hierarchy}
   data-size={size}
 >
   {#if loading}
@@ -111,32 +111,22 @@ Prefer:
 
 ## Token Strategy
 
-Use CSS variables in `app.css`:
+Install `@idds/styles` and reuse the real tokens; do not copy hex values.
 
-```css
-:root {
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --spacing-4: 4px;
-  --spacing-8: 8px;
-  --spacing-12: 12px;
-  --spacing-16: 16px;
-  --spacing-24: 24px;
-  --spacing-32: 32px;
-
-  --color-bg: #ffffff;
-  --color-surface: #f8fafc;
-  --color-text: #111827;
-  --color-text-muted: #4b5563;
-  --color-border: #d1d5db;
-  --color-primary: #1d4ed8;
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-error: #b91c1c;
-  --color-info: #1d4ed8;
-}
+```ts
+// src/routes/+layout.svelte <script>
+import '@idds/styles/base' // --ina-* variables, brands, dark mode
+import '../app.css' // copy of the skill's assets/idds-theme.css
 ```
 
-If official IDDS CSS token package is available in the project, prefer importing and mapping it instead of manually defining raw values.
+```svelte
+<!-- src/app.html -->
+<html lang="id" data-brand="inagov" data-theme="light">
+```
+
+Local components then use the same utilities as React (`bg-primary-primary`,
+`text-content-primary`, `border-stroke-primary`). `@idds/js` is an alternative for widgets
+such as date pickers.
 
 ---
 

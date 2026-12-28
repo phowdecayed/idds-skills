@@ -1,81 +1,67 @@
-import { useState } from 'react'
-import { TextField, PhoneInput, Checkbox, Button } from '@idds/react'
+import { useRef, useState } from 'react'
+import { Alert, Button, Checkbox, PasswordInput, PhoneInput, Spinner, TextField } from '@idds/react'
 
-import { FIELDS, validate } from './fields.js'
+import { validate } from './validate.js'
 
 export function AccountForm({ onSubmit, submitting }) {
-  const [values, setValues] = useState({})
-  const [errors, setErrors] = useState({})
-  const [agreed, setAgreed] = useState(false)
+  const [values, setValues] = useState(/** @type {Record<string, any>} */ ({}))
+  const [errors, setErrors] = useState(/** @type {Record<string, string>} */ ({}))
+  const form = useRef(null)
+  const failed = Object.keys(errors).length
 
-  function handleChange(name, value) {
-    setValues((v) => ({ ...v, [name]: value }))
-    if (errors[name]) {
-      setErrors((e) => ({ ...e, [name]: undefined }))
-    }
+  const set = (/** @type {string} */ name) => (value) => {
+    setValues((current) => ({ ...current, [name]: value }))
+    setErrors(({ [name]: _removed, ...rest }) => rest)
   }
+  const field = (name) => ({
+    value: values[name] ?? '',
+    onChange: set(name),
+    required: true,
+    disabled: submitting,
+    status: /** @type {'error' | 'neutral'} */ (errors[name] ? 'error' : 'neutral'),
+    statusMessage: errors[name],
+    'aria-invalid': Boolean(errors[name]),
+  })
 
   function handleSubmit(event) {
     event.preventDefault()
-    const nextErrors = validate(values, agreed)
-    setErrors(nextErrors)
-    if (Object.values(nextErrors).some(Boolean)) return
-    onSubmit(values)
+    const next = validate(values)
+    setErrors(next)
+    if (Object.keys(next).length === 0) return onSubmit(values)
+    // Move focus to the first invalid field once React has rendered the errors.
+    requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"], .ina-phone-input__wrapper--status-error input')?.focus())
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="grid gap-16">
-      {FIELDS.map((field) => {
-        if (field.type === 'tel') {
-          return (
-            <PhoneInput
-              key={field.name}
-              label={field.label}
-              required={field.required}
-              countryCode="+62"
-              placeholder="812 3456 7890"
-              helperText={field.helperText}
-              value={values[field.name] ?? ''}
-              onChange={(v) => handleChange(field.name, v)}
-              error={errors[field.name]}
-              disabled={submitting}
-            />
-          )
-        }
-        return (
-          <TextField
-            key={field.name}
-            type={field.type}
-            label={field.label}
-            required={field.required}
-            helperText={field.helperText}
-            value={values[field.name] ?? ''}
-            onChange={(e) => handleChange(field.name, e.target.value)}
-            error={errors[field.name]}
-            disabled={submitting}
-            autoComplete={field.autoComplete}
-          />
-        )
-      })}
+    <form ref={form} noValidate onSubmit={handleSubmit} className="grid gap-4">
+      {failed ? (
+        <Alert variant="critical" title={`${failed} isian perlu diperbaiki`} message="Periksa kolom yang ditandai." />
+      ) : null}
 
-      <Checkbox
-        checked={agreed}
-        onChange={(e) => setAgreed(e.target.checked)}
-        disabled={submitting}
-        error={errors.agreement}
-      >
-        Saya menyetujui Ketentuan dan Kebijakan Privasi.
-      </Checkbox>
+      <TextField label="Nama lengkap" autoComplete="name" {...field('fullName')} />
+      <PhoneInput label="Nomor ponsel" helperText="Dipakai untuk menghubungi Anda." {...field('phone')} />
+      <TextField label="Email" type="email" autoComplete="email" {...field('email')} />
+      <PasswordInput label="Kata sandi" helperText="Minimal 8 karakter." autoComplete="new-password" {...field('password')} />
+      <PasswordInput label="Konfirmasi kata sandi" autoComplete="new-password" {...field('confirm')} />
+
+      <div>
+        <Checkbox
+          checked={Boolean(values.agreed)}
+          onChange={set('agreed')}
+          disabled={submitting}
+          invalid={Boolean(errors.agreed)}
+          label="Saya menyetujui Ketentuan dan Kebijakan Privasi."
+        />
+        {errors.agreed ? <p className="mt-1 text-caption text-negative-600 dark:text-content-negative">{errors.agreed}</p> : null}
+      </div>
 
       <Button
         type="submit"
-        hierarchy="primary"
         size="lg"
-        loading={submitting}
-        disabled={!agreed || submitting}
-        className="mt-8"
+        disabled={submitting}
+        prefixIcon={submitting ? <Spinner size={16} spinnerOnly color="inherit" /> : undefined}
       >
-        Buat Akun
+        {submitting ? 'Membuat akun…' : 'Buat akun'}
       </Button>
     </form>
   )

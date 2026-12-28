@@ -1,5 +1,7 @@
 # Checklist: Accessibility Review (WCAG 2.2 AA Standard)
 
+Criteria for `../workflows/audit.md`, which defines how to run it and report.
+
 ## Purpose
 
 Use this checklist to evaluate whether a UI is accessible enough for government/public-service use, strictly aligning with the official IDDS audit criteria based on **WCAG 2.2 AA** (covering usability, accessibility, keyboard focus, and contrast).
@@ -91,22 +93,3 @@ Use this checklist to evaluate whether a UI is accessible enough for government/
 - [ ] Sticky actions do not hide content.
 - [ ] Horizontal scrolling is avoided unless unavoidable for data tables.
 
----
-
-## Review Result Template
-
-```md
-## Accessibility Review Result
-
-Overall status: Pass / Needs Revision / Fail
-
-### Critical Issues
-
-### Moderate Issues
-
-### Minor Issues
-
-### Required Fixes
-
-### Final Verdict
-```

@@ -1,3 +1,4 @@
+// Sample data for layout only. Replace with real content.
 export const CATEGORIES = [
   { value: 'semua', label: 'Semua' },
   { value: 'layanan-publik', label: 'Layanan Publik' },
@@ -29,7 +30,7 @@ export const articles = [
   {
     id: 3,
     slug: 'informasi-layanan-publik-terpusat-inagov',
-    title: 'Mulai 2025, Informasi Layanan Publik Terpusat di INAgov',
+    title: 'Contoh: Informasi Layanan Publik dalam Satu Kanal',
     summary:
       'Pemerintah menargetkan INAgov sebagai kanal utama penyampaian informasi layanan publik kepada masyarakat.',
     category: 'layanan-publik',
@@ -61,7 +62,7 @@ export const articles = [
     slug: 'panduan-mengakses-layanan-publik',
     title: 'Panduan Mengakses Layanan Publik Melalui INAgov',
     summary:
-      'Pelajari langkah-langkah mudah untuk mengakses berbagai layanan publik yang tersedia di platform INAgov.',
+      'Pelajari langkah untuk mengakses berbagai layanan publik yang tersedia di platform INAgov.',
     category: 'panduan-pengguna',
     author: 'Tim Konten',
     publishedAt: '20 Desember 2025',
@@ -111,7 +112,7 @@ export const articles = [
     slug: 'panduan-registrasi-akun-inagov',
     title: 'Panduan Lengkap Registrasi Akun INAgov',
     summary:
-      'Ikuti panduan step-by-step untuk membuat dan mengaktifkan akun INAgov Anda dengan mudah dan cepat.',
+      'Ikuti panduan step-by-step untuk membuat dan mengaktifkan akun INAgov Anda dengan benar.',
     category: 'panduan-pengguna',
     author: 'Tim Konten',
     publishedAt: '25 November 2025',
@@ -127,3 +128,17 @@ export const articles = [
     publishedAt: '20 November 2025',
   },
 ]
+
+// More sample rows so the list passes 20 items and pagination is justified.
+const TOPICS = ['akun', 'verifikasi berkas', 'status pengajuan', 'unggah dokumen', 'jadwal layanan', 'data diri', 'kata sandi', 'notifikasi', 'tanda terima', 'perbaikan data', 'bantuan']
+articles.push(
+  ...TOPICS.map((topic, i) => ({
+    id: 13 + i,
+    slug: `contoh-panduan-${i + 1}`,
+    title: `Contoh: Panduan ${topic}`,
+    summary: 'Ringkasan contoh untuk menguji tata letak daftar.',
+    category: CATEGORIES[1 + (i % 3)].value,
+    author: 'Tim Konten',
+    publishedAt: '1 November 2025',
+  })),
+)

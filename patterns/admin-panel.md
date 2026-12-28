@@ -1,5 +1,8 @@
 # Pattern: Admin Panel
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use this pattern for internal government, village, or institutional management systems.

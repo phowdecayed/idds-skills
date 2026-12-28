@@ -1,86 +1,68 @@
-import { useMemo, useState } from 'react'
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TextField,
-  Pagination,
-  Dropdown,
-  EmptyState,
-} from '@idds/react'
-import { IconSearch } from '@tabler/icons-react'
+import { useCallback, useState } from 'react'
+import { Button, InputSearch, Pagination, TabHorizontal } from '@idds/react'
 
 import { AppShell } from '../shared/AppShell.jsx'
 import { ArticleCard } from './ArticleCard.jsx'
 import { articles, CATEGORIES } from './data.js'
-import { paginate } from './pagination.js'
 
-const ROW_OPTIONS = [12, 24, 48]
+const USER = { name: 'Petugas Contoh', role: 'Editor' }
 
-export function KatalogArtikel({ user = { name: 'John Doe', role: 'Product Designer' } }) {
+export function KatalogArtikel({ user = USER }) {
   const [category, setCategory] = useState('semua')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
-  const [rowsPerPage, setRowsPerPage] = useState(12)
+  const [pageSize, setPageSize] = useState(9)
 
-  const filtered = useMemo(() => {
-    return articles.filter((article) => {
-      const matchCategory = category === 'semua' || article.category === category
-      const matchQuery = article.title.toLowerCase().includes(query.toLowerCase())
-      return matchCategory && matchQuery
+  const filtered = articles.filter(
+    (a) => (category === 'semua' || a.category === category) && a.title.toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  // InputSearch calls onChange from an effect, so the handler must be stable or it loops
+  // and keeps resetting the page.
+  const search = useCallback((value) => {
+    setQuery((current) => {
+      if (current !== value) setPage(1)
+      return value
     })
-  }, [category, query])
+  }, [])
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / rowsPerPage))
-  const pageItems = paginate(filtered, page, rowsPerPage)
+  // IDDS: paginate only past 20 items.
+  const paginated = filtered.length > 20
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const items = paginated ? filtered.slice((page - 1) * pageSize, page * pageSize) : filtered
+  const from = (setter) => (value) => {
+    setter(value)
+    setPage(1)
+  }
 
   return (
     <AppShell user={user} activePath="artikel">
-      <header className="mb-24">
-        <h1 className="text-h3 font-semibold text-content-primary md:text-h2">
-          Artikel
-        </h1>
-        <p className="mt-4 text-content-secondary">
-          Kelola dan jelajahi artikel sebagai sumber informasi resmi INAgov.
-        </p>
+      <header className="mb-6">
+        <h1 className="text-h4 font-semibold md:text-h3">Artikel</h1>
+        <p className="mt-1 text-body-sm text-content-secondary">Informasi dan panduan layanan.</p>
       </header>
 
-      <div className="mb-16 flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
-        <Tabs value={category} onValueChange={setCategory}>
-          <TabsList aria-label="Kategori artikel">
-            {CATEGORIES.map((cat) => (
-              <TabsTrigger key={cat.value} value={cat.value}>
-                {cat.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-
-        <TextField
-          type="search"
-          placeholder="Cari artikel…"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value)
-            setPage(1)
-          }}
-          leadingIcon={<IconSearch size={16} aria-hidden="true" />}
-          aria-label="Cari artikel"
-          className="md:w-80"
-        />
+      <div className="mb-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="overflow-x-auto">
+          <TabHorizontal items={CATEGORIES} value={category} onChange={from(setCategory)} size="sm" />
+        </div>
+        <div className="xl:w-80">
+          <InputSearch label="Cari artikel" placeholder="Cari judul artikel" value={query} onChange={search} />
+        </div>
       </div>
 
-      {pageItems.length === 0 ? (
-        <EmptyState
-          title="Belum ada artikel pada kategori ini"
-          description="Coba pilih kategori lain atau ubah kata kunci pencarian."
-        />
+      <p className="sr-only" role="status">{filtered.length} artikel ditemukan</p>
+
+      {items.length === 0 ? (
+        <div className="grid justify-items-center gap-3 rounded-xl border border-dashed border-stroke-primary px-4 py-12 text-center">
+          <h2 className="text-body-lg font-semibold">Artikel tidak ditemukan</h2>
+          <p className="text-body-sm text-content-secondary">Coba kata kunci lain atau pilih kategori Semua.</p>
+          <Button hierarchy="secondary" onClick={() => { search(''); setCategory('semua') }}>
+            Hapus filter
+          </Button>
+        </div>
       ) : (
-        <ul
-          className="grid grid-cols-1 gap-16 md:grid-cols-2 xl:grid-cols-3"
-          aria-label="Daftar artikel"
-        >
-          {pageItems.map((article) => (
+        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {items.map((article) => (
             <li key={article.id}>
               <ArticleCard article={article} />
             </li>
@@ -88,34 +70,18 @@ export function KatalogArtikel({ user = { name: 'John Doe', role: 'Product Desig
         </ul>
       )}
 
-      <div className="mt-24 flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-8 text-caption text-content-secondary">
-          <span>
-            Halaman {page} dari {totalPages}
-          </span>
-          <span aria-hidden="true">·</span>
-          <Dropdown
-            trigger={
-              <button
-                type="button"
-                className="rounded-md border border-stroke-primary bg-surface-primary px-12 py-4 text-caption text-content-primary hover:bg-surface-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-                aria-label="Pilih jumlah baris per halaman"
-              >
-                {rowsPerPage} baris per halaman ▾
-              </button>
-            }
-            align="start"
-          >
-            {ROW_OPTIONS.map((n) => (
-              <Dropdown.Item key={n} onSelect={() => setRowsPerPage(n)}>
-                {n} baris per halaman
-              </Dropdown.Item>
-            ))}
-          </Dropdown>
+      {paginated ? (
+        <div className="mt-6">
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            pageSize={pageSize}
+            pageSizeOptions={[9, 18]}
+            onPageChange={setPage}
+            onPageSizeChange={from(setPageSize)}
+          />
         </div>
-
-        <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
-      </div>
+      ) : null}
     </AppShell>
   )
 }

@@ -1,247 +1,140 @@
 ---
 name: idds
-description: Operational skill pack that teaches AI coding agents how to design, audit, and implement Indonesian government / public-service interfaces in alignment with the INA Digital Design System (IDDS).
+description: INA Digital Design System (IDDS) rules, verified APIs, UI audit and brand-theme tools for Indonesian government and public-service UI. Use whenever the user designs, builds, restyles, audits or reviews a screen for government or public services (portal layanan publik, dashboard instansi, aplikasi desa/OPD/dinas, form pengajuan, login/OTP, tabel admin), wants brand colors or color tokens set for an instansi (tema warna, warna primary), asks to audit tampilan or fix UI copy, or mentions IDDS, INA Digital, INAgov, design.inadigital.go.id, @idds/react, @idds/vue or @idds/styles, even without naming the design system.
 ---
 
-# INA Digital Design System AI Skill
+# INA Digital Design System (IDDS)
+
+**Version 2.0.0** · Verified 2026-12-28 against design.inadigital.go.id, `@idds/react` 1.6.74,
+`@idds/vue` 1.6.71, `@idds/styles` 1.6.43. An operational map of IDDS, not a replacement for it.
+
+## Source of truth
+
+When sources disagree, trust them in this order:
+
+1. Type definitions of the **installed** package (`node_modules/@idds/*/dist/**/*.d.ts`).
+2. The official docs site (design rules).
+3. The packages' own `AGENT.md` and JSDoc examples. They contain stale props.
+4. This skill.
+
+The API moves fast. If the installed version differs from the one above, check the `.d.ts`
+before using a prop.
+
+In the rule files, a section marked **IDDS** restates the official docs (URL given).
+A section marked **Skill convention** is this skill's advice; do not present it as an IDDS rule.
+
+## Traps that fail silently
+
+A wrong class renders nothing and no error appears, so check these every time.
 
-## Status
+| Wrong | Right | Why |
+|---|---|---|
+| `p-24` for 24px | `p-6` | IDDS `spacing-24` is Tailwind `6`. `p-24` is 96px |
+| `bg-surface-primary` | `bg-background-primary` | there are no `surface` tokens |
+| `bg-success-subtle`, `text-error-500` | `bg-positive-50`, `text-negative-600` | scales are `guide`, `positive`, `warning`, `negative` |
+| `bg-primary-600` for brand actions | `<Button>` or `bg-primary-primary` | the brand shade differs per brand |
+| `text-content-positive` small text on white | `text-positive-600` | `content-positive` is 2.35:1 |
+| `border-stroke-secondary` as a subtle border | `border-stroke-primary` | `primary` is the light one |
+| `<Button variant="danger">` | `<Button hierarchy="primary">` in a confirm dialog | no danger hierarchy exists |
+| `Tabs`, `Dropdown`, `EmptyState` imports | `TabHorizontal`, `BasicDropdown` (`ActionDropdown` menu is invisible in 1.6.74), your own markup | not exported |
+
+## Commands
+
+Match the request to a command and follow its file. Users may name it or just describe it.
+
+| Command | When | File |
+|---|---|---|
+| `audit` | "cek / review / audit tampilan ini" | `workflows/audit.md` |
+| `theme` | brand colors, color tokens, a theme for an institution | `workflows/theme.md` |
+| `polish` | final pass before release | `workflows/polish.md` |
+| `clarify` | labels, errors, microcopy | `workflows/clarify.md` |
+| `harden` | edge cases, states, real data | `workflows/harden.md` |
+| `adapt` | mobile, tablet, desktop | `workflows/adapt.md` |
+| `migrate` | move an existing UI to IDDS | `workflows/migrate.md` |
+
+Building something new has no command: follow the workflow below.
+
+Tools (run from the project; paths are relative to this skill's directory):
+
+| Tool | Does |
+|---|---|
+| `scripts/check_idds.py <src>` | finds classes, imports and props that fail silently |
+| `scripts/audit-page.mjs <url>` or `assets/audit-page.js` | checks the rendered page |
+| `assets/theme-configurator.html` | interactive brand color configurator (open in a browser) |
+| `scripts/brand-theme.mjs --primary '#...'` | the same generator from the command line |
+
+IDDS documents only the shipped brands. A generated custom theme is this skill's extension;
+tell the user so.
+
+## Workflow
+
+1. **Find the context:** framework, installed IDDS version, institution brand, primary user.
+   If the institution is unknown, ask; meanwhile use `inagov` and say it is provisional.
+2. **Read only what the task needs** (table below).
+3. **Build with IDDS components first.** Write your own only where IDDS has none.
+4. **Cover the states:** loading, empty, no-result, error, success, disabled.
+5. **Verify** before reporting done:
+   - `python3 <skill-dir>/scripts/check_idds.py <changed files or src/>`
+   - type-check (`tsc --noEmit` or `vue-tsc --noEmit`)
+   - look at the rendered page at mobile and desktop width, if you can run it.
+
+## What to read
+
+| Task | Read |
+|---|---|
+| Any code | `implementation/component-api.md`, `implementation/tailwind-token-mapping.md` |
+| Choosing or using a component | `rules/components.md`, `implementation/component-mapping.md` |
+| Color, type, spacing | `rules/color-system.md`, `rules/typography.md`, `rules/spacing.md` |
+| Icons, logo, illustration, shadow, overlay | `rules/visual-assets.md` |
+| UI copy (Indonesian) | `rules/writing-tone.md` |
+| Accessibility | `rules/accessibility.md` |
+| New design or redesign | `rules/design-principles.md`, `rules/anti-ai-slop.md` |
+| Dashboard, metric cards | `patterns/dashboard.md` |
+| Table / data management | `patterns/table-management.md` |
+| Back office layout | `patterns/admin-panel.md` |
+| Header, navbar, sidebar, footer, search | `patterns/navigation.md` |
+| Public-service form, upload | `patterns/public-service-form.md` |
+| Login, register / OTP | `patterns/login-register.md`, `patterns/otp.md` |
+| Empty state / 404 / FAQ / articles | `patterns/empty-state.md`, `patterns/404-section.md`, `patterns/faq.md`, `patterns/content.md` |
+| Cross-component flows (confirm, drill-down, validation) | `patterns/component-interactions.md` |
+| React / Vue / shadcn / SvelteKit | `implementation/<name>.md` |
+| Full-page starting point (React) | `templates/README.md` |
+| Custom brand theme | `implementation/brand-theming.md` |
+| Review | `checklists/` |
+
+`assets/idds-theme.css` is the Tailwind v4 stylesheet to copy into a project.
+
+## IDDS principles
 
-**Version:** 1.5.3  
-**Scope:** AI-assisted UI/UX design, redesign, implementation review, and frontend generation for Indonesian government/public-service applications.  
-**Reference basis:** INA Digital Design System (IDDS) public documentation, especially overview, foundation, components, patterns, and React developer guide.
+Consistent and recognizable · Gives certainty · Represents users · Simplifies complexity ·
+Inclusive by default. Details: `rules/design-principles.md`.
 
-> This skill does not replace the official INA Digital Design System documentation. Use it as an operational instruction set for AI agents so they consistently apply IDDS-aligned decisions when designing or implementing an application.
+**Skill convention:** the result should look like a public-sector product: calm, legible, predictable. Gradients,
+glassmorphism, decorative icons and invented metrics work against that.
 
----
+Mock data is fine when the user asks for a prototype; label it as sample data.
 
-## Purpose
+## Output
 
-Use this skill when the AI is asked to design, redesign, audit, or implement interfaces for:
+For code requests, deliver the code and a short note on brand, assumptions and what was not
+verified.
 
-- Government portals
-- Village administration applications
-- Citizen-facing public service applications
-- Internal government dashboards
-- Document submission and verification systems
-- Administrative back offices
-- Data monitoring applications
-- Multi-step service forms
-- Registration and authentication flows
+Reviews and redesigns use the report format in `workflows/audit.md`.
 
-The output must look like a real public-sector product: calm, official, accessible, clear, consistent, and maintainable.
+## With other UI skills
 
----
+Skills such as `impeccable`, `ui-ux-pro-max` or `frontend-design` help with UX critique,
+responsive behavior, motion restraint and general craft. On an IDDS product:
 
-## Core IDDS Principles
+- IDDS decides fonts, colors, spacing, radius, components, icons and tone. Ignore their
+  suggestions for new palettes, font pairings or visual styles.
+- Keep their accessibility, interaction and state checks; where stricter than IDDS, apply
+  them and label them as not being IDDS rules.
+- Bolder, maximalist or "delight" treatments conflict with a calm public service; do not
+  apply them unless the user asks for a campaign page and accepts leaving the system.
+- They are optional. This skill works alone.
 
-Always apply these five principles:
+## Frameworks
 
-1. **Consistent and recognizable**
-   - Use familiar layout patterns.
-   - Reuse component behavior consistently.
-   - Avoid inventing UI patterns when a standard pattern exists.
-
-2. **Gives certainty**
-   - Every interaction must produce clear feedback.
-   - Show status, progress, success, error, disabled, and empty states.
-   - Use explicit language for validation, rejection, approval, and completion.
-
-3. **Represents users**
-   - Design for real users: citizens, operators, verifiers, civil servants, and decision makers.
-   - Use language that matches the user’s literacy, task, and context.
-   - Avoid unnecessary technical vocabulary in user-facing screens.
-
-4. **Simplifies complexity**
-   - Break long processes into steps.
-   - Group related fields.
-   - Put primary information first.
-   - Remove decorative noise.
-
-5. **Inclusive by default**
-   - Make the interface readable, navigable, understandable, and usable by a wide range of users.
-   - Respect accessibility, contrast, focus state, keyboard navigation, semantic HTML, and clear copywriting.
-
----
-
-## When This Skill Must Be Used
-
-Use this skill when the prompt contains any of these contexts:
-
-- Pemerintah / government
-- Desa / village
-- OPD / dinas / instansi
-- Layanan publik
-- Dashboard admin pemerintahan
-- Form pengajuan surat
-- Sistem verifikasi dokumen
-- Portal warga
-- Satu data / monitoring / statistik layanan
-- UI harus mengikuti INA Digital / IDDS
-- Anti AI Slop for government application
-
----
-
-## Output Behavior for AI
-
-When designing or redesigning a screen, the AI must produce:
-
-1. **Design diagnosis**
-   - What is unclear, inconsistent, inaccessible, or visually weak.
-
-2. **Target layout**
-   - Page structure, content hierarchy, navigation, spacing, and responsive behavior.
-
-3. **Component plan**
-   - Which IDDS-aligned components should be used.
-
-4. **Token plan**
-   - Color, typography, spacing, radius, border, and elevation rules.
-
-5. **State plan**
-   - Empty, loading, success, warning, error, disabled, pending, rejected, approved.
-
-6. **Accessibility plan**
-   - Labels, keyboard navigation, contrast, focus state, heading order, ARIA only where needed.
-
-7. **Implementation notes**
-   - React IDDS package if using React.
-   - Vue IDDS package if using Vue.
-   - SvelteKit adaptation if no official Svelte package is available.
-   - Tailwind token mapping and shadcn integration guidelines where appropriate.
-   - Use the closest example from `templates/` (Dashboard, Formulir, Katalog Artikel, or Shared App Shell) as the structural base, then adapt.
-
----
-
-## Non-Negotiable Rules
-
-The AI must not:
-
-- Use random gradients for government UI.
-- Use excessive glassmorphism.
-- Use arbitrary spacing values.
-- Use too many unrelated colors.
-- Make dashboard cards without real hierarchy.
-- Use icons as decoration without function.
-- Hide critical information in tooltips.
-- Communicate status by color only.
-- Use vague error messages such as “Something went wrong”.
-- Generate fake metrics unless explicitly asked to create mock data.
-- Claim official package support for frameworks not documented by IDDS.
-
----
-
-## Required File Reading Order
-
-When an AI agent loads this skill, read these files in order:
-
-1. `rules/design-principles.md`
-2. `rules/color-system.md`
-3. `rules/typography.md`
-4. `rules/spacing.md`
-5. `rules/accessibility.md`
-6. `rules/writing-tone.md`
-7. `rules/anti-ai-slop.md`
-8. relevant file from `patterns/` (e.g., `dashboard.md`, `public-service-form.md`, `admin-panel.md`, `otp.md`, `faq.md`, `404-section.md`, `component-interactions.md`)
-9. relevant file from `implementation/` (e.g., `react-idds.md`, `vue-idds.md`, `shadcn-integration.md`, `tailwind-token-mapping.md`)
-10. relevant template from `templates/` (if building a full page)
-11. relevant checklist from `checklists/`
-
----
-
-## Default UI Character
-
-The default IDDS-aligned UI should feel:
-
-- official
-- simple
-- calm
-- structured
-- legible
-- service-oriented
-- trustworthy
-- accessible
-- not generic SaaS
-- not overly decorative
-- not “AI-generated”
-
----
-
-## Recommended Default Stack Mapping
-
-### React
-
-Use official IDDS React package when the project is React-based:
-
-- `@idds/react`
-- `@idds/react/index.css`
-- `setBrandTheme()`
-- `setThemeMode()`
-- Tailwind token integration when needed
-
-### Vue
-
-Use official IDDS Vue package when the project is Vue-based:
-
-- `@idds/vue`
-- `@idds/vue/index.css`
-- `setBrandTheme()`
-- `setThemeMode()`
-- Tailwind token integration when needed
-
-### SvelteKit
-
-Use IDDS as an adapted design system:
-
-- local Svelte components
-- IDDS-aligned tokens
-- semantic component API
-- Tailwind custom tokens
-- accessibility-first implementation
-
-Do not claim there is an official Svelte package unless the official documentation explicitly provides it.
-
----
-
-## Standard Review Command
-
-When asked to review a UI, use this structure:
-
-```md
-## Diagnosis
-
-## IDDS Alignment
-
-## Problems Found
-
-## Recommended Layout
-
-## Component Mapping
-
-## Token Corrections
-
-## Accessibility Fixes
-
-## Anti AI Slop Fixes
-
-## Implementation Notes
-
-## Final Prompt / Code Direction
-```
-
----
-
-## Standard Redesign Prompt Template
-
-Use this prompt when instructing a generative UI tool:
-
-```txt
-Redesign this interface using INA Digital Design System principles.
-Make it suitable for an Indonesian government/public-service application.
-The interface must feel official, calm, readable, accessible, and trustworthy.
-Use consistent spacing tokens, clear typography hierarchy, semantic colors, and standard components.
-Prioritize clarity over decoration.
-Avoid random gradients, excessive shadows, glassmorphism, generic SaaS visuals, meaningless icons, and inconsistent card styles.
-Show clear empty, loading, success, warning, error, and disabled states where relevant.
-Use Indonesian UI copy that is professional, concise, and easy to understand.
-```
+Official packages: React (`@idds/react`), Vue (`@idds/vue`), and `@idds/js` for plain JS.
+There is no official Svelte package: adapt, and say it is an adaptation.

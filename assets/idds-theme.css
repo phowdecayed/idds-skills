@@ -1,0 +1,55 @@
+/*
+ * IDDS theme for Tailwind CSS v4. Copy into your app as the main stylesheet.
+ * Verified against @idds/styles 1.6.43. Install: tailwindcss + @idds/react (or @idds/vue).
+ * @idds/styles comes with @idds/react and @idds/vue; add it to package.json if your
+ * package manager does not hoist it (pnpm).
+ *
+ * The component CSS is imported from JavaScript, not here:
+ *   import '@idds/react/index.css'   // or '@idds/vue/index.css'
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import '@idds/styles/tailwind/css/idds.css';
+/* One brand file: inagov | panrb | bkn | lan | bgn | inaku | inapas.
+   With a shipped brand it should match setBrandTheme(). With a custom theme any brand
+   import works (it only maps utilities) and setBrandTheme() must not be called:
+   see implementation/brand-theming.md. */
+@import '@idds/styles/tailwind/css/inagov.css';
+
+/* setThemeMode() writes data-theme on <html>. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* IDDS type scale (foundation/typography). @idds/styles ships colors only.
+   Spacing needs no override: IDDS spacing-24 = Tailwind `6` (24px). */
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-sm: 44px;
+  --text-display-sm--line-height: 48px;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-h1: 40px;
+  --text-h1--line-height: 48px;
+  --text-h2: 36px;
+  --text-h2--line-height: 44px;
+  --text-h3: 32px;
+  --text-h3--line-height: 40px;
+  --text-h4: 28px;
+  --text-h4--line-height: 36px;
+  --text-h5: 24px;
+  --text-h5--line-height: 32px;
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 18px;
+  --text-body--line-height: 26px;
+  --text-body-sm: 16px;
+  --text-body-sm--line-height: 24px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-caption-sm: 12px;
+  --text-caption-sm--line-height: 16px;
+  --text-caption-xs: 10px;
+  --text-caption-xs--line-height: 12px;
+}

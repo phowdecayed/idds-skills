@@ -1,5 +1,8 @@
 # Pattern: Table Management
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use this pattern for managing structured data records in admin or operator interfaces.
@@ -49,7 +52,7 @@ Kelola pengajuan surat yang masuk dari warga.
 Primary action:
 
 ```txt
-Tambah Pengajuan
+Tambah pengajuan
 ```
 
 ---
@@ -66,7 +69,7 @@ Common controls:
 
 Rules:
 
-- Search should have visible label or accessible name.
+- Search should have visible label (an accessible name only for a search box with a visible search icon or button).
 - Filters should be consistent across modules.
 - Keep toolbar responsive.
 
@@ -138,7 +141,7 @@ Pengajuan yang dikirim warga akan tampil di tabel ini.
 Action:
 
 ```txt
-Tambah Pengajuan Manual
+Tambah pengajuan Manual
 ```
 
 ---
@@ -163,7 +166,7 @@ Periksa koneksi atau muat ulang halaman.
 Action:
 
 ```txt
-Muat Ulang
+Muat ulang
 ```
 
 ---
@@ -195,3 +198,7 @@ Design an IDDS-aligned table management page for a government admin system. Incl
 - Is pagination included?
 - Are states designed?
 - Is the table accessible?
+
+## IDDS
+
+Source: https://design.inadigital.go.id/pattern/table/guide/ — at most 3-4 lines per cell, short headers, identity column first and status/actions last, text left and numbers right, pagination default 30 rows. Cell rules: `../rules/components.md`.

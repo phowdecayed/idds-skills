@@ -1,5 +1,7 @@
 # Checklist: UI Review
 
+Criteria for `../workflows/audit.md`, which defines how to run it and report.
+
 ## Purpose
 
 Use this checklist to review whether a screen is aligned with IDDS-inspired government UI standards.
@@ -94,22 +96,3 @@ Use this checklist to review whether a screen is aligned with IDDS-inspired gove
 - [ ] No generic SaaS hero section inside admin panel.
 - [ ] No meaningless visual effects.
 
----
-
-## Review Result Template
-
-```md
-## UI Review Result
-
-Overall status: Pass / Needs Revision / Fail
-
-### Strong Points
-
-### Issues Found
-
-### Required Fixes
-
-### Recommended Improvements
-
-### Final Verdict
-```

@@ -1,5 +1,8 @@
 # Pattern: Login & Register
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use this pattern for authentication screens, account creation, operator login, citizen registration, and role-based access entry points.
@@ -163,3 +166,7 @@ Design an IDDS-aligned login/register screen for an Indonesian government applic
 - Are errors specific?
 - Is mobile layout usable?
 - Is the form visually focused?
+
+## IDDS
+
+Source: https://design.inadigital.go.id/pattern/login-register/guide/ — email and password, "forgot password" under the password, captcha when needed, SSO optional, labels "Masuk" / "Daftar", specific errors ("Email tidak valid.", "Kata sandi minimal 8 karakter.").

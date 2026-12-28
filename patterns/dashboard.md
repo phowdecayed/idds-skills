@@ -1,5 +1,8 @@
 # Pattern: Dashboard
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use this pattern for pages that summarize key data, operational status, service performance, monitoring results, or administrative metrics.
@@ -191,3 +194,7 @@ Create a government admin dashboard using IDDS principles. Put 3–5 priority me
 - Are filters clear?
 - Are loading/empty/error states designed?
 - Does the dashboard avoid visual overload?
+
+## IDDS
+
+Source: https://design.inadigital.go.id/pattern/dashboard/guide/ — priority metrics on top, detail below; short titles; not too many metrics. Metric cards: `content.md` (Card data).

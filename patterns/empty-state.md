@@ -1,5 +1,8 @@
 # Pattern: Empty State
 
+**Skill convention** unless a section is marked **IDDS**. Numbers and flows here are this
+skill's advice, not official rules.
+
 ## Purpose
 
 Use empty state when a page, section, table, list, or dashboard has no data to show.
@@ -24,7 +27,7 @@ Pengajuan yang dikirim warga akan tampil di sini.
 Action:
 
 ```txt
-Buat Pengajuan Baru
+Buat pengajuan
 ```
 
 ---
@@ -43,7 +46,7 @@ Ubah kata kunci, status, atau rentang tanggal untuk melihat data lain.
 Action:
 
 ```txt
-Reset Filter
+Atur ulang filter
 ```
 
 ---
@@ -81,7 +84,7 @@ Periksa koneksi internet atau coba muat ulang halaman.
 Action:
 
 ```txt
-Muat Ulang
+Muat ulang
 ```
 
 ---
@@ -159,3 +162,7 @@ Create an IDDS-aligned empty state. Use a clear title, short explanation, and on
 - Is the copy specific?
 - Is the illustration minimal?
 - Is the action accessible?
+
+## IDDS
+
+Source: https://design.inadigital.go.id/pattern/empty-state/guide/ — illustration or icon, title, description, optional CTA (e.g. "Tambah data"); never only "Kosong". No component is exported: compose it (see `../templates/katalog-artikel/`).

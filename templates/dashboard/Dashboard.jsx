@@ -1,109 +1,81 @@
-import { useState } from 'react'
-import { DatePicker, Tabs, TabsList, TabsTrigger } from '@idds/react'
+import { useState, useSyncExternalStore } from 'react'
+import { Alert, Button, Drawer, Skeleton, TabHorizontal } from '@idds/react'
 
 import { AppShell } from '../shared/AppShell.jsx'
 import { MetricCard } from './MetricCard.jsx'
-import { AdoptionTable } from './AdoptionTable.jsx'
-import { AdoptionChart } from './AdoptionChart.jsx'
-import { dashboardData } from './data.js'
+import { SubmissionTable } from './SubmissionTable.jsx'
+import { ComparisonChart } from './ComparisonChart.jsx'
+import { BY_SERVICE, METRICS, PERIODS, ROWS } from './data.js'
 
-const PERIODS = [
-  { value: '1y', label: '1 Tahun' },
-  { value: '1m', label: '1 Bulan' },
-  { value: '7d', label: '7 Hari' },
-]
+const USER = { name: 'Petugas Contoh', role: 'Operator' }
 
-export function Dashboard({ user = { name: 'John Doe', role: 'Product Designer' } }) {
-  const [range, setRange] = useState({ from: null, to: null })
-  const [period, setPeriod] = useState('1y')
+// IDDS: a side drawer on desktop, a bottom sheet on mobile.
+const MOBILE = '(max-width: 767px)'
+const subscribe = (notify) => {
+  const query = window.matchMedia(MOBILE)
+  query.addEventListener('change', notify)
+  return () => query.removeEventListener('change', notify)
+}
+const useIsMobile = () => useSyncExternalStore(subscribe, () => window.matchMedia(MOBILE).matches, () => false)
 
-  const data = dashboardData({ range, period })
+export function Dashboard({ user = USER, loading = false, error = false, onRetry = () => {} }) {
+  const [period, setPeriod] = useState('30d')
+  const [selected, setSelected] = useState(null)
+  const mobile = useIsMobile()
 
   return (
     <AppShell user={user} activePath="dashboard">
-      <header className="mb-24 flex flex-col gap-16 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h1 className="text-h3 font-semibold text-content-primary md:text-h2">
-            Dashboard
-          </h1>
-          <p className="mt-4 text-content-secondary">
-            Ringkasan pertumbuhan penggunaan komponen di berbagai kategori
-            antarmuka.
-          </p>
-        </div>
-
-        <DatePicker
-          mode="range"
-          value={range}
-          onChange={setRange}
-          label="Pilih Rentang Tanggal"
-        />
+      <header className="mb-6">
+        <h1 className="text-h4 font-semibold md:text-h3">Dasbor Layanan</h1>
+        <p className="mt-1 text-body-sm text-content-secondary">
+          Pantau pengajuan warga dan antrean verifikasi.
+        </p>
       </header>
 
-      <section
-        aria-label="Metrik utama"
-        className="grid grid-cols-1 gap-16 md:grid-cols-3"
-      >
-        <MetricCard
-          label="Komponen Digunakan"
-          value="128"
-          delta="+12"
-          deltaLabel="komponen ditambahkan bulan ini"
-        />
-        <MetricCard
-          label="Halaman Teradopsi"
-          value="342"
-          delta="+45"
-          deltaLabel="halaman diperbarui"
-        />
-        <MetricCard
-          label="Konsistensi Desain"
-          value="92%"
-          delta="+3%"
-          deltaLabel="dibanding periode sebelumnya"
-          tone="success"
-        />
+      {error ? (
+        <div className="mb-4 grid justify-items-start gap-3">
+          <Alert variant="critical" title="Data belum bisa dimuat" message="Periksa koneksi Anda, lalu coba lagi." />
+          <Button hierarchy="secondary" onClick={onRetry}>Coba lagi</Button>
+        </div>
+      ) : null}
+
+      <section aria-label="Metrik utama" className="grid gap-4 md:grid-cols-3">
+        {loading
+          ? METRICS.map((m) => <Skeleton key={m.label} height="128px" width="100%" />)
+          : METRICS.map((m) => <MetricCard key={m.label} {...m} />)}
       </section>
 
-      <section
-        aria-label="Tren adopsi komponen"
-        className="mt-24 rounded-lg border border-stroke-secondary bg-surface-primary p-16 md:p-24"
-      >
-        <header className="mb-16 flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-h5 font-semibold text-content-primary">
-              Tren Adopsi Komponen Per Kategori
-            </h2>
-            <p className="text-sm text-content-secondary">
-              Pilih jangka waktu untuk melihat tren adopsi.
-            </p>
-          </div>
-
-          <Tabs value={period} onValueChange={setPeriod}>
-            <TabsList>
-              {PERIODS.map((p) => (
-                <TabsTrigger key={p.value} value={p.value}>
-                  {p.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+      <section aria-labelledby="layanan" className="mt-6 rounded-xl border border-stroke-primary p-4 md:p-6">
+        <header className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <h2 id="layanan" className="text-body-lg font-semibold">Pengajuan per jenis layanan</h2>
+          <TabHorizontal items={PERIODS} value={period} onChange={setPeriod} size="sm" />
         </header>
-
-        <AdoptionChart series={data.series} categories={data.categories} />
+        <ComparisonChart points={BY_SERVICE[period]} />
       </section>
 
-      <section
-        aria-label="Ringkasan adopsi"
-        className="mt-24 rounded-lg border border-stroke-secondary bg-surface-primary"
+      <section aria-labelledby="antrean" className="mt-6">
+        <h2 id="antrean" className="mb-3 text-body-lg font-semibold">Pengajuan terbaru</h2>
+        <SubmissionTable rows={ROWS} loading={loading} onOpen={setSelected} />
+      </section>
+
+      <Drawer
+        isOpen={selected !== null}
+        onClose={() => setSelected(null)}
+        title="Detail pengajuan"
+        position={mobile ? 'bottom' : 'right'}
+        width={mobile ? 'full' : '480px'}
       >
-        <header className="flex items-center justify-between border-b border-stroke-secondary p-16 md:p-24">
-          <h2 className="text-h5 font-semibold text-content-primary">
-            Ringkasan Adopsi
-          </h2>
-        </header>
-        <AdoptionTable rows={data.table} />
-      </section>
+        {selected ? (
+          <dl className="grid gap-4 text-body-sm">
+            {[['Nomor tiket', selected.id], ['Pemohon', selected.applicant], ['Jenis layanan', selected.service]].map(([term, value]) => (
+              <div key={term}>
+                <dt className="text-caption text-content-secondary">{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </Drawer>
     </AppShell>
   )
 }
