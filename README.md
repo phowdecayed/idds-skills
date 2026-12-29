@@ -8,6 +8,18 @@ It maps the official rules, records package APIs as verified, and marks its own 
 **Version 2.2.0** · verified 2026-12-28 · `@idds/react` 1.6.74, `@idds/vue` 1.6.71,
 `@idds/styles` 1.6.43.
 
+## Registration form with and without the IDDS skill
+
+Both screenshots show the same five fields at 460 px wide. The left example uses
+plain HTML and CSS. The right uses the skill’s [registration template](templates/formulir/).
+
+| Without the skill | With the IDDS skill |
+|:---:|:---:|
+| ![Buat Akun form with plain phone and password fields](assets/screenshots/register-without-idds.png) | ![Buat Akun form with required markers, a +62 selector, password guidance and visibility controls](assets/screenshots/register-with-idds.png) |
+
+The IDDS example marks required fields, explains why the service needs a phone number,
+and shows the eight-character minimum before the user types a password.
+
 ## What you can ask
 
 | Ask | What happens |
