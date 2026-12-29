@@ -15,7 +15,7 @@ plain HTML and CSS. The right uses the skill’s [registration template](templat
 
 | Without the skill | With the IDDS skill |
 |:---:|:---:|
-| ![Buat Akun form with plain phone and password fields](assets/screenshots/register-without-idds.png) | ![Buat Akun form with required markers, a +62 selector, password guidance and visibility controls](assets/screenshots/register-with-idds.png) |
+| ![Buat Akun form with plain phone and password fields](assets/screenshots/register-without-idds.png) | ![Buat akun Anda with a +62 selector, phone privacy notice and full-color Google sign-up logo](assets/screenshots/register-with-idds-google.png) |
 
 The IDDS example marks required fields, explains why the service needs a phone number,
 and shows the eight-character minimum before the user types a password.
