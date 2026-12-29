@@ -44,7 +44,7 @@ describe('keyboard and state', () => {
   for (const width of [1280, 375])
     it(`detail drawer is a dialog and returns focus at ${width}`, async () => {
       const page = await open('dashboard', width)
-      const opener = page.getByRole('button', { name: /Lihat detail Badan Kepegawaian Negara/ })
+      const opener = page.getByRole('button', { name: /Lihat detail Instansi Contoh A/ })
       await opener.click()
       await page.waitForTimeout(500)
       const inside = () => page.evaluate(() => !!document.querySelector('[role=dialog]')?.contains(document.activeElement) || document.activeElement === document.body)

@@ -6,7 +6,7 @@ export function ArticleCard({ article, src }) {
       <Card
         mediaPosition="top"
         mediaSrc={src}
-        mediaAlt="Ilustrasi layanan INAgov"
+        mediaAlt="Ilustrasi artikel"
         hoverable
         className="h-full"
         showHeader={false}

@@ -5,14 +5,33 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-29
+
 ### Changed
 
-- The article catalog now shares the INAgov dashboard sidebar and uses category
-  chips, responsive photo cards and 12 articles per page. Title search is optional.
-
-- The dashboard template now follows the INAgov component adoption example, with
+- The dashboard template now follows the official component adoption example, with
   a collapsible sidebar, trend cards, date controls, vertical bars and a paginated
   agency table. The README compares both the chart and the table.
+- The article catalog now shares the dashboard sidebar and uses category chips,
+  responsive image cards and 12 articles per page.
+- Sample content is neutral: a placeholder logo, drawn illustrations and fictional
+  agencies and articles. The README screenshots were retaken.
+- **Migration for copied dashboard templates**
+  - `METRICS` and `BY_SERVICE` are gone. Pass `report({ period, date, range })`,
+    which returns `{ metrics, points }`.
+  - `points` is six numbers in `CATEGORIES` order. `ComparisonChart` no longer
+    takes `unit`.
+  - Rows are now `{ id, code, name, description, progress, status, amount }`, with
+    numeric `id`, `progress` and `amount`.
+  - `MetricCard` needs `index` (0 to 2) to choose its icon and color.
+- **Migration for copied catalog templates** — Title search is off unless you pass
+  `searchable`. Articles need an `image` ID, resolved through `imageSrc`.
+- Both templates use `shared/BrandSidebar.jsx`. Pass `logoSrc` with your
+  institution's official logo.
+
+### Removed
+
+- Screenshots of the official IDDS examples.
 
 ## [2.3.0] - 2026-12-29
 

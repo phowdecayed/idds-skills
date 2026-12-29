@@ -15,9 +15,9 @@ Starting points built with IDDS components and semantic HTML. Data is sample dat
 
 `shared/idds-a11y.js` and `shared/idds-fixes.css` fill package gaps (dialog, labels, chip row).
 
-The catalog uses six sample photos from the [IDDS article demo](https://design.inadigital.go.id/playground/react/articles).
-Replace them and the sample stories before publishing. Pass `imageSrc` to resolve
-image IDs to URLs and `searchable` to enable title search.
+The catalog uses six neutral sample illustrations. Replace them and the sample stories
+before publishing. Pass `imageSrc` to resolve image IDs to URLs and `searchable` to
+enable title search.
 
 Copy the folder you need plus `shared/`, set up CSS as in
 `../implementation/tailwind-token-mapping.md`, then add the theme:
@@ -38,9 +38,10 @@ Vue: port using the prop table in `../implementation/component-api.md`.
 
 ### Dashboard
 
-The [INAgov example](https://design.inadigital.go.id/playground/react/dashboard)
-supplies the visual reference and the [demo logo](https://design.inadigital.go.id/_astro/inagov.Cn0sNh44.svg).
-Replace the logo, alt text, links and notification state before using the sidebar in another product.
+The [official dashboard example](https://design.inadigital.go.id/playground/react/dashboard)
+supplies the visual reference. `shared/BrandSidebar.jsx` shows a labelled placeholder logo:
+pass `logoSrc` with your institution's official file, and replace the alt text, links and
+notification state. Agency names and articles are fictional.
 Pass `user`, `logoSrc`, `rows` and a synchronous `report({ period, date, range })` selector
 to `Dashboard`. The selector returns three metrics and six values in the order of
 `CATEGORIES`. Dates use `dd/MM/yyyy`. The included selector simulates date changes.

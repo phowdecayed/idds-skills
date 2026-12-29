@@ -9,14 +9,14 @@ const links = [
   ['/artikel', 'Katalog Artikel', IconNews],
 ]
 
-export function InagovSidebar({ user, activePath, logoSrc = new URL('./inagov.svg', import.meta.url).href }) {
+export function BrandSidebar({ user, activePath, logoSrc = new URL('./logo-placeholder.svg', import.meta.url).href }) {
   const [compact, setCompact] = useState(false)
   const Toggle = compact ? IconLayoutSidebarLeftExpand : IconLayoutSidebarLeftCollapse
   return (
     <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-stroke-primary md:flex ${compact ? 'w-20' : 'w-[248px] xl:w-[264px]'}`}>
       <div className="mx-4 flex flex-1 flex-col gap-6 pt-8">
         <div className={`flex items-center justify-between border-b border-stroke-primary pb-6 ${compact ? 'flex-col gap-4' : ''}`}>
-          {!compact && <img data-logo src={logoSrc} alt="INAgov" width="120" height="36" />}
+          {!compact && <img data-logo src={logoSrc} alt="Logo instansi" width="120" height="36" />}
           <div className={compact ? 'grid' : 'flex gap-2'}>
             <button type="button" className="grid size-8 place-items-center" aria-expanded={!compact}
               aria-label={compact ? 'Perluas menu' : 'Ciutkan menu'} onClick={() => setCompact(!compact)}>

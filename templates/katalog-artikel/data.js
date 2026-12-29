@@ -8,18 +8,18 @@ export const CATEGORIES = [
 
 // Illustrative stories for the image grid. Replace them with published content.
 const featured = [
-  ['Pemerintah Perkuat Layanan Digital ASN Melalui Integrasi INAgov', 'Integrasi layanan ke dalam INAgov diharapkan meningkatkan efisiensi dan memudahkan ASN mencari informasi.', 'layanan-publik'],
-  ['PANRB Resmikan Pembaruan Pusat Bantuan INAgov', 'Pembaruan ini mencakup peningkatan konten FAQ, artikel kebijakan, dan panduan layanan.', 'layanan-publik'],
-  ['Mulai 2025, Informasi Layanan ASN Tersedia di INAgov', 'Pemerintah menargetkan INAgov sebagai kanal utama penyampaian informasi layanan ASN.', 'kebijakan-regulasi'],
-  ['INAgov Dorong Akses Informasi bagi ASN', 'Langkah ini dilakukan untuk memastikan ASN memperoleh informasi layanan yang tepat waktu.', 'layanan-publik'],
+  ['Layanan Digital Diperkuat Melalui Integrasi Portal Contoh', 'Integrasi layanan ke dalam Portal Contoh diharapkan meningkatkan efisiensi dan memudahkan pegawai mencari informasi.', 'layanan-publik'],
+  ['Pusat Bantuan Portal Contoh Diperbarui', 'Pembaruan ini mencakup peningkatan konten FAQ, artikel kebijakan, dan panduan layanan.', 'layanan-publik'],
+  ['Informasi Layanan Pegawai Tersedia di Portal Contoh', 'Portal Contoh disiapkan sebagai kanal utama penyampaian informasi layanan pegawai.', 'kebijakan-regulasi'],
+  ['Akses Informasi bagi Pegawai Dipermudah', 'Langkah ini dilakukan untuk memastikan pegawai memperoleh informasi layanan yang tepat waktu.', 'layanan-publik'],
   ['Pemerintah Tingkatkan Kualitas Konten Layanan', 'Optimalisasi konten artikel dan pusat bantuan menjadi bagian dari perbaikan layanan.', 'layanan-publik'],
-  ['PANRB Tekankan Pentingnya Informasi Terpadu', 'Pengelolaan artikel dan pusat informasi dinilai krusial dalam mendukung pelayanan publik.', 'kebijakan-regulasi'],
-  ['Panduan Mengakses Layanan INAgov', 'Langkah-langkah mudah untuk mengakses berbagai layanan digital melalui INAgov.', 'panduan-pengguna'],
-  ['Kementerian Luncurkan Fitur Layanan Baru', 'Fitur terbaru ini dirancang untuk memudahkan pengguna dalam mencari layanan yang sesuai.', 'layanan-publik'],
-  ['Regulasi Baru Terkait Layanan Digital', 'Pemerintah mengeluarkan regulasi terbaru untuk memperkuat kerangka layanan digital.', 'kebijakan-regulasi'],
+  ['Pentingnya Informasi yang Terpadu', 'Pengelolaan artikel dan pusat informasi dinilai krusial dalam mendukung pelayanan publik.', 'kebijakan-regulasi'],
+  ['Panduan Mengakses Layanan Portal Contoh', 'Langkah-langkah mudah untuk mengakses berbagai layanan digital melalui Portal Contoh.', 'panduan-pengguna'],
+  ['Fitur Layanan Baru Tersedia', 'Fitur terbaru ini dirancang untuk memudahkan pengguna dalam mencari layanan yang sesuai.', 'layanan-publik'],
+  ['Regulasi Baru Terkait Layanan Digital', 'Contoh ringkasan regulasi terbaru untuk memperkuat kerangka layanan digital.', 'kebijakan-regulasi'],
   ['Cara Menggunakan Fitur Pencarian', 'Tutorial lengkap untuk memaksimalkan penggunaan fitur pencarian di portal.', 'panduan-pengguna'],
   ['Transformasi Digital Pemerintahan', 'Program transformasi digital pemerintah menunjukkan kemajuan dalam integrasi layanan.', 'kebijakan-regulasi'],
-  ['Panduan Lengkap Registrasi Akun INAgov', 'Ikuti panduan untuk membuat dan mengaktifkan akun INAgov Anda dengan mudah dan cepat.', 'panduan-pengguna'],
+  ['Panduan Lengkap Registrasi Akun Portal Contoh', 'Ikuti panduan untuk membuat dan mengaktifkan akun Anda dengan mudah dan cepat.', 'panduan-pengguna'],
 ]
 
 const stories = [

@@ -5,7 +5,7 @@ public-service UI with the [INA Digital Design System](https://design.inadigital
 It maps the official rules, records package APIs as verified, and marks its own advice as
 "skill convention". It does not replace the official documentation.
 
-**Version 2.3.0** · verified 2026-12-28 · `@idds/react` 1.6.74, `@idds/vue` 1.6.71,
+**Version 2.4.0** · verified 2026-12-28 · `@idds/react` 1.6.74, `@idds/vue` 1.6.71,
 `@idds/styles` 1.6.43.
 
 ## Registration form with and without the IDDS skill
@@ -38,19 +38,19 @@ and viewport (1272 × 842 px). Select any screenshot to enlarge it.
 The first row compares the overview. The second shows the agency table below the chart.
 The [React template](templates/dashboard/) follows the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
 with three trend cards, a period selector and six vertical bars. Its table uses native
-filter menus and darker initials for contrast. All figures are sample data.
+filter menus and darker initials for contrast. The logo, agencies and figures are sample data.
 
 ### Article catalog
 
 | Without the skill | With the IDDS skill |
 |:---:|:---:|
-| ![Plain catalog with category buttons and full article titles](assets/screenshots/catalog-without-idds.png) | ![INAgov catalog with category chips and three columns of photo cards](assets/screenshots/catalog-with-idds.png) |
+| ![Plain catalog with category buttons and full article titles](assets/screenshots/catalog-without-idds.png) | ![Template catalog with category chips and three columns of illustrated cards](assets/screenshots/catalog-with-idds.png) |
 | ![Last articles and numbered page buttons](assets/screenshots/catalog-page-without-idds.png) | ![Final row of cards, 12 rows per page and page 1 of 3](assets/screenshots/catalog-page-with-idds.png) |
 
-The [React template](templates/katalog-artikel/) follows the [INAgov example](https://design.inadigital.go.id/playground/react/articles).
-Each card shows a photo, a one-line title and up to two lines of summary.
+The [React template](templates/katalog-artikel/) follows the [official articles example](https://design.inadigital.go.id/playground/react/articles).
+Each card shows an image, a one-line title and up to two lines of summary.
 The second row shows the bottom of the first page, with 12 articles per page.
-The articles are illustrative.
+The logo, images, agencies and articles are placeholders.
 
 ## What you can ask
 

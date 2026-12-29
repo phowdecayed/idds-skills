@@ -3,14 +3,14 @@ import { Button, Pagination, Chip, TextField } from '@idds/react'
 import { IconSearch, IconSearchOff } from '@tabler/icons-react'
 
 import { AppShell } from '../shared/AppShell.jsx'
-import { InagovSidebar } from '../shared/InagovSidebar.jsx'
+import { BrandSidebar } from '../shared/BrandSidebar.jsx'
 import { useChipPressed, usePaginationLabels } from '../shared/idds-a11y.js'
 import { ArticleCard } from './ArticleCard.jsx'
 import { articles, CATEGORIES } from './data.js'
 
 const USER = { name: 'John Doe', role: 'Product Designer' }
 
-const sampleImage = n => new URL(`./images/${n}.png`, import.meta.url).href
+const sampleImage = n => new URL(`./images/${n}.svg`, import.meta.url).href
 
 export function KatalogArtikel({ user = USER, logoSrc = undefined, imageSrc = sampleImage, searchable = false }) {
   const chips = useRef(null)
@@ -36,9 +36,9 @@ export function KatalogArtikel({ user = USER, logoSrc = undefined, imageSrc = sa
   usePaginationLabels(paginationRef)
 
   return (
-    <AppShell user={user} activePath="artikel" sidebar={<InagovSidebar activePath="/artikel" user={user} logoSrc={logoSrc} />}>
+    <AppShell user={user} activePath="artikel" sidebar={<BrandSidebar activePath="/artikel" user={user} logoSrc={logoSrc} />}>
       <h1 className="text-h5 font-semibold">Artikel</h1>
-      <p className="mt-1 text-body-sm text-content-secondary">Kelola dan jelajahi artikel sebagai sumber informasi resmi INAgov.</p>
+      <p className="mt-1 text-body-sm text-content-secondary">Kelola dan jelajahi artikel sebagai sumber informasi layanan.</p>
 
       <div ref={chips} className="chips-row mt-4 mb-6" role="group" aria-label="Kategori artikel">
         <Chip options={CATEGORIES} selected={category} variant="outline"

@@ -21,8 +21,8 @@ right; the sidebar is hidden.
 
 ## Dashboard
 Start with [Dashboard.jsx](../templates/dashboard/Dashboard.jsx) and its sidebar for
-this composition. Use the sample INAgov identity only for the demo. For other products
-replace the identity, metrics and agency data while preserving the layout.
+this composition. Its logo, agencies and numbers are placeholders. Supply
+the identity, metrics and agency data while preserving the layout.
 
 1. `h1` + one-line description; date-range `DatePicker` top right (below the title on mobile).
 2. Three metric cards: label, large value, trend line with arrow and context, colored icon
@@ -51,7 +51,7 @@ Only include app navigation when the host product calls for it.
 
 ## Article catalog
 Start from `templates/katalog-artikel/KatalogArtikel.jsx` and `templates/shared/`.
-- In the INAgov shell, mark Katalog Artikel active. Use “Artikel” as the page
+- In the app shell, mark Katalog Artikel active. Use “Artikel” as the page
   heading with a short introduction. Only add search when requested.
 - Use single-select outline chips with “Semua” selected initially, followed by
   “Layanan Publik”, “Kebijakan & Regulasi” and “Panduan Pengguna”. Reset to

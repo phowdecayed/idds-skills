@@ -28,16 +28,16 @@ export function sampleReport({ period, date, range }) {
 
 /** @type {Array<[string, string, number, string, number]>} */
 const AGENCIES = [
-  ['BKN', 'Badan Kepegawaian Negara', 85, 'Sangat Baik', 1500],
-  ['KEU', 'Kementerian Keuangan', 75, 'Baik', 1500],
-  ['PUPR', 'Kementerian Pekerjaan Umum dan Perumahan Rakyat', 45, 'Cukup', 2000],
-  ['DNR', 'Kementerian Dalam Negeri', 19, 'Kurang', 3500],
-  ['KLHK', 'Kementerian Lingkungan Hidup dan Kehutanan', 80, 'Sangat Baik', 5500],
-  ['DIK', 'Kementerian Pendidikan dan Kebudayaan', 60, 'Baik', 2200],
-  ['KES', 'Kementerian Kesehatan', 35, 'Cukup', 1800],
-  ['HUB', 'Kementerian Perhubungan', 90, 'Kurang', 4000],
-  ['RIN', 'Kementerian Perindustrian', 55, 'Sangat Baik', 2500],
-  ['DAG', 'Kementerian Perdagangan', 25, 'Baik', 1200],
+  ['ICA', 'Instansi Contoh A', 85, 'Sangat Baik', 1500],
+  ['ICB', 'Instansi Contoh B', 75, 'Baik', 1500],
+  ['ICC', 'Instansi Contoh C', 45, 'Cukup', 2000],
+  ['ICD', 'Instansi Contoh D', 19, 'Kurang', 3500],
+  ['ICE', 'Instansi Contoh E', 80, 'Sangat Baik', 5500],
+  ['ICF', 'Instansi Contoh F', 60, 'Baik', 2200],
+  ['ICG', 'Instansi Contoh G', 35, 'Cukup', 1800],
+  ['ICH', 'Instansi Contoh H', 90, 'Kurang', 4000],
+  ['ICI', 'Instansi Contoh I', 55, 'Sangat Baik', 2500],
+  ['ICJ', 'Instansi Contoh J', 25, 'Baik', 1200],
 ]
 
 export const ROWS = Array.from({ length: 100 }, (_, index) => {
