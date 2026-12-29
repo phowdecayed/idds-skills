@@ -14,6 +14,7 @@ const PAGES = {
   dashboard: <Dashboard />,
   formulir: <Formulir />,
   katalog: <KatalogArtikel />,
+  pencarian: <KatalogArtikel searchable />,
   publik: <LayananPublik />,
   loading: <LayananPublik state="loading" />,
   error: <LayananPublik state="error" />,

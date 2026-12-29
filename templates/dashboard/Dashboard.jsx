@@ -6,7 +6,7 @@ import { useDrawerDialog } from '../shared/idds-a11y.js'
 import { MetricCard } from './MetricCard.jsx'
 import { SubmissionTable } from './SubmissionTable.jsx'
 import { ComparisonChart } from './ComparisonChart.jsx'
-import { DashboardSidebar } from './DashboardSidebar.jsx'
+import { InagovSidebar } from '../shared/InagovSidebar.jsx'
 import { sampleReport, PERIODS, ROWS } from './data.js'
 
 const USER = { name: 'John Doe', role: 'Product Designer' }
@@ -21,7 +21,7 @@ const subscribe = (notify) => {
 const useIsMobile = () => useSyncExternalStore(subscribe, () => window.matchMedia(MOBILE).matches, () => false)
 
 export function Dashboard({ user = USER, rows = ROWS, report = sampleReport,
-  logoSrc = new URL('./inagov.svg', import.meta.url).href,
+  logoSrc = undefined,
   loading = false, error = false, onRetry = () => {} }) {
   const [period, setPeriod] = useState('30d')
   const [selected, setSelected] = useState(null)
@@ -33,7 +33,7 @@ export function Dashboard({ user = USER, rows = ROWS, report = sampleReport,
   useDrawerDialog(selected !== null, 'detail-drawer', 'Detail instansi')
 
   return (
-    <AppShell user={user} activePath="dashboard" sidebar={<DashboardSidebar user={user} logoSrc={logoSrc} />}>
+    <AppShell user={user} activePath="dashboard" sidebar={<InagovSidebar activePath="/dashboard" user={user} logoSrc={logoSrc} />}>
       <div className="adoption-dashboard">
         <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>

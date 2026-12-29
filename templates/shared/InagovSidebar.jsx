@@ -9,7 +9,7 @@ const links = [
   ['/artikel', 'Katalog Artikel', IconNews],
 ]
 
-export function DashboardSidebar({ user, logoSrc }) {
+export function InagovSidebar({ user, activePath, logoSrc = new URL('./inagov.svg', import.meta.url).href }) {
   const [compact, setCompact] = useState(false)
   const Toggle = compact ? IconLayoutSidebarLeftExpand : IconLayoutSidebarLeftCollapse
   return (
@@ -28,8 +28,8 @@ export function DashboardSidebar({ user, logoSrc }) {
           </div>
         </div>
         <nav aria-label="Menu utama" className="grid gap-1">
-          {links.map(([href, label, Icon], index) => (
-            <a key={href} href={href} aria-label={label} title={label} aria-current={index === 0 ? 'page' : undefined}
+          {links.map(([href, label, Icon]) => (
+            <a key={href} href={href} aria-label={label} title={label} aria-current={href === activePath ? 'page' : undefined}
               className={`flex items-center gap-3 rounded-md p-2 text-caption font-medium hover:bg-background-tertiary aria-[current=page]:bg-primary-25 aria-[current=page]:text-primary-500 ${compact ? 'justify-center' : ''}`}>
               <Icon size={20} stroke={1.5} aria-hidden />{!compact && label}
             </a>

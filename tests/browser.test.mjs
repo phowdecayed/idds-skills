@@ -22,7 +22,7 @@ async function open(hash, width = 1280) {
 // Findings that come from the packages and cannot be fixed in a template.
 const ACCEPTED = {
   'publik@1280': [], 'publik@375': [], 'katalog@375': [], 'dashboard@1280': [],
-  'katalog@1280': ['spacing-off-scale×2'],
+  'katalog@1280': [],
   'dashboard@375': [],
   'formulir@375': [],
   'error@375': [],
@@ -61,7 +61,7 @@ describe('keyboard and state', () => {
     })
 
   it('search keeps every typed character', async () => {
-    const page = await open('katalog')
+    const page = await open('pencarian')
     const input = page.getByLabel('Cari artikel')
     await input.pressSequentially('Contoh: Panduan')
     assert.equal(await input.inputValue(), 'Contoh: Panduan')

@@ -50,8 +50,17 @@ Only include app navigation when the host product calls for it.
   Keep explicit consent controls when the product requires them.
 
 ## Article catalog
-`h1` + description, category chips, grid of 3 image cards (about 300px; image, one-line
-truncated title, two-line description), `Pagination` with rows per page.
+Start from `templates/katalog-artikel/KatalogArtikel.jsx` and `templates/shared/`.
+- In the INAgov shell, mark Katalog Artikel active. Use “Artikel” as the page
+  heading with a short introduction. Only add search when requested.
+- Use single-select outline chips with “Semua” selected initially, followed by
+  “Layanan Publik”, “Kebijakan & Regulasi” and “Panduan Pengguna”. Reset to
+  page one when the category changes.
+- Lay out three columns on wide screens, two on tablets and one on phones.
+  Use 24px gaps and top-aligned 16:9 photos. Keep the full linked title in
+  an h2, visually truncated to one line, with a two-line summary.
+- For long lists, start with 12 articles per page. Place the page size on
+  the left and page navigation on the right below the grid.
 
 ## Differences from the guide pages
 - The category chips are choice chips ("Semua" selected, deselected when another is picked),

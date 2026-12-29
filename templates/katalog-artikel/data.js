@@ -6,7 +6,26 @@ export const CATEGORIES = [
   { value: 'panduan-pengguna', label: 'Panduan Pengguna' },
 ]
 
-export const articles = [
+// Illustrative stories for the image grid. Replace them with published content.
+const featured = [
+  ['Pemerintah Perkuat Layanan Digital ASN Melalui Integrasi INAgov', 'Integrasi layanan ke dalam INAgov diharapkan meningkatkan efisiensi dan memudahkan ASN mencari informasi.', 'layanan-publik'],
+  ['PANRB Resmikan Pembaruan Pusat Bantuan INAgov', 'Pembaruan ini mencakup peningkatan konten FAQ, artikel kebijakan, dan panduan layanan.', 'layanan-publik'],
+  ['Mulai 2025, Informasi Layanan ASN Tersedia di INAgov', 'Pemerintah menargetkan INAgov sebagai kanal utama penyampaian informasi layanan ASN.', 'kebijakan-regulasi'],
+  ['INAgov Dorong Akses Informasi bagi ASN', 'Langkah ini dilakukan untuk memastikan ASN memperoleh informasi layanan yang tepat waktu.', 'layanan-publik'],
+  ['Pemerintah Tingkatkan Kualitas Konten Layanan', 'Optimalisasi konten artikel dan pusat bantuan menjadi bagian dari perbaikan layanan.', 'layanan-publik'],
+  ['PANRB Tekankan Pentingnya Informasi Terpadu', 'Pengelolaan artikel dan pusat informasi dinilai krusial dalam mendukung pelayanan publik.', 'kebijakan-regulasi'],
+  ['Panduan Mengakses Layanan INAgov', 'Langkah-langkah mudah untuk mengakses berbagai layanan digital melalui INAgov.', 'panduan-pengguna'],
+  ['Kementerian Luncurkan Fitur Layanan Baru', 'Fitur terbaru ini dirancang untuk memudahkan pengguna dalam mencari layanan yang sesuai.', 'layanan-publik'],
+  ['Regulasi Baru Terkait Layanan Digital', 'Pemerintah mengeluarkan regulasi terbaru untuk memperkuat kerangka layanan digital.', 'kebijakan-regulasi'],
+  ['Cara Menggunakan Fitur Pencarian', 'Tutorial lengkap untuk memaksimalkan penggunaan fitur pencarian di portal.', 'panduan-pengguna'],
+  ['Transformasi Digital Pemerintahan', 'Program transformasi digital pemerintah menunjukkan kemajuan dalam integrasi layanan.', 'kebijakan-regulasi'],
+  ['Panduan Lengkap Registrasi Akun INAgov', 'Ikuti panduan untuk membuat dan mengaktifkan akun INAgov Anda dengan mudah dan cepat.', 'panduan-pengguna'],
+]
+
+const stories = [
+  ...featured.map(([title, summary, category], i) => ({
+    id: 100 + i, title, summary, category, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  })),
   {
     id: 1,
     slug: 'cara-mengajukan-surat-keterangan',
@@ -119,7 +138,7 @@ export const articles = [
 
 // More sample rows so the list passes 20 items and pagination is justified.
 const TOPICS = ['akun', 'verifikasi berkas', 'status pengajuan', 'unggah dokumen', 'jadwal layanan', 'data diri', 'kata sandi', 'notifikasi', 'tanda terima', 'perbaikan data', 'bantuan']
-articles.push(
+stories.push(
   ...TOPICS.map((topic, i) => ({
     id: 13 + i,
     slug: `contoh-panduan-${i + 1}`,
@@ -130,3 +149,5 @@ articles.push(
     publishedAt: '1 November 2025',
   })),
 )
+
+export const articles = stories.map((story, index) => ({ ...story, image: index % 6 + 1 }))

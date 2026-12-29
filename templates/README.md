@@ -1,7 +1,7 @@
 # Templates (React)
 
 For dashboard, registration and article catalog, composition follows
-`../patterns/official-examples.md`; the article template uses a text-first layout.
+`../patterns/official-examples.md`.
 
 Starting points built with IDDS components and semantic HTML. Data is sample data.
 
@@ -11,9 +11,13 @@ Starting points built with IDDS components and semantic HTML. Data is sample dat
 | `shared/` | app shell | sidebar, mobile drawer menu, top bar, skip link |
 | `dashboard/` | component adoption | date pickers, trend cards, bar chart, agency filters, sortable table, pagination, detail drawer |
 | `formulir/` | registration | standalone card, validation, busy and success states, optional Google sign-up |
-| `katalog-artikel/` | article list | tabs, search, cards, empty state, pagination |
+| `katalog-artikel/` | article list | category chips, photo cards, optional title search, empty state, pagination |
 
 `shared/idds-a11y.js` and `shared/idds-fixes.css` fill package gaps (dialog, labels, chip row).
+
+The catalog uses six sample photos from the [IDDS article demo](https://design.inadigital.go.id/playground/react/articles).
+Replace them and the sample stories before publishing. Pass `imageSrc` to resolve
+image IDs to URLs and `searchable` to enable title search.
 
 Copy the folder you need plus `shared/`, set up CSS as in
 `../implementation/tailwind-token-mapping.md`, then add the theme:

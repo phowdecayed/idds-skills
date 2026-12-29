@@ -7,6 +7,9 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ### Changed
 
+- The article catalog now shares the INAgov dashboard sidebar and uses category
+  chips, responsive photo cards and 12 articles per page. Title search is optional.
+
 - The dashboard template now follows the INAgov component adoption example, with
   a collapsible sidebar, trend cards, date controls, vertical bars and a paginated
   agency table. The README compares both the chart and the table.

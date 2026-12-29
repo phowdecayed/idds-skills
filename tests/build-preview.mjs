@@ -20,9 +20,9 @@ import { Formulir } from './tpl/formulir/Formulir.jsx'
 import { KatalogArtikel } from './tpl/katalog-artikel/KatalogArtikel.jsx'
 import { AppShell } from './tpl/shared/AppShell.jsx'
 export const pages = {
-  Dashboard: renderToStaticMarkup(<Dashboard logoSrc="../dashboard/inagov.svg" />),
+  Dashboard: renderToStaticMarkup(<Dashboard logoSrc="../shared/inagov.svg" />),
   Formulir: renderToStaticMarkup(<Formulir onGoogle={() => {}} />),
-  KatalogArtikel: renderToStaticMarkup(<KatalogArtikel />),
+  KatalogArtikel: renderToStaticMarkup(<KatalogArtikel logoSrc="../shared/inagov.svg" imageSrc={n => "../katalog-artikel/images/" + n + ".png"} />),
   AppShell: renderToStaticMarkup(<AppShell user={{ name: 'Petugas Contoh', role: 'Operator' }}><h1 className="text-h4 font-semibold">Judul halaman</h1></AppShell>),
 }
 `)

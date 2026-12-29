@@ -42,14 +42,15 @@ filter menus and darker initials for contrast. All figures are sample data.
 
 ### Article catalog
 
-| Without the skill | With the IDDS skill | Official IDDS catalog |
-|:---:|:---:|:---:|
-| ![Three columns of text cards with category buttons and search](assets/screenshots/articles-without-idds.png) | ![Two columns of articles with category tabs, title search, authors and dates](assets/screenshots/articles-with-idds.png) | ![Official catalog with category chips and three columns of photo cards](assets/screenshots/articles-reference.png) |
+| Without the skill | With the IDDS skill |
+|:---:|:---:|
+| ![Plain catalog with category buttons and full article titles](assets/screenshots/catalog-without-idds.png) | ![INAgov catalog with category chips and three columns of photo cards](assets/screenshots/catalog-with-idds.png) |
+| ![Last articles and numbered page buttons](assets/screenshots/catalog-page-without-idds.png) | ![Final row of cards, 12 rows per page and page 1 of 3](assets/screenshots/catalog-page-with-idds.png) |
 
-Both catalogs let readers choose a category. At this width, the [template](templates/katalog-artikel/)
-uses tabs, title search and two columns of text cards with authors and dates.
-The [official catalog](https://design.inadigital.go.id/playground/react/articles)
-uses category chips and three columns of image cards with shorter excerpts.
+The [React template](templates/katalog-artikel/) follows the [INAgov example](https://design.inadigital.go.id/playground/react/articles).
+Each card shows a photo, a one-line title and up to two lines of summary.
+The second row shows the bottom of the first page, with 12 articles per page.
+The articles are illustrative.
 
 ## What you can ask
 
