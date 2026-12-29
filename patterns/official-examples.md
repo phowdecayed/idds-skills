@@ -37,9 +37,12 @@ Only include app navigation when the host product calls for it.
   Use 32px padding on desktop and 16px on narrow screens.
 - Left-align the title and description. Stack name, phone, email, password and
   confirmation in one column with required markers, 44px inputs and 24px gaps.
-  Show the country selector, phone purpose and password requirements.
+  Show the country selector, phone purpose and password requirements. The example
+  uses “Informasi ini digunakan untuk menghubungi Anda dan tidak akan dibagikan
+  kepada pihak lain.” Keep that assurance only if it matches the service’s data practices.
 - Follow the full-width primary action with "Atau" and an outlined provider button
-  only when sign-in is configured. End with linked terms and privacy text.
+  only when sign-in is configured. Use the full-color Google logo for Google sign-up.
+  End with linked terms and privacy text.
   Keep explicit consent controls when the product requires them.
 
 ## Article catalog
