@@ -32,8 +32,8 @@ and viewport (1272 × 842 px). Select any screenshot to enlarge it.
 
 | Without the skill | With the IDDS skill |
 |:---:|:---:|
-| ![Plain dashboard with three metrics and a period dropdown](assets/screenshots/dashboard-adoption-without-idds.png) | ![Template with trend cards, two date pickers and a six-bar adoption chart](assets/screenshots/dashboard-adoption-with-idds.png) |
-| ![Plain agency table with percentages and amounts](assets/screenshots/dashboard-agencies-without-idds.png) | ![Template with agency filters, circular progress, status badges and pagination](assets/screenshots/dashboard-agencies-with-idds.png) |
+| ![Plain dashboard with three metrics and a period dropdown](assets/screenshots/dashboard-adoption-without-idds-neutral.png) | ![Template with trend cards, two date pickers and a six-bar adoption chart](assets/screenshots/dashboard-adoption-with-idds-neutral.png) |
+| ![Plain agency table with percentages and amounts](assets/screenshots/dashboard-agencies-without-idds-neutral.png) | ![Template with agency filters, circular progress, status badges and pagination](assets/screenshots/dashboard-agencies-with-idds-neutral.png) |
 
 The first row compares the overview. The second shows the agency table below the chart.
 The [React template](templates/dashboard/) follows the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
@@ -44,8 +44,8 @@ filter menus and darker initials for contrast. The logo, agencies and figures ar
 
 | Without the skill | With the IDDS skill |
 |:---:|:---:|
-| ![Plain catalog with category buttons and full article titles](assets/screenshots/catalog-without-idds.png) | ![Template catalog with category chips and three columns of illustrated cards](assets/screenshots/catalog-with-idds.png) |
-| ![Last articles and numbered page buttons](assets/screenshots/catalog-page-without-idds.png) | ![Final row of cards, 12 rows per page and page 1 of 3](assets/screenshots/catalog-page-with-idds.png) |
+| ![Plain catalog with category buttons and full article titles](assets/screenshots/catalog-without-idds-neutral.png) | ![Template catalog with category chips and three columns of illustrated cards](assets/screenshots/catalog-with-idds-neutral.png) |
+| ![Last articles and numbered page buttons](assets/screenshots/catalog-page-without-idds-neutral.png) | ![Final row of cards, 12 rows per page and page 1 of 3](assets/screenshots/catalog-page-with-idds-neutral.png) |
 
 The [React template](templates/katalog-artikel/) follows the [official articles example](https://design.inadigital.go.id/playground/react/articles).
 Each card shows an image, a one-line title and up to two lines of summary.
