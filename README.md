@@ -25,17 +25,15 @@ enabled through the [template’s `onGoogle` callback](templates/README.md#regis
 
 ## Dashboard and article catalog
 
-Each row shows the same viewport (1272 × 842 px). The plain HTML/CSS examples
-use the same sample data as the React templates. The last column shows the
-[official IDDS examples](https://design.inadigital.go.id/implementation) with their own data,
-captured on 2026-12-29. Select any screenshot to enlarge it.
+The plain HTML/CSS examples and the React templates use the same sample data
+and viewport (1272 × 842 px). Select any screenshot to enlarge it.
 
 ### Dashboard
 
-| Without the skill | With the IDDS skill | Official IDDS dashboard |
-|:---:|:---:|:---:|
-| ![Plain dashboard with three metrics and a period dropdown](assets/screenshots/dashboard-adoption-without-idds.png) | ![Template with trend cards, two date pickers and a six-bar adoption chart](assets/screenshots/dashboard-adoption-with-idds.png) | ![Official INAgov dashboard overview](assets/screenshots/dashboard-reference.png) |
-| ![Plain agency table with percentages and amounts](assets/screenshots/dashboard-agencies-without-idds.png) | ![Template with agency filters, circular progress, status badges and pagination](assets/screenshots/dashboard-agencies-with-idds.png) | ![Official INAgov agency table and pagination](assets/screenshots/dashboard-agencies-reference.png) |
+| Without the skill | With the IDDS skill |
+|:---:|:---:|
+| ![Plain dashboard with three metrics and a period dropdown](assets/screenshots/dashboard-adoption-without-idds.png) | ![Template with trend cards, two date pickers and a six-bar adoption chart](assets/screenshots/dashboard-adoption-with-idds.png) |
+| ![Plain agency table with percentages and amounts](assets/screenshots/dashboard-agencies-without-idds.png) | ![Template with agency filters, circular progress, status badges and pagination](assets/screenshots/dashboard-agencies-with-idds.png) |
 
 The first row compares the overview. The second shows the agency table below the chart.
 The [React template](templates/dashboard/) follows the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
