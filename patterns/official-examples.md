@@ -30,9 +30,17 @@ right; the sidebar is hidden.
    button; footer with rows per page left and page controls right.
 
 ## Form
-One centered card (about 530px): title, description, fields in one column with required
-asterisk, helper under phone and password, full-width primary button, "Atau" divider,
-outlined Google button, consent line. Use a third-party sign-in only if the product has one.
+Use the registration card on its own. The sidebar belongs to the playground shell.
+Only include app navigation when the host product calls for it.
+
+- Center one responsive card (about 538px wide) with a subtle border and shadow.
+  Use 32px padding on desktop and 16px on narrow screens.
+- Left-align the title and description. Stack name, phone, email, password and
+  confirmation in one column with required markers, 44px inputs and 24px gaps.
+  Show the country selector, phone purpose and password requirements.
+- Follow the full-width primary action with "Atau" and an outlined provider button
+  only when sign-in is configured. End with linked terms and privacy text.
+  Keep explicit consent controls when the product requires them.
 
 ## Article catalog
 `h1` + description, category chips, grid of 3 image cards (about 300px; image, one-line

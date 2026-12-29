@@ -24,7 +24,7 @@ const ACCEPTED = {
   'publik@1280': [], 'publik@375': [], 'katalog@375': [], 'dashboard@1280': [],
   'katalog@1280': ['spacing-off-scale×2'],
   'dashboard@375': ['text-too-small×3'],
-  'formulir@375': ['target-too-small×1'],
+  'formulir@375': [],
   'error@375': [],
   'loading@375': ['gradient×3'],
 }
@@ -113,7 +113,8 @@ describe('keyboard and state', () => {
     await page.locator('.ina-phone-input input').fill('81234567890')
     await page.getByLabel('Email').fill('a@b.go.id')
     for (const i of [0, 1]) await page.locator('input[type=password]').nth(i).fill('rahasia123')
-    await page.getByText('Saya menyetujui').click()
+    assert.equal(await page.getByRole('link', { name: 'Ketentuan' }).count(), 1)
+    assert.equal(await page.getByText('Buat akun dengan Google').count(), 0)
     await submit.click()
     await page.getByText('Akun berhasil dibuat').waitFor()
     await page.close()

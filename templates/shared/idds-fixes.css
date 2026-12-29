@@ -1,6 +1,11 @@
 /* Gaps of @idds/react 1.6.74 observed in Chromium. Skill convention, not part of IDDS.
    Import after '@idds/react/index.css'; re-check on newer versions. */
 
+/* Keep the country selector and clear buttons tappable. */
+.registration-form .ina-phone-input__country-button,
+.registration-form .ina-text-field__clear-button,
+.registration-form .ina-phone-input__clear-button { min-height: 24px; min-width: 24px; }
+
 /* Chip wraps by default; IDDS asks for one horizontally scrollable row. Wrap it in .chips-row */
 .chips-row { min-width: 0; }
 .chips-row .ina-chip__list { flex-wrap: nowrap; overflow-x: auto; padding-block: 4px; }

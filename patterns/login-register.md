@@ -21,7 +21,7 @@ captcha; full-width "Masuk"; divider "Atau"; outlined SSO button. Registration a
 
 ## Behaviour (skill convention)
 
-- A centered column around 360-480px on desktop, full width on a phone.
+- For login, center a 360-480px column. For registration, follow the standalone card in [Official reference screens](official-examples.md).
 - Submit with Enter; let password managers and pasting work, also for one-time codes.
 - The show-password button has a name.
 - A failed sign-in does not reveal whether the account exists.

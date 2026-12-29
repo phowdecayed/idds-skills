@@ -21,7 +21,7 @@ import { KatalogArtikel } from './tpl/katalog-artikel/KatalogArtikel.jsx'
 import { AppShell } from './tpl/shared/AppShell.jsx'
 export const pages = {
   Dashboard: renderToStaticMarkup(<Dashboard />),
-  Formulir: renderToStaticMarkup(<Formulir />),
+  Formulir: renderToStaticMarkup(<Formulir onGoogle={() => {}} />),
   KatalogArtikel: renderToStaticMarkup(<KatalogArtikel />),
   AppShell: renderToStaticMarkup(<AppShell user={{ name: 'Petugas Contoh', role: 'Operator' }}><h1 className="text-h4 font-semibold">Judul halaman</h1></AppShell>),
 }
@@ -31,7 +31,7 @@ await build({ root: dir, configFile: false, logLevel: 'error', plugins: [tailwin
 const css = readdirSync(join(dir, 'dist/assets')).find((f) => f.endsWith('.css'))
 copyFileSync(join(dir, 'dist/assets', css), join(out, 'preview.css'))
 
-const server = await createServer({ root: dir, configFile: false, logLevel: 'error', server: { middlewareMode: true } })
+const server = await createServer({ root: dir, configFile: false, logLevel: 'error', server: { middlewareMode: true, hmr: false, ws: false } })
 const { pages } = await server.ssrLoadModule('/render.jsx')
 const version = JSON.parse(readFileSync(join(REPO, 'tests/package.json'), 'utf8')).dependencies['@idds/react']
 for (const [name, body] of Object.entries(pages))

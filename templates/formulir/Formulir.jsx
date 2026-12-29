@@ -3,8 +3,13 @@ import { Alert } from '@idds/react'
 
 import { AccountForm } from './AccountForm.jsx'
 
-/** @param {{ register?: (values: Record<string, any>) => Promise<unknown> }} props */
-export function Formulir({ register = () => Promise.resolve() }) {
+/** @param {{ register?: (values: Record<string, any>) => Promise<unknown>, onGoogle?: () => void, termsHref?: string, privacyHref?: string }} props */
+export function Formulir({
+  register = () => Promise.resolve(),
+  onGoogle,
+  termsHref = '/ketentuan',
+  privacyHref = '/kebijakan-privasi',
+}) {
   const [state, setState] = useState('idle')
 
   async function submit(values) {
@@ -18,26 +23,26 @@ export function Formulir({ register = () => Promise.resolve() }) {
   }
 
   return (
-    <main className="mx-auto max-w-md px-4 py-8 text-content-primary">
-      <header className="mb-6 text-center">
-        <span data-logo className="mb-4 inline-block rounded border border-dashed border-stroke-secondary px-3 py-1 text-caption">
-          Logo instansi
-        </span>
-        <h1 className="text-h4 font-semibold md:text-h3">Buat Akun</h1>
-        <p className="mt-2 text-body-sm text-content-secondary">Isi data berikut untuk menggunakan layanan.</p>
-      </header>
-
-      {state === 'error' ? (
-        <div className="mb-4">
-          <Alert variant="critical" title="Akun belum bisa dibuat" message="Data Anda masih tersimpan di formulir. Coba lagi beberapa saat." />
+    <main className="px-4 py-6 text-content-primary md:py-16">
+      <section aria-labelledby="registration-title" className="mx-auto w-full max-w-[538px] rounded-lg border border-stroke-primary bg-background-primary p-4 shadow-sm sm:p-8">
+        <div className="mb-8">
+          <h1 id="registration-title" className="text-h5 font-semibold">Buat akun Anda</h1>
+          <p className="mt-2 text-caption text-content-secondary">Masukkan informasi berikut untuk membuat akun.</p>
         </div>
-      ) : null}
 
-      {state === 'success' ? (
-        <Alert variant="success" title="Akun berhasil dibuat" message="Cek email Anda untuk verifikasi." />
-      ) : (
-        <AccountForm onSubmit={submit} submitting={state === 'submitting'} />
-      )}
+        {state === 'error' ? (
+          <div className="mb-4">
+            <Alert variant="critical" title="Akun belum bisa dibuat" message="Data Anda masih tersimpan di formulir. Coba lagi beberapa saat." />
+          </div>
+        ) : null}
+
+        {state === 'success' ? (
+          <Alert variant="success" title="Akun berhasil dibuat" message="Cek email Anda untuk verifikasi." />
+        ) : (
+          <AccountForm onSubmit={submit} submitting={state === 'submitting'}
+            onGoogle={onGoogle} termsHref={termsHref} privacyHref={privacyHref} />
+        )}
+      </section>
     </main>
   )
 }

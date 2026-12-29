@@ -10,7 +10,7 @@ It maps the official rules, records package APIs as verified, and marks its own 
 
 ## Registration form with and without the IDDS skill
 
-Both screenshots show the same five fields at 460 px wide. The left example uses
+Both screenshots show the same five fields at 660 px wide. The left example uses
 plain HTML and CSS. The right uses the skill’s [registration template](templates/formulir/).
 
 | Without the skill | With the IDDS skill |
@@ -19,6 +19,9 @@ plain HTML and CSS. The right uses the skill’s [registration template](templat
 
 The IDDS example marks required fields, explains why the service needs a phone number,
 and shows the eight-character minimum before the user types a password.
+The card follows the [official registration example](https://design.inadigital.go.id/playground/react/form-submission)
+without the playground sidebar. The screenshot shows the optional Google button
+enabled through the [template’s `onGoogle` callback](templates/README.md#registration).
 
 ## What you can ask
 
