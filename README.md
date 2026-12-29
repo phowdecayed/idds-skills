@@ -23,6 +23,35 @@ The card follows the [official registration example](https://design.inadigital.g
 without the playground sidebar. The screenshot shows the optional Google button
 enabled through the [template’s `onGoogle` callback](templates/README.md#registration).
 
+## Dashboard and article catalog
+
+Each row shows the same viewport (1272 × 842 px). The plain HTML/CSS examples
+use the same sample data as the React templates. The last column shows the
+[official IDDS examples](https://design.inadigital.go.id/implementation) with their own data,
+captured on 2026-12-29. Select any screenshot to enlarge it.
+
+### Dashboard
+
+| Without the skill | With the IDDS skill | Official IDDS dashboard |
+|:---:|:---:|:---:|
+| ![Service dashboard with top navigation and a period dropdown](assets/screenshots/dashboard-without-idds.png) | ![Service dashboard with a sidebar, horizontal bars and a submission queue](assets/screenshots/dashboard-with-idds.png) | ![Official dashboard with trend icons, date pickers and vertical bars](assets/screenshots/dashboard-reference.png) |
+
+Both the [template](templates/dashboard/) and the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
+put three metrics above a chart and a table. The template compares service requests
+with horizontal bars and period tabs. The official dashboard tracks component adoption
+with vertical bars, date pickers and trend indicators.
+
+### Article catalog
+
+| Without the skill | With the IDDS skill | Official IDDS catalog |
+|:---:|:---:|:---:|
+| ![Three columns of text cards with category buttons and search](assets/screenshots/articles-without-idds.png) | ![Two columns of articles with category tabs, title search, authors and dates](assets/screenshots/articles-with-idds.png) | ![Official catalog with category chips and three columns of photo cards](assets/screenshots/articles-reference.png) |
+
+Both catalogs let readers choose a category. At this width, the [template](templates/katalog-artikel/)
+uses tabs, title search and two columns of text cards with authors and dates.
+The [official catalog](https://design.inadigital.go.id/playground/react/articles)
+uses category chips and three columns of image cards with shorter excerpts.
+
 ## What you can ask
 
 | Ask | What happens |

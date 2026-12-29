@@ -11,7 +11,9 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 - Pass `onGoogle` to `Formulir` to show a divider and a Google sign-up button
   with the full-color logo. The application handles authentication.
-- The README compares the plain HTML form and the IDDS template side by side.
+- The README compares plain HTML examples with the registration, dashboard and
+  article catalog templates. Dashboard and catalog comparisons also include
+  screenshots of the official IDDS examples.
 
 ### Changed
 
