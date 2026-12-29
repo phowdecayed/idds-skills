@@ -6,10 +6,12 @@ import { NavList, Sidebar } from './Sidebar.jsx'
 import { useDrawerDialog } from './idds-a11y.js'
 import './idds-fixes.css'
 
-export function AppShell({ user, activePath, children }) {
+export function AppShell({ user, activePath, children, sidebar = null }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useDrawerDialog(menuOpen, 'menu-drawer', 'Menu')
+
+  const topBar = <TopBar user={user} onOpenMenu={() => setMenuOpen(true)} />
 
   return (
     <div className="flex min-h-screen bg-background-primary text-content-primary">
@@ -20,15 +22,15 @@ export function AppShell({ user, activePath, children }) {
         Lewati ke konten
       </a>
 
-      <Sidebar activePath={activePath} />
+      {sidebar ?? <Sidebar activePath={activePath} />}
 
       <Drawer panelClassName="menu-drawer" isOpen={menuOpen} onClose={() => setMenuOpen(false)} position="left" width="280px" title="Menu">
         <NavList activePath={activePath} />
       </Drawer>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar user={user} onOpenMenu={() => setMenuOpen(true)} />
-        <main id="konten-utama" className="flex-1 px-4 py-6 md:px-8 md:py-8">
+        {sidebar ? <div className="md:hidden">{topBar}</div> : topBar}
+        <main id="konten-utama" className={sidebar ? 'min-w-0 flex-1 px-4 py-6 md:px-10 md:py-8' : 'flex-1 px-4 py-6 md:px-8 md:py-8'}>
           {children}
         </main>
       </div>

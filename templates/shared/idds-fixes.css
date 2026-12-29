@@ -59,3 +59,18 @@
 /* 1.6.74 colors the clear (×) icons with content-tertiary, about 2.5:1. */
 [class*='__clear-button'][class*='__clear-button'][class],
 .ina-select-dropdown__preview-remove[class] { color: var(--ina-content-secondary); }
+
+/* The dashboard uses date placeholders as labels and the table's compact sort targets. */
+.adoption-dashboard .ina-date-picker__trigger-text--placeholder { --ina-content-tertiary: var(--ina-content-secondary); }
+.adoption-dashboard .ina-table__sort-button { min-width: 24px; min-height: 24px; }
+@media (min-width: 1280px) {
+  .adoption-dashboard .ina-table__cell,
+  .adoption-dashboard .ina-table__header-cell { font-size: 14px; line-height: 20px; padding-block: 10px; }
+}
+.adoption-dashboard .ina-table__cell .ina-button--sm { font-size: 12px; }
+.adoption-dashboard .agency-avatar { color: var(--ina-neutral-25); }
+[data-theme=dark] .adoption-dashboard .ina-button-group__button--selected,
+[data-theme=dark] .adoption-dashboard .ina-badge--neutral {
+  color: var(--ina-content-primary);
+  background: var(--ina-background-tertiary);
+}

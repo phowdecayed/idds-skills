@@ -1,14 +1,15 @@
 import { useState, useSyncExternalStore } from 'react'
-import { Alert, Button, Drawer, Skeleton, TabHorizontal } from '@idds/react'
+import { Alert, Button, Drawer, Skeleton, DatePicker, ButtonGroup } from '@idds/react'
 
 import { AppShell } from '../shared/AppShell.jsx'
 import { useDrawerDialog } from '../shared/idds-a11y.js'
 import { MetricCard } from './MetricCard.jsx'
 import { SubmissionTable } from './SubmissionTable.jsx'
 import { ComparisonChart } from './ComparisonChart.jsx'
-import { BY_SERVICE, METRICS, PERIODS, ROWS } from './data.js'
+import { DashboardSidebar } from './DashboardSidebar.jsx'
+import { sampleReport, PERIODS, ROWS } from './data.js'
 
-const USER = { name: 'Petugas Contoh', role: 'Operator' }
+const USER = { name: 'John Doe', role: 'Product Designer' }
 
 // IDDS: a side drawer on desktop, a bottom sheet on mobile.
 const MOBILE = '(max-width: 767px)'
@@ -19,59 +20,67 @@ const subscribe = (notify) => {
 }
 const useIsMobile = () => useSyncExternalStore(subscribe, () => window.matchMedia(MOBILE).matches, () => false)
 
-export function Dashboard({ user = USER, loading = false, error = false, onRetry = () => {} }) {
+export function Dashboard({ user = USER, rows = ROWS, report = sampleReport,
+  logoSrc = new URL('./inagov.svg', import.meta.url).href,
+  loading = false, error = false, onRetry = () => {} }) {
   const [period, setPeriod] = useState('30d')
   const [selected, setSelected] = useState(null)
+  const [date, setDate] = useState('')
+  const [range, setRange] = useState([])
+  const { metrics, points } = report({ period, date, range })
   const mobile = useIsMobile()
 
-  useDrawerDialog(selected !== null, 'detail-drawer', 'Detail pengajuan')
+  useDrawerDialog(selected !== null, 'detail-drawer', 'Detail instansi')
 
   return (
-    <AppShell user={user} activePath="dashboard">
-      <header className="mb-6">
-        <h1 className="text-h4 font-semibold md:text-h3">Dasbor Layanan</h1>
-        <p className="mt-1 text-body-sm text-content-secondary">
-          Pantau pengajuan warga dan antrean verifikasi.
-        </p>
-      </header>
-
-      {error ? (
-        <div className="mb-4 grid justify-items-start gap-3">
-          <Alert variant="critical" title="Data belum bisa dimuat" message="Periksa koneksi Anda, lalu coba lagi." />
-          <Button hierarchy="secondary" onClick={onRetry}>Coba lagi</Button>
+    <AppShell user={user} activePath="dashboard" sidebar={<DashboardSidebar user={user} logoSrc={logoSrc} />}>
+      <div className="adoption-dashboard">
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h1 className="text-h5 font-semibold">Dashboard</h1>
+            <p className="mt-1 text-caption text-content-secondary">Ringkasan pertumbuhan penggunaan komponen di berbagai kategori antarmuka.</p>
+          </div>
+          <DatePicker id="report-range" mode="range" selected={range} onChange={setRange}
+            triggerWidth={250} placeholder="Pilih Rentang Tanggal" popperPlacement="bottom-end" />
         </div>
-      ) : null}
 
-      <section aria-label="Metrik utama" className="grid gap-4 md:grid-cols-3">
-        {loading
-          ? METRICS.map((m) => <Skeleton key={m.label} height="128px" width="100%" />)
-          : METRICS.map((m) => <MetricCard key={m.label} {...m} />)}
-      </section>
+        {error ? (
+          <div className="mb-4 grid justify-items-start gap-3">
+            <Alert variant="critical" title="Data belum bisa dimuat" message="Periksa koneksi Anda, lalu coba lagi." />
+            <Button hierarchy="secondary" onClick={onRetry}>Coba lagi</Button>
+          </div>
+        ) : null}
 
-      <section aria-labelledby="layanan" className="mt-6 rounded-xl border border-stroke-primary p-4 md:p-6">
-        <header className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <h2 id="layanan" className="text-body-lg font-semibold">Pengajuan per jenis layanan</h2>
-          <TabHorizontal items={PERIODS} value={period} onChange={setPeriod} size="sm" />
-        </header>
-        <ComparisonChart points={BY_SERVICE[period]} />
-      </section>
+        <section aria-label="Metrik utama" className="grid gap-4 lg:grid-cols-3">
+          {loading
+            ? metrics.map((m) => <Skeleton key={m.label} height="128px" width="100%" />)
+            : metrics.map((m, index) => <MetricCard index={index} key={m.label} {...m} />)}
+        </section>
 
-      <section aria-labelledby="antrean" className="mt-6">
-        <h2 id="antrean" className="mb-3 text-body-lg font-semibold">Pengajuan terbaru</h2>
-        <SubmissionTable rows={ROWS} loading={loading} onOpen={setSelected} />
-      </section>
+        <section aria-labelledby="adoption" className="mt-6 rounded-lg border border-stroke-primary p-4 shadow-sm md:p-6">
+          <h2 id="adoption" className="mb-6 text-body font-semibold">Tren Adopsi Komponen Per Kategori</h2>
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <ButtonGroup options={PERIODS} value={period} onChange={value => setPeriod(String(value))} />
+            <DatePicker id="chart-date" mode="single" selected={date} onChange={setDate}
+              triggerWidth={200} placeholder="Pilih Tanggal" popperPlacement="bottom-end" />
+          </div>
+          <ComparisonChart points={points} />
+        </section>
 
+        <SubmissionTable rows={rows} loading={loading} onOpen={setSelected} />
+      </div>
       <Drawer
         panelClassName="detail-drawer"
         isOpen={selected !== null}
         onClose={() => setSelected(null)}
-        title="Detail pengajuan"
+        title="Detail instansi"
         position={mobile ? 'bottom' : 'right'}
         width={mobile ? 'full' : '480px'}
       >
         {selected ? (
           <dl className="grid gap-4 text-body-sm">
-            {[['Nomor tiket', selected.id], ['Pemohon', selected.applicant], ['Jenis layanan', selected.service]].map(([term, value]) => (
+            {[['Nama', selected.name], ['Deskripsi', selected.description], ['Progress', selected.progress + '%'],
+              ['Status', selected.status], ['Estimasi Efisiensi', 'Rp' + selected.amount.toLocaleString('id-ID')]].map(([term, value]) => (
               <div key={term}>
                 <dt className="text-caption text-content-secondary">{term}</dt>
                 <dd>{value}</dd>

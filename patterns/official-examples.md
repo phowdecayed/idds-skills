@@ -20,10 +20,14 @@ role, ⋮ menu) pinned to the bottom. Mobile: top bar with menu button left and 
 right; the sidebar is hidden.
 
 ## Dashboard
+Start with [Dashboard.jsx](../templates/dashboard/Dashboard.jsx) and its sidebar for
+this composition. Use the sample INAgov identity only for the demo. For other products
+replace the identity, metrics and agency data while preserving the layout.
+
 1. `h1` + one-line description; date-range `DatePicker` top right (below the title on mobile).
 2. Three metric cards: label, large value, trend line with arrow and context, colored icon
    block top right.
-3. Chart card: title, segmented period control left, date picker right, bar chart in blue
+3. Chart card: title, segmented period control left, date picker right, vertical bars in blue
    steps, legend below.
 4. Table card: search left, filter dropdowns right; checkbox column; avatar + name +
    subtext; circular progress with percent; status badge with text; amount; "Lihat Detail"

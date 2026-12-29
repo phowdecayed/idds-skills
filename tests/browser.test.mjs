@@ -23,7 +23,7 @@ async function open(hash, width = 1280) {
 const ACCEPTED = {
   'publik@1280': [], 'publik@375': [], 'katalog@375': [], 'dashboard@1280': [],
   'katalog@1280': ['spacing-off-scale×2'],
-  'dashboard@375': ['text-too-small×3'],
+  'dashboard@375': [],
   'formulir@375': [],
   'error@375': [],
   'loading@375': ['gradient×3'],
@@ -44,7 +44,7 @@ describe('keyboard and state', () => {
   for (const width of [1280, 375])
     it(`detail drawer is a dialog and returns focus at ${width}`, async () => {
       const page = await open('dashboard', width)
-      const opener = page.getByRole('button', { name: /Lihat detail DS-2026-000123/ })
+      const opener = page.getByRole('button', { name: /Lihat detail Badan Kepegawaian Negara/ })
       await opener.click()
       await page.waitForTimeout(500)
       const inside = () => page.evaluate(() => !!document.querySelector('[role=dialog]')?.contains(document.activeElement) || document.activeElement === document.body)

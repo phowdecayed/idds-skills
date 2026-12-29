@@ -5,6 +5,12 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
 
+### Changed
+
+- The dashboard template now follows the INAgov component adoption example, with
+  a collapsible sidebar, trend cards, date controls, vertical bars and a paginated
+  agency table. The README compares both the chart and the table.
+
 ## [2.3.0] - 2026-12-29
 
 ### Added

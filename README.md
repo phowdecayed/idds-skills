@@ -34,12 +34,13 @@ captured on 2026-12-29. Select any screenshot to enlarge it.
 
 | Without the skill | With the IDDS skill | Official IDDS dashboard |
 |:---:|:---:|:---:|
-| ![Service dashboard with top navigation and a period dropdown](assets/screenshots/dashboard-without-idds.png) | ![Service dashboard with a sidebar, horizontal bars and a submission queue](assets/screenshots/dashboard-with-idds.png) | ![Official dashboard with trend icons, date pickers and vertical bars](assets/screenshots/dashboard-reference.png) |
+| ![Plain dashboard with three metrics and a period dropdown](assets/screenshots/dashboard-adoption-without-idds.png) | ![Template with trend cards, two date pickers and a six-bar adoption chart](assets/screenshots/dashboard-adoption-with-idds.png) | ![Official INAgov dashboard overview](assets/screenshots/dashboard-reference.png) |
+| ![Plain agency table with percentages and amounts](assets/screenshots/dashboard-agencies-without-idds.png) | ![Template with agency filters, circular progress, status badges and pagination](assets/screenshots/dashboard-agencies-with-idds.png) | ![Official INAgov agency table and pagination](assets/screenshots/dashboard-agencies-reference.png) |
 
-Both the [template](templates/dashboard/) and the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
-put three metrics above a chart and a table. The template compares service requests
-with horizontal bars and period tabs. The official dashboard tracks component adoption
-with vertical bars, date pickers and trend indicators.
+The first row compares the overview. The second shows the agency table below the chart.
+The [React template](templates/dashboard/) follows the [official dashboard](https://design.inadigital.go.id/playground/react/dashboard)
+with three trend cards, a period selector and six vertical bars. Its table uses native
+filter menus and darker initials for contrast. All figures are sample data.
 
 ### Article catalog
 
