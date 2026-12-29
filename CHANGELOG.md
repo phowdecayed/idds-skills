@@ -5,6 +5,29 @@ tagged from 2.1.0; earlier versions are the ones written in `SKILL.md`.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-29
+
+### Added
+
+- Pass `onGoogle` to `Formulir` to show a divider and a Google sign-up button
+  with the full-color logo. The application handles authentication.
+- The README compares the plain HTML form and the IDDS template side by side.
+
+### Changed
+
+- Registration now follows the standalone card in the IDDS example. It uses a
+  responsive single column, 44px inputs and a phone privacy notice. Check that
+  the notice matches your service’s data-sharing practices before deployment.
+- **Migration for existing forms** — The template now links to the terms and
+  privacy policy and no longer sends `agreed` to `register`. Set `termsHref` and
+  `privacyHref` to your policy pages. If your service requires explicit consent
+  or your API expects `agreed`, keep the checkbox and its validation.
+
+### Fixed
+
+- The country selector and clear buttons in the registration form now have
+  a minimum touch target of 24 × 24 px.
+
 ## [2.2.0] - 2026-12-28
 
 ### Fixed
